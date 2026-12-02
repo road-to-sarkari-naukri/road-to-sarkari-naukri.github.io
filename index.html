@@ -25,7 +25,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Road to Sarkari Naukri — government jobs preparation</title>
-<meta name="description" content="Prepare for Pakistan's government jobs: police (ASI, SI, constable), teachers, FPSC, PPSC, KPPSC, SPSC, CSS, banks, revenue and more. Test patterns, 3,000+ MCQs, timed mocks with negative marking.">
+<meta name="description" content="Prepare for Pakistan's government jobs: police (ASI, SI, constable), teachers, FPSC, PPSC, KPPSC, SPSC, CSS, banks, revenue and more. Test patterns, 3,200+ MCQs, timed mocks with negative marking.">
 <meta name="theme-color" content="#0b6b43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -2639,6 +2639,230 @@ QP(P25 + ' · English', 'en_syn', [
   ['Synonym of ACCUBATION:', 'Reclining', 'Conversation', 'Walking', 'Occupation', 'Lying down, as the Romans did at meals.'],
 ]);
 
+/* More real papers (PPSC, KPPSC), as reported by candidates on preparation sites and re-checked by hand on 2 Dec 2026.
+   Site answers that were wrong (e.g. "Sweathling Cup = basketball", "Afghanistan has no railway") were dropped. */
+const PA = 'PPSC Assistant (S&GAD)', CP = 'PPSC Canal Patwari 2023', KB = 'KPPSC Lecturer Botany 2024', PE = 'PPSC Lecturer Physical Education 2020', PR = 'PPSC Reported questions';
+QP(PA + ' · Full paper', 'en_gram', [
+  ['Many species of insects were wiped ___ when the jungle was cleared.', 'out', 'away', 'on', 'of', '"Wipe out" = destroy completely.'],
+  ['My father was so poor ___.', 'that he could not buy us food', 'who could not buy us food', 'to he could not buy us food', 'as he could not buy us food', '"So … that" shows a result.'],
+]);
+QP(PA + ' · Full paper', 'mt_arith', [['P is 5 times as large as Q. By what percent is Q less than P?', '80%', '60%', '90%', '75%', 'P − Q = 4Q, and 4Q ÷ 5Q = 80%.']]);
+QP(PA + ' · Full paper', 'sc_phy', [['Blotting paper soaks up ink by:', 'Capillary action', 'Surface tension only', 'Viscosity', 'Evaporation', '']]);
+QP(PA + ' · Full paper', 'gk_cap', [
+  ['Which is the currency of China?', 'Yuan', 'Yen', 'Dinar', 'Rupee', ''],
+  ['The currency of Turkey is the:', 'Lira', 'Taka', 'Riyal', 'Dinar', ''],
+]);
+QP(PA + ' · Full paper', 'gk_misc', [['Tower Bridge is in:', 'London', 'Paris', 'Glasgow', 'Liverpool', '']]);
+QP(PA + ' · Full paper', 'en_owd', [['A person with unusual habits is:', 'Eccentric', 'Misogynist', 'Misogamist', 'Introvert', '']]);
+QP(PA + ' · Full paper', 'en_syn', [
+  ['Synonym of PLACATE:', 'Pacify', 'Rouse', 'Harass', 'Provoke', ''],
+  ['Synonym of FERAL:', 'Wild', 'Tame', 'Gentle', 'Domestic', ''],
+  ['Meaning of GLOSS (noun):', 'Shine', 'Dullness', 'Roughness', 'Dust', ''],
+]);
+QP(PA + ' · Full paper', 'en_ant', [['Antonym of SACRILEGIOUS:', 'Pious', 'Impious', 'Profane', 'Blasphemous', '']]);
+QP(PA + ' · Full paper', 'en_idiom', [['"A pipe dream" means:', 'A hope that cannot come true', 'A daydream at work', 'A bad dream', 'A plan already done', '']]);
+
+QP(CP + ' · Full paper', 'cp_office', [
+  ['In MS Word, Drop Cap is found on the:', 'Insert tab', 'Home tab', 'View tab', 'Review tab', ''],
+  ['Which shortcut prints a document?', 'Ctrl + P', 'Ctrl + M', 'Ctrl + N', 'Ctrl + D', ''],
+  ['The shortcut that makes the font one point smaller is:', 'Ctrl + [', 'Ctrl + ]', 'Ctrl + Shift + V', 'Ctrl + Alt + >', 'Ctrl + ] makes it one point bigger.'],
+  ['Where does the file name appear in the MS Word window?', 'Title bar', 'Status bar', 'Ribbon', 'Ruler', ''],
+  ['The shortcut for Paste is:', 'Ctrl + V', 'Ctrl + X', 'Ctrl + C', 'Alt + X', ''],
+  ['The .xls extension is used by:', 'Excel', 'Word', 'PowerPoint', 'Access', 'Since Excel 2007 the usual extension is .xlsx.'],
+  ['The default name of a new MS Word file is:', 'Document1', 'Book1', 'Presentation1', 'Untitled1', 'Excel starts with Book1 and PowerPoint with Presentation1.'],
+  ['Which key opens Help?', 'F1', 'F2', 'F3', 'F4', ''],
+  ['The shortcut for AutoSum in Excel is:', 'Alt + =', 'Ctrl + =', 'Alt + F1', 'Ctrl + Shift', ''],
+]);
+QP(CP + ' · Full paper', 'mt_arith', [['80% of 700 =', '560', '550', '565', '580', '']]);
+QP(CP + ' · Full paper', 'en_idiom', [['"The pros and cons" means:', 'Arguments for and against', 'Good and evil', 'Former and latter', 'Foul and fair', 'The site marked "good and evil"; the right meaning is "for and against".']]);
+QP(CP + ' · Full paper', 'is_pillars', [['شادی شدہ زانی کی شرعی سزا کیا ہے؟', 'رجم', 'پھانسی', 'قید', 'سو کوڑے', 'غیر شادی شدہ کے لیے سو کوڑے (سورۃ النور)۔']]);
+QP(CP + ' · Full paper', 'ur_adab', [['"امام الخطوط" کسے کہا جاتا ہے؟', 'غالب', 'حالی', 'اقبال', 'میر درد', 'غالب کے خطوط اردو نثر کا نمونہ ہیں۔']]);
+QP(CP + ' · Full paper', 'ur_qawaid', [['درست جملہ: "پطرس کے مضامین چھپ ___"', 'گئے', 'گیا', 'تھا', 'تھی', '"مضامین" جمع ہے، اس لیے "گئے"۔']]);
+QP(CP + ' · Full paper', 'gk_hist', [
+  ['The Second World War broke out after Germany attacked:', 'Poland', 'France', 'Canada', 'Russia', ''],
+  ['Which country first used tanks in war?', 'United Kingdom', 'United States', 'France', 'Germany', 'At the Somme, September 1916.'],
+  ['The Warsaw Pact was dissolved in:', '1991', '1990', '1989', '1985', ''],
+]);
+QP(CP + ' · Full paper', 'pk_post', [['Pakistan joined the Baghdad Pact (later CENTO) on:', '23 September 1955', '29 September 1955', '13 September 1955', '23 September 1956', '']]);
+QP(CP + ' · Full paper', 'pk_move', [['Who presided over the Muslim League session at Allahabad in 1930?', 'Allama Iqbal', 'Sir Aga Khan', 'Quaid-e-Azam', 'Liaquat Ali Khan', 'His address there proposed a Muslim state in the north-west.']]);
+
+QP(KB + ' · Full paper', 'sc_body', [
+  ['Photosynthesis is a process that:', 'Stores energy in chemical bonds', 'Breaks down molecules', 'Releases energy', 'Uses up oxygen', ''],
+  ['The optimum temperature for photosynthesis is about:', '25–35 °C', '10–20 °C', '35–45 °C', '0–10 °C', ''],
+  ['The apical meristem is responsible for:', 'Primary growth (length)', 'Secondary growth (girth)', 'Leaf colour', 'Root thickening', ''],
+  ['The process that releases energy in cells is:', 'Respiration', 'Photosynthesis', 'Transpiration', 'Digestion', ''],
+  ['Movement through the cell membrane that uses energy is:', 'Active transport', 'Diffusion', 'Osmosis', 'Passive transport', ''],
+  ['The stalk that holds a flower on the main stem is the:', 'Peduncle', 'Petiole', 'Tendril', 'Stipule', 'A petiole holds a leaf.'],
+  ['Iron deficiency in plants causes:', 'Chlorosis (yellow leaves)', 'Wilting', 'Leaf curling', 'Gigantism', ''],
+  ['Plant vacuoles are filled with:', 'Cell sap', 'Cytoplasm', 'Chlorophyll', 'Starch grains', ''],
+  ['The first plant hormone discovered was:', 'Auxin', 'Gibberellin', 'Cytokinin', 'Ethylene', ''],
+  ['Abscisic acid (ABA) affects seeds by:', 'Inhibiting germination (dormancy)', 'Stimulating germination', 'Ripening fruit', 'Making them grow taller', ''],
+  ['The scar on the concave side of a bean seed is the:', 'Hilum', 'Micropyle', 'Cotyledon', 'Node', ''],
+  ['Binomial nomenclature was introduced by:', 'Carolus Linnaeus', 'Charles Darwin', 'Gregor Mendel', 'Carl Woese', ''],
+  ['An example of an achene fruit is:', 'Sunflower', 'Apple', 'Orange', 'Banana', ''],
+  ['A promoter region acts in:', 'Transcription', 'Translation', 'DNA replication', 'Glycolysis', 'RNA polymerase binds the promoter to start copying DNA into RNA.'],
+  ['The purine bases are:', 'Adenine and guanine', 'Adenine and cytosine', 'Guanine and thymine', 'Uracil and cytosine', 'Cytosine, thymine and uracil are pyrimidines.'],
+  ['Ribosomes are made of:', 'RNA and proteins', 'DNA and RNA', 'Lipids and proteins', 'DNA and lipids', ''],
+  ['The leaves that protect a bud are:', 'Scale leaves (bud scales)', 'Cotyledons', 'Tendrils', 'Bracts of the flower', ''],
+  ['The by-products of aerobic respiration are:', 'Carbon dioxide and water', 'Glucose and oxygen', 'Oxygen and ATP', 'Lactic acid and CO₂', ''],
+  ['Mycorrhiza (fungus + root) is a:', 'Mutualistic relationship', 'Parasitic relationship', 'Commensal relationship', 'Competitive relationship', ''],
+  ['The most common cell type in higher plants is:', 'Parenchyma', 'Sclerenchyma', 'Collenchyma', 'Xylem', ''],
+  ['How do dicots and monocots differ in leaf veins?', 'Dicots net-like, monocots parallel', 'Dicots parallel, monocots net-like', 'Both net-like', 'Both parallel', ''],
+  ['Legumes (pods) are produced by the family:', 'Fabaceae', 'Poaceae', 'Solanaceae', 'Asteraceae', ''],
+  ['The radicle grows into the root, for:', 'Anchorage and absorption', 'Seed dispersal', 'Flower production', 'Photosynthesis', ''],
+  ['The most conspicuous plastid in green plants is the:', 'Chloroplast', 'Chromoplast', 'Leucoplast', 'Amyloplast', ''],
+  ['The main job of stomata is:', 'Gas exchange', 'Water absorption', 'Food storage', 'Defence against pests', ''],
+]);
+
+QP(PE + ' · Full paper', 'gk_misc', [
+  ['The four Grand Slam tennis events are:', 'Australian Open, French Open, Wimbledon, US Open', 'Italian Open, French Open, Wimbledon, Australian Open', 'US Open, Davis Cup, Wimbledon, Australian Open', 'US Open, French Open, Wimbledon, Fed Cup', ''],
+  ['Who won the 2007 Cricket World Cup?', 'Australia', 'Sri Lanka', 'South Africa', 'India', ''],
+  ['The first Cricket World Cup was called the:', 'Prudential Cup', 'Wills World Cup', 'Reliance Cup', 'Benson & Hedges Cup', ''],
+  ['The first Cricket World Cup was held in:', '1975, England', '1979, England', '1983, England', '1987, India and Pakistan', ''],
+  ['Pakistan won the Cricket World Cup in:', '1992', '1983', '1987', '1999', 'Under Imran Khan, in Melbourne.'],
+  ['The term "yorker" is used in:', 'Cricket', 'Hockey', 'Football', 'Volleyball', ''],
+  ['"Cagers" are:', 'Basketball players', 'Hockey players', 'Football players', 'Boxers', ''],
+  ['Pugilists are:', 'Boxers', 'Archers', 'Athletes', 'Chess players', ''],
+  ['Which game has the largest playing field?', 'Polo', 'Football', 'Hockey', 'Cricket', ''],
+  ['Baseball is the national game of:', 'United States', 'Canada', 'England', 'Japan', ''],
+  ['Martina Hingis plays for:', 'Switzerland', 'USA', 'Germany', 'Czech Republic', ''],
+  ['An "antenna" is part of the net in:', 'Volleyball', 'Badminton', 'Tennis', 'Hockey', ''],
+  ['The first unseeded player to win the Wimbledon men\'s singles was:', 'Boris Becker', 'Pat Cash', 'Pete Sampras', 'Ivan Lendl', 'In 1985, aged 17.'],
+]);
+QP(PE + ' · Full paper', 'sc_body', [['How many chambers does the human heart have?', 'Four', 'Two', 'Three', 'Five', 'Two atria and two ventricles.']]);
+
+QP(PR, 'pk_post', [
+  ['Pakistan\'s first television station (PTV) began on:', '26 November 1964', '20 November 1964', '20 April 1964', '26 December 1968', 'In Lahore.'],
+  ['Pakistan left the Commonwealth in 1972 and rejoined in:', '1989', '1979', '1994', '1999', ''],
+  ['Pakistan\'s oldest airline is:', 'Orient Airways', 'PIA', 'Shaheen Air', 'Air Blue', 'Orient Airways merged into PIA in 1955.'],
+  ['The Simla Agreement was signed on:', '2 July 1972', '12 June 1972', '2 June 1972', '12 July 1972', ''],
+  ['Gas was first found at Sui in:', '1952', '1950', '1954', '1956', ''],
+  ['Who was Pakistan\'s shortest-serving Prime Minister?', 'Nurul Amin', 'I. I. Chundrigar', 'Feroz Khan Noon', 'Muhammad Ali Bogra', 'About 13 days in December 1971.'],
+  ['The Federal Investigation Agency (FIA) was founded on:', '13 January 1975', '13 June 1970', '13 August 1980', '14 August 1973', ''],
+  ['The Geneva Accords (14 April 1988) were signed between Pakistan and:', 'Afghanistan', 'India', 'Iran', 'The Soviet Union', 'The USA and USSR signed as guarantors.'],
+  ['The 1956 Constitution had how many Articles?', '234', '250', '280', '200', 'The 1973 Constitution has 280.'],
+  ['The 1962 Constitution brought in a:', 'Presidential system', 'Parliamentary system', 'Confederation', 'Military council', ''],
+  ['Islam was first declared the State religion in the Constitution of:', '1973', '1956', '1962', '1985 (amended)', 'Article 2 of the 1973 Constitution.'],
+  ['A ceasefire on the Line of Control, including Siachen, began in:', '2003', '2007', '2010', '1999', ''],
+  ['At independence, how many radio stations did Pakistan have?', 'Three', 'Two', 'Five', 'One', 'Lahore, Peshawar and Dhaka.'],
+]);
+QP(PR, 'pk_move', [
+  ['Direct Action Day was:', '16 August 1946', '6 August 1946', '16 August 1945', '23 March 1946', ''],
+  ['Sindh was separated from the Bombay Presidency in:', '1936', '1932', '1940', '1947', ''],
+  ['Quaid-e-Azam became President of the First Constituent Assembly on:', '11 August 1947', '10 August 1947', '14 August 1947', '15 August 1947', 'He gave his famous speech that day.'],
+  ['The Khilafat Movement began in:', '1919', '1917', '1920', '1922', ''],
+]);
+QP(PR, 'pk_geo', [
+  ['The national tree of Pakistan is the:', 'Deodar', 'Sheesham', 'Neem', 'Peepal', ''],
+  ['The Katas Raj temples are in district:', 'Chakwal', 'Jhelum', 'Attock', 'Mianwali', ''],
+  ['The largest fort in Pakistan (and one of the largest in the world) is:', 'Ranikot Fort', 'Lahore Fort', 'Derawar Fort', 'Fort Munro', 'In Jamshoro district, Sindh.'],
+  ['Kalabagh is in which province?', 'Punjab', 'Khyber Pakhtunkhwa', 'Sindh', 'Balochistan', 'In Mianwali district.'],
+  ['The height of K-2 is:', '8,611 m', '8,511 m', '8,411 m', '8,210 m', 'The world\'s second-highest peak.'],
+  ['The length of the Karakoram Highway is about:', '1,300 km (810 miles)', '900 km', '2,000 km', '600 km', ''],
+  ['Pakistan\'s population in the 2017 census was about:', '207.8 million', '191 million', '220 million', '241 million', 'The 2023 census gave 241.5 million.'],
+]);
+QP(PR, 'gk_hist', [
+  ['The Attock Fort was built under:', 'Akbar', 'Babur', 'Humayun', 'Jahangir', ''],
+  ['The Peacock Throne was made for:', 'Shah Jahan', 'Aurangzeb', 'Muhammad Shah', 'Bahadur Shah Zafar', ''],
+  ['The Badshahi Mosque, Lahore, was built by:', 'Aurangzeb Alamgir', 'Akbar', 'Shah Jahan', 'Jahangir', ''],
+  ['The Warsaw Pact was signed in:', '1955', '1949', '1960', '1965', ''],
+  ['The second OIC summit was held in Lahore in:', '1974', '1969', '1977', '1981', ''],
+  ['Pakistan joined the United Nations on:', '30 September 1947', '14 August 1947', '30 October 1947', '30 March 1948', ''],
+  ['The Viceroy of India during most of the Second World War was:', 'Lord Linlithgow', 'Lord Mountbatten', 'Lord Willingdon', 'Lord Chelmsford', 'Viceroy 1936–1943; Lord Wavell followed.'],
+  ['The Doha Agreement between the US and the Taliban was signed in:', 'February 2020', 'January 2020', 'March 2021', 'August 2021', ''],
+]);
+QP(PR, 'gk_geo', [
+  ['The largest gulf in the world is the:', 'Gulf of Mexico', 'Persian Gulf', 'Gulf of Oman', 'Gulf of Aden', ''],
+  ['The English Channel separates England from:', 'France', 'Belgium', 'Ireland', 'Norway', ''],
+  ['Which river crosses the Equator twice?', 'Congo', 'Nile', 'Amazon', 'Niger', ''],
+  ['The Great Victoria Desert is in:', 'Australia', 'China', 'Sudan', 'Namibia', ''],
+]);
+QP(PR, 'gk_misc', [
+  ['Which country has the oldest national flag still in use?', 'Denmark', 'Japan', 'United Kingdom', 'Turkey', 'The Dannebrog.'],
+  ['Pakistan\'s national anthem lasts about:', '80 seconds', '60 seconds', '70 seconds', '90 seconds', ''],
+  ['The Dome of the Rock is in:', 'Jerusalem', 'Makkah', 'Damascus', 'Baghdad', ''],
+  ['The Statue of Liberty was a gift to the USA from:', 'France', 'Britain', 'Italy', 'Spain', ''],
+  ['Nelson Mandela International Day is on:', '18 July', '17 July', '11 February', '27 April', 'His birthday.'],
+  ['Ayesha Farooq is known as Pakistan\'s first:', 'Woman fighter pilot to qualify for combat', 'Woman Prime Minister', 'Woman astronaut', 'Woman Chief Justice', 'She qualified in 2013.'],
+]);
+QP(PR, 'gk_books', [['"The Wealth of Nations" was written by:', 'Adam Smith', 'Karl Marx', 'John Maynard Keynes', 'David Ricardo', '']]);
+QP(PR, 'is_seerah', [
+  ['How many Muslims fought at Badr?', '313', '700', '1,000', '3,000', ''],
+  ['The Battle of Hunain was fought in:', '8 AH', '6 AH', '7 AH', '9 AH', ''],
+  ['The second migration to Abyssinia (Habsha) took place in about:', '616 AD', '613 AD', '615 AD', '622 AD', 'The first was in 615 AD.'],
+]);
+QP(PR, 'is_pillars', [['Iman-e-Mufassal means:', 'Faith in detail', 'Faith in brief', 'Faith in the unseen only', 'Faith in deeds', 'Iman-e-Mujmal is faith in brief.']]);
+QP(PR, 'is_hist', [
+  ['The Hijri calendar was started by:', 'Hazrat Umar (RA)', 'Hazrat Abu Bakr (RA)', 'Hazrat Usman (RA)', 'Hazrat Ali (RA)', ''],
+  ['Imam Abu Hanifa died in the reign of the Abbasid Caliph:', 'Al-Mansur', 'Harun al-Rashid', 'Al-Saffah', 'Al-Mamun', ''],
+  ['The Rightly Guided Caliphate lasted about:', '30 years', '40 years', '50 years', '20 years', '632–661 AD.'],
+]);
+QP(PR, 'is_quran', [['اللہ تعالیٰ نے زمین اور آسمان کتنے دنوں میں پیدا کیے؟', 'چھ', 'پانچ', 'سات', 'آٹھ', 'سورۃ الاعراف، آیت 54۔']]);
+QP(PR, 'lw_cons', [
+  ['The minimum voting age under the 1973 Constitution is:', '18 years', '21 years', '25 years', '17 years', ''],
+  ['The minimum age to become President of Pakistan is:', '45 years', '35 years', '40 years', '50 years', ''],
+]);
+QP(PR, 'cp_office', [
+  ['Which Excel feature keeps rows and columns visible while you scroll?', 'Freeze Panes', 'Lock Cells', 'Split Window', 'Hide Rows', ''],
+  ['The default plain-text editor in Windows is:', 'Notepad', 'WordPad', 'MS Word', 'Paint', ''],
+  ['In PowerPoint, Format Painter is used to:', 'Copy formatting from one item to another', 'Draw pictures', 'Change the slide background', 'Add animations', ''],
+  ['Ctrl + A is used to:', 'Select all', 'Copy', 'Paste', 'Align left', ''],
+  ['The shortcut to underline text is:', 'Ctrl + U', 'Ctrl + T', 'Ctrl + B', 'Ctrl + Z', ''],
+  ['The key for Spelling & Grammar check is:', 'F7', 'F1', 'F5', 'F12', ''],
+  ['The gutter margin in MS Word is:', 'Extra space on the binding side', 'Space at the top', 'Space between columns', 'The right margin', ''],
+  ['MS Word starts from the file:', 'Winword.exe', 'Word.exe', 'Msword.exe', 'Office.exe', ''],
+  ['Ctrl + Q in MS Word:', 'Removes paragraph formatting', 'Saves the file', 'Centres the text', 'Quits Word', ''],
+  ['Which is NOT a page margin in MS Word?', 'Centre', 'Top', 'Left', 'Right', ''],
+  ['The maximum zoom in MS Word is:', '500%', '400%', '300%', '200%', ''],
+  ['Ctrl + End in MS Word moves the cursor to:', 'The end of the document', 'The end of the line', 'The end of the paragraph', 'The next page', ''],
+  ['Superscript, subscript, emboss and engrave are:', 'Font effects', 'Font styles', 'WordArt', 'Themes', ''],
+  ['To AutoFit a column\'s width, double-click:', 'The right border of the column heading', 'The left border of the column', 'The column letter', 'The cell', ''],
+  ['A filter in Excel:', 'Hides rows that do not meet a condition', 'Deletes rows', 'Formats cells', 'Makes a chart', ''],
+  ['A group of selected cells in Excel is a:', 'Range', 'Workbook', 'Margin', 'Sheet', ''],
+  ['In Excel, columns are named with:', 'Letters', 'Numbers', 'Symbols', 'Colours', 'Rows are numbered.'],
+  ['Which Excel function shows the current date and time?', 'NOW()', 'DATE()', 'TODAY()', 'TIME()', 'TODAY() shows the date only.'],
+  ['The key that makes a chart at once in Excel is:', 'F11', 'F10', 'F12', 'F9', ''],
+  ['A ready-made formula in Excel is called a:', 'Function', 'Range', 'Cell', 'Graph', ''],
+  ['The shortcut to Redo in PowerPoint (Windows) is:', 'Ctrl + Y', 'Ctrl + Z', 'Ctrl + R', 'Ctrl + O', ''],
+]);
+QP(PR, 'cp_basic', [
+  ['DMA stands for:', 'Direct Memory Access', 'Direct Module Access', 'Data Memory Allocation', 'Digital Memory Access', ''],
+  ['A program that translates and runs one instruction at a time is a/an:', 'Interpreter', 'Compiler', 'Assembler', 'Loader', 'A compiler translates the whole program first.'],
+  ['Which memory is volatile?', 'RAM', 'ROM', 'PROM', 'Hard disk', 'RAM loses its data when power goes off.'],
+  ['The control unit is often called the computer\'s:', 'Nerve centre', 'Clock', 'Main memory', 'Storehouse', ''],
+]);
+QP(PR, 'en_ant', [['Antonym of PROFUSION:', 'Scarcity', 'Abundance', 'Confusion', 'Plenty', '']]);
+QP(PR, 'en_syn', [['A word similar to SCARCELY:', 'Barely', 'Certainly', 'Completely', 'Surely', '']]);
+QP(PR, 'en_owd', [['A person who talks in his sleep is a:', 'Somniloquist', 'Somnambulist', 'Ventriloquist', 'Insomniac', 'A somnambulist walks in his sleep.']]);
+QP(PR, 'en_idiom', [
+  ['"Kick the bucket" means:', 'To die', 'To kill', 'To succeed', 'To lose a job', ''],
+  ['"A hard nut to crack" means:', 'A difficult problem', 'An easy question', 'A foolish search', 'An expensive thing', ''],
+  ['"Carry on" means:', 'To continue', 'To stop', 'To start', 'To take away', ''],
+]);
+QP(PR, 'en_gram', [
+  ['Nafeesa is afraid ___ spiders.', 'of', 'from', 'about', 'in', ''],
+  ['Do not jeer ___ the poor.', 'at', 'on', 'over', 'to', ''],
+  ['It is good ___ him to help me in time.', 'of', 'for', 'to', 'by', '"Good of someone" = kind of them.'],
+  ['He will not turn ___ my request.', 'down', 'on', 'over', 'up', '"Turn down" = refuse.'],
+  ['Passive to active: "You will be acknowledged by the Government."', 'The Government will acknowledge you.', 'The Government was acknowledging you.', 'The Government acknowledges you.', 'The Government has acknowledged you.', ''],
+]);
+QP(PR, 'ur_adab', [
+  ['نظم "ایک تھا لڑکا ٹوٹ بٹوٹ" کس کی ہے؟', 'صوفی غلام مصطفیٰ تبسم', 'حبیب جالب', 'احمد فراز', 'اسماعیل میرٹھی', ''],
+  ['رسالہ "تہذیب الاخلاق" کس نے جاری کیا؟', 'سرسید احمد خان', 'انجمن حمایتِ اسلام', 'مولانا حالی', 'شبلی نعمانی', ''],
+  ['واقعۂ کربلا پر لکھی گئی نظم کو کیا کہتے ہیں؟', 'مرثیہ', 'رباعی', 'قصیدہ', 'مثنوی', ''],
+  ['حالی اپنی غزلوں کی اصلاح کس سے لیتے تھے؟', 'مرزا غالب', 'مومن خان مومن', 'حسرت موہانی', 'محمد حسین آزاد', ''],
+]);
+QP(PR, 'ur_qawaid', [['کسی چیز کو کسی خوبی یا خامی کی وجہ سے دوسری چیز جیسا کہنا کیا کہلاتا ہے؟', 'تشبیہ', 'استعارہ', 'کنایہ', 'مبالغہ', '']]);
+QP(PR, 'is_prophets', [
+  ['ہوا، پانی، چرند پرند کس نبی کے تابع تھے؟', 'حضرت سلیمانؑ', 'حضرت داؤدؑ', 'حضرت یعقوبؑ', 'حضرت یوسفؑ', ''],
+  ['بخت نصر کا تعلق کہاں سے تھا؟', 'بابل', 'یروشلم', 'مصر', 'فارس', ''],
+]);
+QP(PR, 'sc_body', [['The appendix lies in the abdomen\'s:', 'Right lower quadrant', 'Left lower quadrant', 'Right upper quadrant', 'Left upper quadrant', '']]);
+QP(PR, 'sc_phy', [
+  ['Which particle has no charge?', 'Neutron', 'Proton', 'Electron', 'Alpha particle', ''],
+  ['A chronometer measures:', 'Time', 'Sound', 'Colour', 'Water waves', ''],
+]);
+
 ;
 /* src/bank/professional2.js */
 /* Professional parts, second part: more PPC/CrPC sections, Constitution articles, teaching and land revenue.
@@ -2968,7 +3192,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.1.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.2.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -4025,29 +4249,34 @@ V.practice = p => {
 const PAPERS = (() => {
   const m = {};
   BANK.qs.forEach(q => { if (q.src && !HIDE[q.id]) (m[q.src] = m[q.src] || []).push(q); });
-  return Object.keys(m).sort().map(k => ({ id: k, n: k.split(' · ')[1] || k, year: k.split(' · ')[0], qs: m[k] }));
+  return Object.keys(m).map(k => ({ id: k, exam: k.split(' · ')[0], n: k.split(' · ')[1] || 'Mixed subjects', qs: m[k] }));
 })();
+// exams newest first (by the year in the name), CSS first among equals; reported (undated) questions last
+const EXAMS = [...new Set(PAPERS.map(p => p.exam))].sort((a, b) => {
+  const y = x => +(/(\d{4})/.exec(x) || [0, /Reported/.test(x) ? 0 : 1])[1];
+  return y(b) - y(a) || (/^CSS/.test(b) ? 1 : 0) - (/^CSS/.test(a) ? 1 : 0) || a.localeCompare(b);
+});
 const paperBy = id => PAPERS.find(p => p.id === id);
+const papersTotal = () => PAPERS.reduce((a, p) => a + p.qs.length, 0);
 V.papers = () => {
   if (!PAPERS.length) return { title: 'Real papers', html: '<div class="card empty">Coming soon.</div>' };
-  const tot = PAPERS.reduce((a, p) => a + p.qs.length, 0), done = S.papers || {};
+  const done = S.papers || {};
+  const row = p => { const d = done[p.id];
+    return '<div class="item"><span class="ic">' + (SUBJ_ICON[(TOPIC[p.qs[0].t] || {}).s] || '📜') + '</span><div class="grow"><b>' + esc(p.n) + '</b><small class="mute">' +
+      plural(p.qs.length, 'question') + (d != null ? ' · best ' + d + '%' : '') + '</small></div>' +
+      '<button class="btn sm" data-act="paperGo" data-arg="p|' + esc(p.id) + '">Practise</button><button class="btn sm gold" data-act="paperGo" data-arg="t|' + esc(p.id) + '">Timed</button></div>'; };
   return { title: 'Real papers', html:
-    '<div class="card hero"><small class="mute">📜 REAL QUESTIONS</small><div class="h2">' + esc(PAPERS[0].year) + ' MCQ papers</div>' +
-    '<p class="small" style="margin:8px 0 0">' + fmt(tot) + ' questions from the real FPSC papers, sorted by subject. Every answer was checked again by hand; ' +
-    'where the paper\'s answer was "None of these", we give the actual answer. Free for everyone.</p></div>' +
-    '<div class="card" style="padding:4px 14px">' + PAPERS.map(p => {
-      const d = done[p.id];
-      return '<div class="item"><span class="ic">' + (SUBJ_ICON[(TOPIC[p.qs[0].t] || {}).s] || '📜') + '</span><div class="grow"><b>' + esc(p.n) + '</b><small class="mute">' +
-        plural(p.qs.length, 'question') + (d ? ' · best ' + d + '%' : '') + '</small></div>' +
-        '<button class="btn sm" data-act="paperGo" data-arg="p|' + esc(p.id) + '">Practise</button><button class="btn sm gold" data-act="paperGo" data-arg="t|' + esc(p.id) + '">Timed</button></div>';
-    }).join('') + '</div>' +
-    '<p class="small mute" style="padding:0 6px">Questions were reported by candidates and preparation sites after the exam; items with a doubtful answer were left out. ' +
+    '<div class="card hero"><small class="mute">📜 REAL QUESTIONS</small><div class="h2">Past papers</div>' +
+    '<p class="small" style="margin:8px 0 0">' + fmt(papersTotal()) + ' questions from real FPSC, PPSC and KPPSC tests. Every answer was checked again by hand, ' +
+    'and wrong answers on preparation sites were corrected or left out. Free for everyone.</p></div>' +
+    EXAMS.map(e => '<div class="sect">' + esc(e) + '</div><div class="card" style="padding:4px 14px">' + PAPERS.filter(p => p.exam === e).sort((a, b) => a.n.localeCompare(b.n)).map(row).join('') + '</div>').join('') +
+    '<p class="small mute" style="padding:0 6px">Candidates and preparation sites reported these questions after each test. "Reported questions" come from PPSC tests without a known date. ' +
     'Spotted a mistake? Tap ⚑ Report on the question.</p>' };
 };
 ACT.paperGo = a => {
   const [mode, id] = [a.slice(0, 1), a.slice(2)], p = paperBy(id); if (!p) return;
   const items = p.qs.map(q => Object.assign(present(q), { s: (TOPIC[q.t] || {}).s }));
-  startQuiz({ items, title: p.year + ' · ' + p.n, kind: 'paper', paper: p.id, mode: mode === 't' ? 'exam' : 'practice', min: mode === 't' ? p.qs.length : 0 });
+  startQuiz({ items, title: p.exam + (p.n === 'Mixed subjects' ? '' : ' · ' + p.n), kind: 'paper', paper: p.id, mode: mode === 't' ? 'exam' : 'practice', min: mode === 't' ? p.qs.length : 0 });
 };
 // the paper's name on every real question, and the best score per paper
 const _vquizP = V.quiz;
@@ -4069,19 +4298,19 @@ finish = function () {
 const _vprac1 = V.practice;
 V.practice = p => {
   const r = _vprac1(p);
-  if (PAPERS.length) r.html = r.html.replace('<div class="sect">Learn</div><div class="card" style="padding:4px 14px">', '<div class="sect">Learn</div><div class="card" style="padding:4px 14px"><div class="item tap" data-go="papers"><span class="ic">📜</span><div class="grow"><b>Real ' + esc(PAPERS[0].year) + ' papers</b><small class="mute">' + PAPERS.reduce((a, x) => a + x.qs.length, 0) + ' real questions · answers checked</small></div><span class="chev">›</span></div>');
+  if (PAPERS.length) r.html = r.html.replace('<div class="sect">Learn</div><div class="card" style="padding:4px 14px">', '<div class="sect">Learn</div><div class="card" style="padding:4px 14px"><div class="item tap" data-go="papers"><span class="ic">📜</span><div class="grow"><b>Real past papers</b><small class="mute">' + papersTotal() + ' real questions · CSS, PPSC, KPPSC · answers checked</small></div><span class="chev">›</span></div>');
   return r;
 };
 const _vguideP = V.guide;
 V.guide = p => {
   const r = _vguideP(p);
-  if (PAPERS.length) r.html = '<div class="item tap card" data-go="papers" style="padding:12px 14px"><span class="ic">📜</span><div class="grow"><b>Try the real ' + esc(PAPERS[0].year) + ' MCQs</b><small class="mute">' + PAPERS.length + ' subjects · free</small></div><span class="chev">›</span></div>' + r.html;
+  if (PAPERS.length) r.html = '<div class="item tap card" data-go="papers" style="padding:12px 14px"><span class="ic">📜</span><div class="grow"><b>Try the real CSS 2025 MCQs</b><small class="mute">' + PAPERS.filter(x => /^CSS/.test(x.exam)).length + ' subjects · free</small></div><span class="chev">›</span></div>' + r.html;
   return r;
 };
 const _vhomeP = V.home;
 V.home = p => {
   const r = _vhomeP(p);
-  if (PAPERS.length) r.html = r.html.replace('<div class="tile tap" data-go="interview">', '<div class="tile tap" data-go="papers"><span>📜</span><b>Real papers</b><small>' + esc(PAPERS[0].year) + ' · free</small></div><div class="tile tap" data-go="subject" data-arg="ca"><span>📰</span><b>Current affairs</b><small>2024–26 · checked</small></div><div class="tile tap" data-go="interview">');
+  if (PAPERS.length) r.html = r.html.replace('<div class="tile tap" data-go="interview">', '<div class="tile tap" data-go="papers"><span>📜</span><b>Real papers</b><small>' + papersTotal() + ' · free</small></div><div class="tile tap" data-go="subject" data-arg="ca"><span>📰</span><b>Current affairs</b><small>2024–26 · checked</small></div><div class="tile tap" data-go="interview">');
   return r;
 };
 

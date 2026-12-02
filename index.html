@@ -25,7 +25,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Road to Sarkari Naukri — government jobs preparation</title>
-<meta name="description" content="Prepare for Pakistan's government jobs: police (ASI, SI, constable), teachers, FPSC, PPSC, KPPSC, SPSC, CSS, banks, revenue and more. Test patterns, 2,400+ MCQs, timed mocks with negative marking.">
+<meta name="description" content="Prepare for Pakistan's government jobs: police (ASI, SI, constable), teachers, FPSC, PPSC, KPPSC, SPSC, CSS, banks, revenue and more. Test patterns, 3,000+ MCQs, timed mocks with negative marking.">
 <meta name="theme-color" content="#0b6b43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -91,6 +91,7 @@ label.f{display:block;font-weight:600;margin:10px 0 0}
 .sect{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin:18px 2px 8px;font-weight:800}
 /* questions */
 .qtext{font-size:16.5px;font-weight:650;margin:4px 0 12px;white-space:pre-line}
+.srcchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.2px;color:var(--gold,#e8b04a);background:rgba(232,176,74,.12);border:1px solid rgba(232,176,74,.35);border-radius:999px;padding:3px 10px;margin:2px 0 6px}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;margin:0 0 9px;font:inherit;cursor:pointer}
 .opt .k{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--acs);color:var(--ac);font-size:13px}
 .opt.sel{border-color:var(--ac);background:var(--acs)}
@@ -404,6 +405,10 @@ const SUBJECTS = [
   { id: 'rsn', n: 'Reasoning', u: 'ذہنی آزمائش', c: '#8d9bb0', topics: [
     ['rs_series', 'Number & Letter Series'], ['rs_code', 'Coding–Decoding'], ['rs_odd', 'Odd One Out & Analogies'],
     ['rs_dir', 'Directions & Relations'], ['rs_cal', 'Calendar & Clock']] },
+  { id: 'ca', n: 'Current Affairs', u: 'حالاتِ حاضرہ', c: '#e0670f', topics: [
+    ['ca_pk', 'Pakistan 2025–26'], ['ca_world', 'World 2024–26'], ['ca_sport', 'Sports, Science & Awards 2026']] },
+  { id: 'css', n: 'CSS Subjects', u: 'سی ایس ایس مضامین', c: '#8a6cf0', topics: [
+    ['cs_eco', 'Economics'], ['cs_ir', 'International Relations'], ['cs_pol', 'Political Science']] },
   { id: 'comp', n: 'Computer', u: 'کمپیوٹر', c: '#3cc0d8', topics: [
     ['cp_basic', 'Hardware & Basics'], ['cp_office', 'MS Office & Shortcuts'], ['cp_net', 'Internet & Networks'],
     ['cp_abbr', 'Computer Abbreviations']] },
@@ -426,23 +431,23 @@ const SUBJECTS = [
    neg = marks cut per wrong answer (0 = none). pass = percent needed. */
 const COURSES = {
   general: { n: 'General Screening Test', short: 'General', min: 90, neg: 0, pass: 40,
-    split: [['gk', 15], ['pak', 15], ['isl', 10], ['sci', 10], ['eng', 15], ['urdu', 10], ['math', 10], ['comp', 10], ['rsn', 5]],
+    split: [['gk', 10], ['ca', 5], ['pak', 15], ['isl', 10], ['sci', 10], ['eng', 15], ['urdu', 10], ['math', 10], ['comp', 10], ['rsn', 5]],
     sure: 'Typical one-paper MCQ test used by public service commissions and testing services for many posts.',
     tips: ['Most marks come from GK, Pakistan Affairs, English and Islamiat — make them strong first.', 'Practise 100 MCQs in 90 minutes at least twice a week.', 'Read your advert: it gives the exact syllabus and whether wrong answers cut marks.'] },
   css: { n: 'CSS — MCQ-Based Preliminary Test (MPT)', short: 'CSS MPT', min: 200, neg: 0, pass: 33,
-    split: [['eng', 50], ['math', 35], ['rsn', 25], ['gk', 20], ['pak', 20], ['sci', 10], ['isl', 20], ['urdu', 20]],
+    split: [['eng', 50], ['math', 35], ['rsn', 25], ['gk', 10], ['ca', 10], ['pak', 20], ['sci', 10], ['isl', 20], ['urdu', 20]],
     sure: 'FPSC MPT: 200 MCQs in 200 minutes, no negative marking, 33% (66 marks) to pass. English 50, General Ability 60 (maths and reasoning), General Knowledge 50, Islamiat 20, Urdu 20.',
     tips: ['The MPT only qualifies you — the written exam decides merit. Pass it early and spend the year on written papers.', 'General Ability (maths + reasoning) is where most candidates lose marks: drill it daily.', 'The written exam: Essay, English Précis & Composition, General Science & Ability, Current Affairs, Pakistan Affairs and Islamiat, plus 600 marks of optional subjects.'] },
   fpsc: { n: 'FPSC BS-16/17 General Recruitment', short: 'FPSC', min: 100, neg: 0.25, pass: 40,
-    split: [['eng', 20], ['gk', 20], ['pak', 15], ['sci', 15], ['math', 15], ['isl', 5], ['comp', 10]],
+    split: [['eng', 20], ['gk', 15], ['ca', 5], ['pak', 15], ['sci', 15], ['math', 15], ['isl', 5], ['comp', 10]],
     sure: 'FPSC instructions: BS-16/17 posts sit one 100-mark MCQ paper, 100 minutes, 0.25 cut for each wrong answer, 40% to pass. English is usually Part I (20); the other 80 vary by post.',
     tips: ['Wrong answers cost 0.25 — skip a question you cannot narrow to two options.', 'Your advert links the exact syllabus for your case number; read it before you start.', 'Many BS-16/17 papers have a professional part: add your field subject after the general one is solid.'] },
   ppsc: { n: 'PPSC One-Paper Test', short: 'PPSC', min: 90, neg: 0, pass: 40,
-    split: [['gk', 20], ['pak', 15], ['isl', 15], ['eng', 15], ['urdu', 10], ['math', 10], ['sci', 5], ['comp', 10]],
+    split: [['gk', 15], ['ca', 5], ['pak', 15], ['isl', 15], ['eng', 15], ['urdu', 10], ['math', 10], ['sci', 5], ['comp', 10]],
     sure: 'Usually 100 MCQs in 90 minutes; whether wrong answers cut marks differs by post — check your advert.',
     tips: ['PPSC repeats its style: Pakistan Affairs, Islamiat and GK carry the most questions.', 'Punjab-specific GK (districts, rivers, history of Lahore) appears often.', 'Set negative marking in "My advert" if your advert says so.'] },
   provincial: { n: 'KPPSC / SPSC / BPSC Screening Test', short: 'Provincial PSC', min: 90, neg: 0, pass: 40,
-    split: [['gk', 20], ['pak', 20], ['isl', 15], ['eng', 20], ['math', 10], ['sci', 5], ['comp', 10]],
+    split: [['gk', 15], ['ca', 5], ['pak', 20], ['isl', 15], ['eng', 20], ['math', 10], ['sci', 5], ['comp', 10]],
     sure: 'Provincial commissions use a 100-MCQ screening test for most posts; the split varies by post.',
     tips: ['Add your province\'s own geography and history — it is tested often.', 'English and Pakistan Affairs carry the most weight in screening tests.'] },
   police: { n: 'Police Constable / Lady Constable', short: 'Constable', min: 60, neg: 0, pass: 50,
@@ -450,11 +455,11 @@ const COURSES = {
     sure: 'KP (ETEA): 80 MCQs — English 15, Urdu 15, Islamiat 15, GK + Pakistan Studies 20, Maths 15 — plus a short written part. Punjab and Sindh patterns vary; check your advert.',
     tips: ['Matric-level questions: speed and accuracy matter more than depth.', 'The physical test comes first in many provinces — train running from day one.', 'Urdu and Islamiat are easy marks: do not leave them for the end.'] },
   policeo: { n: 'Police ASI / Sub-Inspector', short: 'ASI / SI', min: 90, neg: 0.25, pass: 40,
-    split: [['gk', 20], ['pak', 15], ['isl', 10], ['eng', 15], ['law', 25], ['comp', 10], ['rsn', 5]],
+    split: [['gk', 15], ['ca', 5], ['pak', 15], ['isl', 10], ['eng', 15], ['law', 25], ['comp', 10], ['rsn', 5]],
     sure: 'Commissions test general knowledge plus law and policing (Police Order 2002, Police Rules 1934, PPC, CrPC). Sub-Inspector tests have used 0.25 negative marking.',
     tips: ['Law and policing decide the merit list: learn the key PPC and CrPC sections by number.', 'Know the Constitution\'s fundamental rights articles.', 'Expect a psychological test and interview after the written test.'] },
   federalle: { n: 'FIA / Motorway / Federal Forces', short: 'Federal LEA', min: 90, neg: 0, pass: 40,
-    split: [['gk', 20], ['pak', 15], ['isl', 10], ['eng', 20], ['math', 10], ['rsn', 10], ['law', 5], ['comp', 10]],
+    split: [['gk', 15], ['ca', 5], ['pak', 15], ['isl', 10], ['eng', 20], ['math', 10], ['rsn', 10], ['law', 5], ['comp', 10]],
     sure: 'Federal law-enforcement tests (often through FPSC or testing services) mix general knowledge, English, reasoning and basic law.',
     tips: ['Reasoning and English decide many of these tests.', 'Physical and medical standards apply — check them in the advert.'] },
   forces: { n: 'Army / Navy / PAF (Soldier, Sailor, Airman)', short: 'Forces', min: 60, neg: 0, pass: 50,
@@ -462,15 +467,15 @@ const COURSES = {
     sure: 'Initial tests for soldiers, sailors and airmen combine an intelligence (reasoning) test with an academic test at Matric/Intermediate level.',
     tips: ['The intelligence test is timed and fast: practise reasoning daily.', 'Officer entries (PMA, PAF GD(P), Navy PN cadet) are covered by Road to Kakul.'] },
   teacher: { n: 'Teachers (PST / EST / SST / Educators)', short: 'Teachers', min: 90, neg: 0, pass: 40,
-    split: [['gk', 15], ['pak', 10], ['isl', 10], ['eng', 15], ['urdu', 10], ['math', 10], ['edu', 20], ['comp', 10]],
+    split: [['gk', 10], ['ca', 5], ['pak', 10], ['isl', 10], ['eng', 15], ['urdu', 10], ['math', 10], ['edu', 20], ['comp', 10]],
     sure: 'Teacher recruitment tests combine general knowledge with teaching methods (pedagogy); subject specialists add their own subject.',
     tips: ['Pedagogy questions are predictable: learning theories, Bloom\'s taxonomy, assessment types.', 'Subject-specific posts (SST Science, English...) add the subject itself — revise your graduation subject.'] },
   clerk: { n: 'Assistant / Clerk / Data Entry Operator', short: 'Clerical', min: 90, neg: 0, pass: 40,
-    split: [['gk', 15], ['pak', 15], ['isl', 10], ['eng', 15], ['urdu', 10], ['math', 10], ['comp', 20], ['rsn', 5]],
+    split: [['gk', 10], ['ca', 5], ['pak', 15], ['isl', 10], ['eng', 15], ['urdu', 10], ['math', 10], ['comp', 20], ['rsn', 5]],
     sure: 'Clerical and assistant posts test general knowledge, language and computer skills; many add a typing test.',
     tips: ['Computer questions (MS Office, shortcuts) are a fifth of many clerical papers.', 'Typing speed is tested separately for clerks and data entry posts — practise 30+ words a minute.'] },
   revenue: { n: 'Patwari / Naib Tehsildar / Tehsildar', short: 'Revenue', min: 90, neg: 0, pass: 40,
-    split: [['gk', 15], ['pak', 15], ['isl', 10], ['eng', 10], ['urdu', 10], ['math', 10], ['comp', 10], ['rev', 20]],
+    split: [['gk', 10], ['ca', 5], ['pak', 15], ['isl', 10], ['eng', 10], ['urdu', 10], ['math', 10], ['comp', 10], ['rev', 20]],
     sure: 'Revenue posts test general knowledge plus land records, measurement and revenue law basics.',
     tips: ['Learn every revenue record by name: jamabandi, khasra girdawari, intiqal, fard.', 'Land measurement conversions (marla, kanal, acre) are easy marks.'] },
   bank: { n: 'Bank Officers (SBP, NBP, BOP, ZTBL)', short: 'Banks', min: 90, neg: 0, pass: 40,
@@ -960,7 +965,13 @@ const NOTES = {
   ed_child: ['Individual differences: children differ in ability, interest and pace.', 'Intrinsic motivation comes from interest; extrinsic from rewards and marks.', 'Inclusive education teaches all children together, including those with special needs.', 'Article 25-A: free and compulsory education for ages 5 to 16.'],
   rv_terms: ['Jamabandi: the record of rights (ownership and cultivation). Khasra Girdawari: crop inspection each harvest.', 'Intiqal (mutation): change of ownership entered in the record. Fard: a certified copy for a piece of land.', 'Khewat: ownership holding number. Khatauni: cultivation (tenancy) holding number.', 'Shajra Kishtwar: the village field map. Rabi: winter crop; Kharif: summer crop.'],
   rv_meas: ['1 kanal = 20 marla; 1 acre = 8 kanal; 1 murabba (square) = 25 acres.', '1 marla (revenue) = 272.25 sq ft; 1 kanal = 5,445 sq ft; 1 acre = 43,560 sq ft.', '1 hectare ≈ 2.47 acres.'],
-  rv_law: ['The patwari keeps the village records; the kanungo (girdawar) supervises patwaris.', 'The Tehsildar heads revenue in a tehsil; the Deputy Commissioner is the district Collector.', 'The Board of Revenue is the highest revenue authority of a province.', 'Punjab Land Revenue Act, 1967; computerised records by the Punjab Land Records Authority.']
+  rv_law: ['The patwari keeps the village records; the kanungo (girdawar) supervises patwaris.', 'The Tehsildar heads revenue in a tehsil; the Deputy Commissioner is the district Collector.', 'The Board of Revenue is the highest revenue authority of a province.', 'Punjab Land Revenue Act, 1967; computerised records by the Punjab Land Records Authority.'],
+  ca_pk: ['27th Amendment (Nov 2025): a new Federal Constitutional Court (first Chief Justice: Aminuddin Khan) and a Chief of Defence Forces (first: Field Marshal Asim Munir).', '26th Amendment (Oct 2024): a parliamentary committee picks the Chief Justice; Article 9A gives the right to a clean environment.', 'Field Marshals of Pakistan: Ayub Khan (1959) and Asim Munir (May 2025). Operation Bunyan-um-Marsoos: 10 May 2025.', 'Budget 2026-27: Rs 18.77 trillion; growth target 4%; defence about Rs 3.01 trillion.', 'Defence pacts: Saudi Arabia (Strategic Mutual Defence Agreement, Sept 2025); Saudi Arabia + Türkiye (Mecca agreement, 7 Aug 2026).', 'First Pakistani astronaut: Muhammad Zeeshan Ali, Shenzhou-24, November 2026. 5G auction: March 2026, about US$507 million.'],
+  ca_world: ['COP29: Baku, Azerbaijan (2024). COP30: Belém, Brazil (2025). COP31: Antalya, Türkiye (2026).', 'G20: Rio de Janeiro (2024), Johannesburg (2025), USA (2026). BRICS 2026: India.', 'FIFA World Cup 2026: USA, Canada and Mexico; winner Spain. Winter Olympics 2026: Milan–Cortina.', 'Artemis II (2026): first crewed flight around the Moon since Apollo 17 (1972).', 'UN Secretary-General António Guterres\' second term ends on 31 December 2026.', 'South Korea: martial law on 3 December 2024. Saudi–Iran ties restored on 10 March 2023 (China mediated).'],
+  ca_sport: ['T20 World Cup 2026 (India and Sri Lanka): India won their third title.', 'PSL 2026: Peshawar Zalmi (second title), captain Babar Azam.', 'Champions Trophy 2025: hosted by Pakistan, won by India.', 'Paris 2024: Arshad Nadeem won javelin gold with an Olympic record of 92.97 m.', 'Nobel Prizes are announced every October; the Peace Prize is given in Oslo, the others in Stockholm.'],
+  cs_eco: ['GDP = C + I + G + (X − M). GNP = GDP + net income from abroad.', 'Phillips curve: inflation vs unemployment. Okun\'s law: unemployment vs output. Laffer curve: tax rate vs tax revenue.', 'IS curve: goods market; LM curve: money market. Keynes: more money, lower interest.', 'Adam Smith: absolute advantage; David Ricardo: comparative advantage.', 'Unemployment: frictional (between jobs), structural (skills mismatch), cyclical (business cycle), seasonal.', 'Fiscal policy = taxes and spending (automatic stabilisers); monetary policy = money supply and interest (central bank).'],
+  cs_ir: ['Modern state system: Peace of Westphalia, 1648. Anarchy in IR = no world government above states.', 'Realism: power and security (Morgenthau, Waltz). Liberalism: cooperation and institutions (Kant, Locke). Democratic peace: Kant\'s "Perpetual Peace".', 'Heartland: Mackinder. Rimland: Spykman. Sea power: Mahan. Containment: George Kennan (1946–47).', 'Cold War milestones: NATO 1949, Cuban Missile Crisis 1962, SALT-I 1972, USSR dissolved December 1991.', 'First IR department: Aberystwyth, 1919. League of Nations: proposed by Woodrow Wilson.', 'SDGs: 17 goals for 2030. Weapons of mass destruction: nuclear, chemical and biological.'],
+  cs_pol: ['Ibn Khaldun: cycle of rise and fall of states (asabiyyah). Al-Mawardi: Al-Ahkam al-Sultaniyya.', 'Social contract: Hobbes, Locke, Rousseau. Hegemony: Gramsci. "End of History": Fukuyama.', 'Separation of powers: Montesquieu; main feature of the presidential system.', 'Parliamentary system: president is the titular head; the prime minister is the real executive.', 'The constitution is the supreme law. "Law" comes from the old Teutonic word "lag".'],
 };
 
 ;
@@ -996,6 +1007,8 @@ function Q(t, list) {
     BANK.qs.push({ id: qid(t, q + '|' + r), t, q, o: [r, w1, w2, w3], a: 0, e: e || '' });
   }
 }
+// real past-paper questions: like Q, plus the paper they came from (shown on the question, listed in "Real papers")
+function QP(src, t, list) { const n = BANK.qs.length; Q(t, list); for (let i = n; i < BANK.qs.length; i++) BANK.qs[i].src = src; }
 function fill(s, a, b) { return String(s).split('{a}').join(a).split('{b}').join(b); }
 function F(tb) {
   BANK.tables.push(tb);
@@ -1942,17 +1955,86 @@ F({ t: 'gk_cap', q: 'What is the capital of {a}?', r: '{b} is the capital of whi
   ['Somalia', 'Mogadishu'], ['South Korea', 'Seoul'], ['Spain', 'Madrid'], ['Sudan', 'Khartoum'], ['Sweden', 'Stockholm'],
   ['Switzerland', 'Bern'], ['Syria', 'Damascus'], ['Tajikistan', 'Dushanbe'], ['Thailand', 'Bangkok'], ['Tunisia', 'Tunis'],
   ['Turkey', 'Ankara'], ['Turkmenistan', 'Ashgabat'], ['Ukraine', 'Kyiv'], ['United Arab Emirates', 'Abu Dhabi'], ['United Kingdom', 'London'],
-  ['United States', 'Washington, D.C.'], ['Uzbekistan', 'Tashkent'], ['Vietnam', 'Hanoi'], ['Yemen', 'Sana\'a'], ['North Korea', 'Pyongyang']] });
+  ['United States', 'Washington, D.C.'], ['Uzbekistan', 'Tashkent'], ['Vietnam', 'Hanoi'], ['Yemen', 'Sana\'a'], ['North Korea', 'Pyongyang'],
+  // every other UN member (open data: mledoze/countries, ODbL); disputed or multi-capital countries are left out
+  ['Angola', 'Luanda'], ['Antigua and Barbuda', 'Saint John\'s'], ['Armenia', 'Yerevan'], ['The Bahamas', 'Nassau'],
+  ['Barbados', 'Bridgetown'], ['Belarus', 'Minsk'], ['Belize', 'Belmopan'], ['Benin', 'Porto-Novo'],
+  ['Bosnia and Herzegovina', 'Sarajevo'], ['Botswana', 'Gaborone'], ['Bulgaria', 'Sofia'], ['Burkina Faso', 'Ouagadougou'],
+  ['Burundi', 'Gitega'], ['Cambodia', 'Phnom Penh'], ['Cameroon', 'Yaoundé'], ['Cape Verde', 'Praia'],
+  ['Central African Republic', 'Bangui'], ['Chad', 'N\'Djamena'], ['Colombia', 'Bogotá'], ['Comoros', 'Moroni'],
+  ['Republic of the Congo', 'Brazzaville'], ['Costa Rica', 'San José'], ['Croatia', 'Zagreb'], ['Cyprus', 'Nicosia'],
+  ['Czech Republic', 'Prague'], ['Democratic Republic of the Congo', 'Kinshasa'], ['Dominica', 'Roseau'], ['Dominican Republic', 'Santo Domingo'],
+  ['Ecuador', 'Quito'], ['El Salvador', 'San Salvador'], ['Eritrea', 'Asmara'], ['Estonia', 'Tallinn'],
+  ['Fiji', 'Suva'], ['Gabon', 'Libreville'], ['The Gambia', 'Banjul'], ['Georgia', 'Tbilisi'],
+  ['Ghana', 'Accra'], ['Grenada', 'St. George\'s'], ['Guinea', 'Conakry'], ['Guyana', 'Georgetown'],
+  ['Haiti', 'Port-au-Prince'], ['Honduras', 'Tegucigalpa'], ['Iceland', 'Reykjavík'], ['Indonesia', 'Jakarta'],
+  ['Côte d\'Ivoire', 'Yamoussoukro'], ['Jamaica', 'Kingston'], ['Kiribati', 'South Tarawa'], ['Laos', 'Vientiane'],
+  ['Latvia', 'Riga'], ['Lesotho', 'Maseru'], ['Liberia', 'Monrovia'], ['Liechtenstein', 'Vaduz'],
+  ['Lithuania', 'Vilnius'], ['Madagascar', 'Antananarivo'], ['Malawi', 'Lilongwe'], ['Mali', 'Bamako'],
+  ['Malta', 'Valletta'], ['Marshall Islands', 'Majuro'], ['Mauritania', 'Nouakchott'], ['Mauritius', 'Port Louis'],
+  ['Micronesia', 'Palikir'], ['Moldova', 'Chișinău'], ['Mongolia', 'Ulaanbaatar'], ['Montenegro', 'Podgorica'],
+  ['Mozambique', 'Maputo'], ['Namibia', 'Windhoek'], ['Nicaragua', 'Managua'], ['Niger', 'Niamey'],
+  ['North Macedonia', 'Skopje'], ['Pakistan', 'Islamabad'], ['Palau', 'Ngerulmud'], ['Papua New Guinea', 'Port Moresby'],
+  ['Paraguay', 'Asunción'], ['Peru', 'Lima'], ['Romania', 'Bucharest'], ['Rwanda', 'Kigali'],
+  ['Saint Kitts and Nevis', 'Basseterre'], ['Saint Lucia', 'Castries'], ['Saint Vincent and the Grenadines', 'Kingstown'], ['Samoa', 'Apia'],
+  ['Senegal', 'Dakar'], ['Serbia', 'Belgrade'], ['Seychelles', 'Victoria'], ['Sierra Leone', 'Freetown'],
+  ['Slovakia', 'Bratislava'], ['Slovenia', 'Ljubljana'], ['Solomon Islands', 'Honiara'], ['South Sudan', 'Juba'],
+  ['Suriname', 'Paramaribo'], ['Tanzania', 'Dodoma'], ['Timor-Leste', 'Dili'], ['Togo', 'Lomé'],
+  ['Tonga', 'Nuku\'alofa'], ['Trinidad and Tobago', 'Port of Spain'], ['Tuvalu', 'Funafuti'], ['Uganda', 'Kampala'],
+  ['Uruguay', 'Montevideo'], ['Vanuatu', 'Port Vila'], ['Venezuela', 'Caracas'], ['Zambia', 'Lusaka'],
+  ['Zimbabwe', 'Harare']] });
 
 F({ t: 'gk_cap', q: 'What is the currency of {a}?', r: 'The {b} is the currency of which country?', card: 'Currency of {a}', x: 'The currency of {a} is the {b}.', rows: [
-  ['Afghanistan', 'Afghani'], ['Bangladesh', 'Taka'], ['China', 'Yuan (Renminbi)'], ['Japan', 'Yen'], ['South Korea', 'Won'],
-  ['Malaysia', 'Ringgit'], ['Indonesia', 'Rupiah'], ['Thailand', 'Baht'], ['Bhutan', 'Ngultrum'], ['Maldives', 'Rufiyaa'],
-  ['Iran', 'Rial'], ['Saudi Arabia', 'Riyal'], ['United Arab Emirates', 'Dirham'], ['Kuwait', 'Dinar'], ['Turkey', 'Lira'],
-  ['United Kingdom', 'Pound sterling'], ['Russia', 'Ruble'], ['Brazil', 'Real'], ['South Africa', 'Rand'], ['Nigeria', 'Naira'],
-  ['Vietnam', 'Dong'], ['Philippines', 'Peso'], ['Poland', 'Złoty'], ['Switzerland', 'Swiss franc'], ['Sweden', 'Krona'],
-  ['Myanmar', 'Kyat'], ['Tajikistan', 'Somoni'], ['Kazakhstan', 'Tenge'], ['Turkmenistan', 'Manat'], ['Ukraine', 'Hryvnia'],
-  ['Israel', 'Shekel'], ['Germany', 'Euro'], ['Sri Lanka', 'Rupee'], ['Mexico', 'Peso'], ['Iraq', 'Dinar'], ['Morocco', 'Dirham'],
-  ['Qatar', 'Riyal'], ['Kenya', 'Shilling'], ['Norway', 'Krone'], ['Egypt', 'Pound']] });
+  // all UN members (mledoze/countries, ODbL). The third item groups the same money under another spelling
+  // (rial/riyal, krone/krona...), so one is never offered as the 'wrong' answer for the other.
+  ['Afghanistan', 'Afghani'], ['Albania', 'Lek'], ['Algeria', 'Dinar', 'dinar'], ['Andorra', 'Euro'],
+  ['Angola', 'Kwanza'], ['Antigua and Barbuda', 'East Caribbean dollar', 'dollar'], ['Argentina', 'Peso'], ['Armenia', 'Dram'],
+  ['Australia', 'Dollar', 'dollar'], ['Austria', 'Euro'], ['Azerbaijan', 'Manat'], ['The Bahamas', 'Dollar', 'dollar'],
+  ['Bahrain', 'Dinar', 'dinar'], ['Bangladesh', 'Taka'], ['Barbados', 'Dollar', 'dollar'], ['Belarus', 'Ruble'],
+  ['Belgium', 'Euro'], ['Belize', 'Dollar', 'dollar'], ['Benin', 'CFA franc', 'franc'], ['Bhutan', 'Ngultrum'],
+  ['Bolivia', 'Boliviano'], ['Bosnia and Herzegovina', 'Convertible mark'], ['Botswana', 'Pula'], ['Brazil', 'Real'],
+  ['Brunei', 'Dollar', 'dollar'], ['Bulgaria', 'Euro'], ['Burkina Faso', 'CFA franc', 'franc'], ['Burundi', 'Franc', 'franc'],
+  ['Cambodia', 'Riel'], ['Cameroon', 'CFA franc', 'franc'], ['Canada', 'Dollar', 'dollar'], ['Cape Verde', 'Escudo'],
+  ['Central African Republic', 'CFA franc', 'franc'], ['Chad', 'CFA franc', 'franc'], ['Chile', 'Peso'], ['China', 'Yuan (Renminbi)'],
+  ['Colombia', 'Peso'], ['Comoros', 'Franc', 'franc'], ['Republic of the Congo', 'CFA franc', 'franc'], ['Costa Rica', 'Colón'],
+  ['Croatia', 'Euro'], ['Cuba', 'Peso'], ['Cyprus', 'Euro'], ['Czech Republic', 'Koruna', 'krone'],
+  ['Democratic Republic of the Congo', 'Franc', 'franc'], ['Denmark', 'Krone', 'krone'], ['Djibouti', 'Franc', 'franc'], ['Dominica', 'East Caribbean dollar', 'dollar'],
+  ['Dominican Republic', 'Peso'], ['Ecuador', 'US dollar', 'dollar'], ['Egypt', 'Pound', 'pound'], ['El Salvador', 'US dollar', 'dollar'],
+  ['Equatorial Guinea', 'CFA franc', 'franc'], ['Eritrea', 'Nakfa'], ['Estonia', 'Euro'], ['Eswatini', 'Lilangeni'],
+  ['Ethiopia', 'Birr'], ['Fiji', 'Dollar', 'dollar'], ['Finland', 'Euro'], ['France', 'Euro'],
+  ['Gabon', 'CFA franc', 'franc'], ['The Gambia', 'Dalasi'], ['Georgia', 'Lari'], ['Germany', 'Euro'],
+  ['Ghana', 'Cedi'], ['Greece', 'Euro'], ['Grenada', 'East Caribbean dollar', 'dollar'], ['Guatemala', 'Quetzal'],
+  ['Guinea', 'Franc', 'franc'], ['Guinea-Bissau', 'CFA franc', 'franc'], ['Guyana', 'Dollar', 'dollar'], ['Haiti', 'Gourde'],
+  ['Honduras', 'Lempira'], ['Hungary', 'Forint'], ['Iceland', 'Króna', 'krone'], ['India', 'Rupee', 'rupee'],
+  ['Indonesia', 'Rupiah', 'rupee'], ['Iran', 'Rial', 'rial'], ['Iraq', 'Dinar', 'dinar'], ['Ireland', 'Euro'],
+  ['Israel', 'Shekel'], ['Italy', 'Euro'], ['Côte d\'Ivoire', 'CFA franc', 'franc'], ['Jamaica', 'Dollar', 'dollar'],
+  ['Japan', 'Yen'], ['Jordan', 'Dinar', 'dinar'], ['Kazakhstan', 'Tenge'], ['Kenya', 'Shilling'],
+  ['Kiribati', 'Dollar', 'dollar'], ['Kuwait', 'Dinar', 'dinar'], ['Kyrgyzstan', 'Som', 'som'], ['Laos', 'Kip'],
+  ['Latvia', 'Euro'], ['Lebanon', 'Pound', 'pound'], ['Lesotho', 'Loti'], ['Liberia', 'Dollar', 'dollar'],
+  ['Libya', 'Dinar', 'dinar'], ['Liechtenstein', 'Swiss franc', 'franc'], ['Lithuania', 'Euro'], ['Luxembourg', 'Euro'],
+  ['Madagascar', 'Ariary'], ['Malawi', 'Kwacha'], ['Malaysia', 'Ringgit'], ['Maldives', 'Rufiyaa', 'rupee'],
+  ['Mali', 'CFA franc', 'franc'], ['Malta', 'Euro'], ['Marshall Islands', 'US dollar', 'dollar'], ['Mauritania', 'Ouguiya'],
+  ['Mauritius', 'Rupee', 'rupee'], ['Mexico', 'Peso'], ['Moldova', 'Leu'], ['Monaco', 'Euro'],
+  ['Mongolia', 'Tögrög'], ['Montenegro', 'Euro'], ['Morocco', 'Dirham'], ['Mozambique', 'Metical'],
+  ['Myanmar', 'Kyat'], ['Namibia', 'Dollar', 'dollar'], ['Nauru', 'Dollar', 'dollar'], ['Nepal', 'Rupee', 'rupee'],
+  ['Netherlands', 'Euro'], ['New Zealand', 'Dollar', 'dollar'], ['Nicaragua', 'Córdoba'], ['Niger', 'CFA franc', 'franc'],
+  ['Nigeria', 'Naira'], ['North Korea', 'Won'], ['North Macedonia', 'Denar', 'dinar'], ['Norway', 'Krone', 'krone'],
+  ['Oman', 'Rial', 'rial'], ['Pakistan', 'Rupee', 'rupee'], ['Palau', 'US dollar', 'dollar'], ['Panama', 'Balboa'],
+  ['Papua New Guinea', 'Kina'], ['Paraguay', 'Guaraní'], ['Peru', 'Sol'], ['Philippines', 'Peso'],
+  ['Poland', 'Złoty'], ['Portugal', 'Euro'], ['Qatar', 'Riyal', 'rial'], ['Romania', 'Leu'],
+  ['Russia', 'Ruble'], ['Rwanda', 'Franc', 'franc'], ['Saint Kitts and Nevis', 'East Caribbean dollar', 'dollar'], ['Saint Lucia', 'East Caribbean dollar', 'dollar'],
+  ['Saint Vincent and the Grenadines', 'East Caribbean dollar', 'dollar'], ['Samoa', 'Tālā'], ['San Marino', 'Euro'], ['Saudi Arabia', 'Riyal', 'rial'],
+  ['Senegal', 'CFA franc', 'franc'], ['Serbia', 'Dinar', 'dinar'], ['Seychelles', 'Rupee', 'rupee'], ['Sierra Leone', 'Leone'],
+  ['Singapore', 'Dollar', 'dollar'], ['Slovakia', 'Euro'], ['Slovenia', 'Euro'], ['Solomon Islands', 'Dollar', 'dollar'],
+  ['Somalia', 'Shilling'], ['South Africa', 'Rand'], ['South Korea', 'Won'], ['South Sudan', 'Pound', 'pound'],
+  ['Spain', 'Euro'], ['Sri Lanka', 'Rupee', 'rupee'], ['Sudan', 'Pound', 'pound'], ['Suriname', 'Dollar', 'dollar'],
+  ['Sweden', 'Krona', 'krone'], ['Switzerland', 'Swiss franc', 'franc'], ['Syria', 'Pound', 'pound'], ['São Tomé and Príncipe', 'Dobra'],
+  ['Tajikistan', 'Somoni', 'som'], ['Tanzania', 'Shilling'], ['Thailand', 'Baht'], ['Timor-Leste', 'US dollar', 'dollar'],
+  ['Togo', 'CFA franc', 'franc'], ['Tonga', 'Paʻanga'], ['Trinidad and Tobago', 'Dollar', 'dollar'], ['Tunisia', 'Dinar', 'dinar'],
+  ['Turkmenistan', 'Manat'], ['Tuvalu', 'Dollar', 'dollar'], ['Turkey', 'Lira'], ['Uganda', 'Shilling'],
+  ['Ukraine', 'Hryvnia'], ['United Arab Emirates', 'Dirham'], ['United Kingdom', 'Pound sterling', 'pound'], ['United States', 'US dollar', 'dollar'],
+  ['Uruguay', 'Peso'], ['Uzbekistan', 'Som', 'som'], ['Vanuatu', 'Vatu'], ['Venezuela', 'Bolívar'],
+  ['Vietnam', 'Dong'], ['Yemen', 'Rial', 'rial'], ['Zambia', 'Kwacha']] });
 
 F({ t: 'gk_org', q: 'Where is the headquarters of the {a}?', r: 'Which organisation has its headquarters in {b}?', card: 'Headquarters of the {a}', x: 'The {a} is headquartered in {b}.', rows: [
   ['United Nations (UN)', 'New York'], ['UNESCO', 'Paris'], ['World Health Organization (WHO)', 'Geneva'], ['World Trade Organization (WTO)', 'Geneva'],
@@ -2165,6 +2247,76 @@ Q('cp_net', [
 ]);
 
 ;
+/* src/bank/current.js */
+/* Current affairs, verified (2 Dec 2026). Every item was checked against at least two sources (official sites where
+   they exist: nobelprize.org, the ICC, FIFA, NASA; then Dawn, Tribune, Al Jazeera, Arab News, Reuters reports).
+   Events without a confirmation were left out (e.g. the next UN Secretary-General is not chosen yet). Refresh monthly;
+   the studio can push newer items through the pack. */
+Q('ca_pk', [
+  ['The 27th Constitutional Amendment was signed into law in:', 'November 2025', 'October 2024', 'April 2010', 'May 2018', 'President Asif Ali Zardari signed it on 13 November 2025.'],
+  ['Which new court did the 27th Amendment create?', 'Federal Constitutional Court', 'Federal Shariat Court', 'Supreme Appellate Court', 'Islamabad Constitutional Bench', 'Constitutional cases moved from the Supreme Court to the new Federal Constitutional Court.'],
+  ['Who became the first Chief Justice of the Federal Constitutional Court?', 'Justice Aminuddin Khan', 'Justice Yahya Afridi', 'Justice Mansoor Ali Shah', 'Justice Qazi Faez Isa', ''],
+  ['The 27th Amendment created which post as head of the armed forces?', 'Chief of Defence Forces', 'Commander-in-Chief', 'Supreme Commander', 'Chief of Joint Operations', ''],
+  ['Who became Pakistan\'s first Chief of Defence Forces?', 'Field Marshal Asim Munir', 'General Sahir Shamshad Mirza', 'Admiral Naveed Ashraf', 'Air Chief Marshal Zaheer Ahmed Babar Sidhu', ''],
+  ['Asim Munir is Pakistan\'s second Field Marshal. Who was the first?', 'Ayub Khan', 'Yahya Khan', 'Zia-ul-Haq', 'Raheel Sharif', 'General Asim Munir was promoted to Field Marshal in May 2025.'],
+  ['Pakistan\'s military operation against India on 10 May 2025 was named:', 'Bunyan-um-Marsoos', 'Zarb-e-Azb', 'Radd-ul-Fasaad', 'Swift Retort', ''],
+  ['Justice Yahya Afridi was the first Chief Justice appointed under which amendment?', '26th Amendment', '18th Amendment', '21st Amendment', '25th Amendment', 'The 26th Amendment (October 2024) gave the choice to a special parliamentary committee.'],
+  ['The Chief Justice of Pakistan (2026) is:', 'Justice Yahya Afridi', 'Justice Aminuddin Khan', 'Justice Umar Ata Bandial', 'Justice Gulzar Ahmed', ''],
+  ['The Chairman of the Senate of Pakistan (2026) is:', 'Yusuf Raza Gilani', 'Sadiq Sanjrani', 'Ayaz Sadiq', 'Raza Rabbani', ''],
+  ['The Speaker of the National Assembly (2026) is:', 'Sardar Ayaz Sadiq', 'Raja Pervaiz Ashraf', 'Asad Qaiser', 'Yusuf Raza Gilani', ''],
+  ['The Chief Election Commissioner of Pakistan (2026) is:', 'Sikandar Sultan Raja', 'Sardar Muhammad Raza', 'Fakhruddin G. Ebrahim', 'Justice (r) Shakeel Baloch', ''],
+  ['Pakistan\'s Federal Minister for Finance (2026) is:', 'Muhammad Aurangzeb', 'Ishaq Dar', 'Miftah Ismail', 'Shaukat Tarin', 'Ishaq Dar is Deputy Prime Minister and Foreign Minister.'],
+  ['Pakistan\'s Deputy Prime Minister and Foreign Minister (2026) is:', 'Ishaq Dar', 'Bilawal Bhutto Zardari', 'Khawaja Asif', 'Ahsan Iqbal', ''],
+  ['The total outlay of the federal budget 2026-27 is about:', 'Rs 18.77 trillion', 'Rs 14.5 trillion', 'Rs 22.1 trillion', 'Rs 9.9 trillion', 'Presented on 12 June 2026; up from about Rs 17.6 trillion the year before.'],
+  ['The GDP growth target in the budget 2026-27 is:', '4%', '6%', '2.5%', '5.5%', 'Inflation was targeted at 8.2%.'],
+  ['The defence allocation in the budget 2026-27 is about:', 'Rs 3.01 trillion', 'Rs 1.8 trillion', 'Rs 4.5 trillion', 'Rs 2.1 trillion', 'Roughly 2.1% of GDP.'],
+  ['Pakistan auctioned 5G spectrum in March 2026 for about:', 'US$ 507 million', 'US$ 1.2 billion', 'US$ 250 million', 'US$ 2 billion', '480 MHz were sold on 10 March 2026 by the PTA.'],
+  ['Which operator bought the largest share (190 MHz) in Pakistan\'s 5G auction?', 'Jazz', 'Zong', 'Ufone', 'Telenor', 'Ufone bought 180 MHz and Zong 110 MHz.'],
+  ['Pakistan\'s 5G spectrum auction was conducted by:', 'Pakistan Telecommunication Authority (PTA)', 'PEMRA', 'Ministry of Science', 'State Bank of Pakistan', ''],
+  ['The "Islamabad MoU" of 2026 was an agreement between:', 'The United States and Iran', 'India and Pakistan', 'Afghanistan and Pakistan', 'Saudi Arabia and Iran', 'Pakistan acted as mediator (with Qatar).'],
+  ['A key point of the Islamabad MoU was reopening:', 'The Strait of Hormuz', 'The Suez Canal', 'The Khyber Pass', 'The Strait of Malacca', ''],
+  ['Pakistan, Saudi Arabia and which country signed the Mecca joint defence agreement on 7 August 2026?', 'Türkiye', 'Qatar', 'Egypt', 'Indonesia', 'An attack on one is to be treated as an attack on all.'],
+  ['Pakistan and Saudi Arabia signed a Strategic Mutual Defence Agreement in:', 'September 2025', 'March 2024', 'January 2026', 'June 2023', ''],
+  ['Pakistan\'s first astronaut, who flew to China\'s Tiangong space station on Shenzhou-24 in November 2026, is:', 'Muhammad Zeeshan Ali', 'Khurram Daud', 'Namira Salim', 'Abdul Qadeer Khan', 'He was also the first foreign astronaut to visit Tiangong.'],
+  ['Pakistan is a non-permanent member of the UN Security Council for the term:', '2025–2026', '2023–2024', '2027–2028', '2021–2022', 'Its eighth term on the Council.'],
+  ['According to the 2023 census, Pakistan\'s population was about:', '241.5 million', '207.8 million', '221 million', '260 million', 'The 7th census, and the first digital one.']
+]);
+
+Q('ca_world', [
+  ['The 2026 FIFA World Cup was hosted by:', 'USA, Canada and Mexico', 'Qatar', 'Spain, Portugal and Morocco', 'Brazil and Argentina', 'The first World Cup with 48 teams.'],
+  ['Who won the 2026 FIFA World Cup?', 'Spain', 'Argentina', 'France', 'Brazil', 'Spain beat Argentina 1–0 after extra time on 19 July 2026 — their second title.'],
+  ['Who scored the winning goal in the 2026 FIFA World Cup final?', 'Ferran Torres', 'Lamine Yamal', 'Lionel Messi', 'Pedri', 'In the 106th minute.'],
+  ['The 2026 Winter Olympics were held in:', 'Milan and Cortina d\'Ampezzo, Italy', 'Beijing, China', 'Oslo, Norway', 'Salt Lake City, USA', '6–22 February 2026.'],
+  ['Who became Iran\'s Supreme Leader in March 2026?', 'Mojtaba Khamenei', 'Masoud Pezeshkian', 'Ali Larijani', 'Abbas Araghchi', 'Named on 8 March 2026 by the Assembly of Experts — the third Supreme Leader since 1979.'],
+  ['NASA\'s Artemis II mission (April 2026) was the first crewed flight to the Moon since:', 'Apollo 17 (1972)', 'Apollo 11 (1969)', 'Apollo 13 (1970)', 'Gemini 12 (1966)', 'A lunar flyby: launched 1 April, splashed down 10 April 2026.'],
+  ['Artemis II carried the first astronaut from which country on a Moon mission?', 'Canada', 'Japan', 'India', 'United Kingdom', 'Jeremy Hansen of Canada flew with Reid Wiseman, Victor Glover and Christina Koch.'],
+  ['The UN climate conference COP31 (2026) was held in:', 'Antalya, Türkiye', 'Belém, Brazil', 'Baku, Azerbaijan', 'Dubai, UAE', ''],
+  ['The 2026 NATO summit was held in:', 'Ankara', 'The Hague', 'Washington', 'Vilnius', ''],
+  ['Which country holds the G20 presidency in 2026?', 'United States', 'South Africa', 'India', 'Brazil', ''],
+  ['Which country chairs BRICS in 2026?', 'India', 'Brazil', 'Russia', 'China', ''],
+  ['UN Secretary-General António Guterres\'s term ends on:', '31 December 2026', '31 December 2025', '30 June 2027', '31 December 2027', 'His successor takes office on 1 January 2027.'],
+  ['The 2026 Summer Youth Olympics — the first Olympic event in Africa — were held in:', 'Dakar, Senegal', 'Cairo, Egypt', 'Nairobi, Kenya', 'Lagos, Nigeria', ''],
+  ['The 2026 Commonwealth Games were held in:', 'Glasgow', 'Birmingham', 'Melbourne', 'Delhi', ''],
+  ['The 2026 Asian Games were hosted by:', 'Aichi–Nagoya, Japan', 'Hangzhou, China', 'Jakarta, Indonesia', 'Doha, Qatar', '']
+]);
+
+Q('ca_sport', [
+  ['Who won the 2026 ICC Men\'s T20 World Cup?', 'India', 'New Zealand', 'Australia', 'Pakistan', 'India beat New Zealand by 96 runs in Ahmedabad on 8 March 2026.'],
+  ['India\'s 2026 T20 World Cup win was its:', 'Third title', 'First title', 'Second title', 'Fourth title', 'The first team to win the T20 World Cup three times.'],
+  ['The 2026 Men\'s T20 World Cup was co-hosted by:', 'India and Sri Lanka', 'Pakistan and the UAE', 'Australia and New Zealand', 'England and Wales', ''],
+  ['Who won the Pakistan Super League 2026 (PSL 11)?', 'Peshawar Zalmi', 'Hyderabad Kingsmen', 'Lahore Qalandars', 'Islamabad United', 'Zalmi beat Hyderabad Kingsmen by 5 wickets on 3 May 2026 at Gaddafi Stadium, Lahore.'],
+  ['Peshawar Zalmi\'s PSL 2026 win was their:', 'Second title', 'First title', 'Third title', 'Fourth title', 'Their first was in 2017.'],
+  ['Who captained Peshawar Zalmi to the PSL 2026 title?', 'Babar Azam', 'Shaheen Shah Afridi', 'Mohammad Rizwan', 'Shadab Khan', ''],
+  ['Pakistan hosted the ICC Champions Trophy in 2025. Who won it?', 'India', 'Pakistan', 'New Zealand', 'Australia', ''],
+  ['The 2026 Nobel Peace Prize was awarded to:', 'Navi (Navanethem) Pillay', 'Malala Yousafzai', 'Narges Mohammadi', 'Maria Corina Machado', 'For her efforts to promote peace and international law.'],
+  ['The 2026 Nobel Prize in Literature was awarded to:', 'Anne Carson', 'Han Kang', 'Jon Fosse', 'László Krasznahorkai', ''],
+  ['The 2026 Nobel Prize in Physics went to Francis Halzen for work on:', 'The IceCube Neutrino Observatory', 'Quantum computing', 'Gravitational waves', 'Black hole imaging', 'For the discovery of high-energy neutrinos of astrophysical origin.'],
+  ['The 2026 Nobel Prize in Physiology or Medicine was for:', 'Optogenetics (light-gated ion channels)', 'mRNA vaccines', 'The CRISPR gene editor', 'microRNA', 'Karl Deisseroth, Peter Hegemann and Georg Nagel.'],
+  ['The 2026 Nobel Prize in Chemistry went to Henri B. Kagan and:', 'Kenso Soai', 'David Baker', 'Omar Yaghi', 'Demis Hassabis', 'For non-linear effects and autocatalysis in asymmetric synthesis.'],
+  ['The 2026 Nobel Prize in Economic Sciences went to Robert E. Hall and:', 'Michael Woodford', 'Daron Acemoglu', 'Joel Mokyr', 'Claudia Goldin', 'For microeconomic foundations of macroeconomic stabilisation.']
+]);
+
+;
 /* src/bank/islamiat2.js */
 /* Islamiat, second part: Prophets and their peoples, angels, Hadith collections, Tafsir, months, Seerah and history.
    Only points the standard Pakistani textbooks agree on; disputed counts and dates are left out. */
@@ -2287,6 +2439,204 @@ Q('is_pillars', [
   ['The prayer offered to seek guidance in a decision is Salat-ul-:', 'Istikhara', 'Istisqa', 'Tasbih', 'Kusuf', ''],
   ['Staying in the mosque for worship in the last ten days of Ramadan is:', 'I\'tikaf', 'Tarawih', 'Qiyam', 'Sehri', ''],
   ['Belief in the finality of prophethood is called belief in:', 'Khatm-e-Nabuwwat', 'Tawheed', 'Risalat', 'Akhirat', '']
+]);
+
+;
+/* src/bank/past.js */
+/* Real questions from the CSS 2025 MCQ papers (FPSC, February 2025), as reported by preparation sites. Every answer
+   was checked again by hand on 2 Dec 2026. Items whose site answer was wrong or open to argument were left out
+   (e.g. "first African country to gain independence", "the 7th NFC Award year", "largest trading partner of India").
+   Where the paper's right option is "None of these", the explanation gives the actual answer. */
+const P25 = 'CSS 2025';
+
+QP(P25 + ' · Current Affairs', 'ca_world', [
+  ['The UN Climate Change Conference 2024 (COP29) was held in:', 'Azerbaijan', 'Tajikistan', 'Turkmenistan', 'Kazakhstan', 'COP29 was held in Baku, Azerbaijan, in November 2024.'],
+  ['When did Dr Muhammad Yunus win the Nobel Peace Prize?', '2006', '1996', '2009', '2014', 'He shared it with the Grameen Bank he founded.'],
+  ['The British constitution can be amended by:', 'A simple majority of Parliament', 'A two-thirds majority', 'A three-fourths majority', 'A referendum only', 'The British constitution is unwritten and flexible: an ordinary Act of Parliament changes it.'],
+  ['Ismail Haniyeh was killed in Tehran on:', '31 July 2024', '30 July 2024', '3 July 2024', '13 July 2024', ''],
+  ['Arshad Nadeem won Olympic gold at Paris 2024 with a javelin throw of:', '92.97 metres', '81.55 metres', '89.45 metres', '82.15 metres', 'It was also a new Olympic record.'],
+  ['The Special Investment Facilitation Council (SIFC) was created to promote:', 'Investment', 'Tourism', 'Exports of textiles', 'Remittances', 'SIFC was set up in June 2023 to bring in foreign investment.'],
+  ['Donald Trump threatened to take back the Panama Canal, mainly citing:', 'High fees charged to US ships', 'A border dispute', 'Drug trafficking', 'A canal accident', ''],
+  ['Saudi Arabia and Iran agreed to restore diplomatic relations, in a deal brokered by China, on:', '10 March 2023', '10 May 2023', '10 December 2023', '10 January 2023', ''],
+  ['According to SIPRI, the world\'s largest importer of major arms (2019–23) was:', 'India', 'Saudi Arabia', 'UAE', 'Qatar', ''],
+  ['The G20 summit of 2024 was held in:', 'Rio de Janeiro', 'New Delhi', 'Tokyo', 'Johannesburg', 'Brazil held the G20 presidency in 2024.'],
+  ['Pakistan\'s largest single export destination is:', 'United States', 'China', 'United Kingdom', 'UAE', ''],
+  ['The Wakhan Corridor belongs to:', 'Afghanistan', 'Tajikistan', 'Uzbekistan', 'China', 'This thin strip of Afghanistan separates Pakistan from Tajikistan.'],
+  ['South Korea\'s President Yoon Suk Yeol declared martial law on:', '3 December 2024', '13 December 2024', '30 December 2024', '3 November 2024', 'Parliament voted it down within hours; he was later impeached.'],
+]);
+QP(P25 + ' · Current Affairs', 'pk_const', [
+  ['Which Article of Pakistan\'s Constitution gives the right to a clean and healthy environment?', 'Article 9A', 'Article 8A', 'Article 7A', 'Article 25A', 'Article 9A was added by the 26th Amendment (2024). Article 25A is the right to education.'],
+]);
+
+QP(P25 + ' · Pakistan Affairs', 'pk_post', [
+  ['The Tashkent Agreement between Pakistan and India was signed on:', '10 January 1966', '10 February 1966', '10 March 1966', '10 January 1965', 'It ended the 1965 war; the Soviet Union mediated.'],
+  ['Pakistan\'s Second Five-Year Plan was launched in:', '1960', '1957', '1958', '1955', 'It ran from 1960 to 1965.'],
+  ['Who was the first Governor of East Pakistan (East Bengal)?', 'Sir Frederick Bourne', 'Noor ul Amin', 'A. K. Fazlul Haq', 'Chaudhry Khaliquzzaman', ''],
+  ['The Pakistan–China Free Trade Agreement was signed on:', '24 November 2006', '24 October 2006', '24 December 2006', '24 November 2008', ''],
+  ['Pakistan carried out its nuclear tests at Chagai in:', '1998', '1997', '1999', '1974', '28 May 1998, now marked as Youm-e-Takbeer.'],
+  ['The Geneva Accords on Afghanistan were signed on:', '14 April 1988', '14 May 1988', '14 June 1988', '14 April 1989', 'They led to the Soviet withdrawal from Afghanistan.'],
+  ['Who wrote "Pakistan: A Modern History"?', 'Ian Talbot', 'Anatol Lieven', 'Lawrence Ziring', 'Stephen Cohen', ''],
+  ['Gwadar Port is operated by:', 'China Overseas Port Holding Company', 'Port of Singapore Authority', 'Karachi Port Trust', 'Gwadar Development Authority', 'COPHC took over from the Port of Singapore Authority in 2013.'],
+  ['Who wrote "Diplomatic Footprints"?', 'Aizaz Ahmad Chaudhry', 'G. W. Chaudhry', 'Shuja Nawaz', 'Abdul Sattar', 'A former Foreign Secretary of Pakistan.'],
+  ['Pakistan joined SEATO in:', '1954', '1953', '1955', '1956', 'It joined CENTO (then the Baghdad Pact) in 1955.'],
+  ['The range of Pakistan\'s Shaheen-III missile is:', '2,750 km', '3,750 km', '1,750 km', '1,500 km', ''],
+]);
+QP(P25 + ' · Pakistan Affairs', 'pk_move', [
+  ['The third Khilafat Conference was held in 1921 at:', 'Karachi', 'Dhaka', 'Lahore', 'Aligarh', ''],
+  ['Liaquat Ali Khan moved the Objectives Resolution in the Constituent Assembly on:', '7 March 1949', '12 March 1949', '7 February 1949', '7 April 1949', 'It was passed on 12 March 1949.'],
+]);
+QP(P25 + ' · Pakistan Affairs', 'pk_geo', [
+  ['Pakistan\'s coastline is about:', '1,046 km', '758 km', '1,258 km', '1,460 km', 'Sindh about 270 km and Balochistan about 770 km.'],
+  ['Pakistan and Tajikistan are separated by:', 'The Wakhan Corridor', 'The Durand Line', 'The Amu Darya', 'The Karakoram Pass', ''],
+  ['Forests cover roughly what share of Pakistan\'s area?', 'About 5%', 'About 14%', 'About 25%', 'About 1%', 'Usually given as 4.8% to 5%; the world average is about 31%.'],
+  ['The Indus River rises in Tibet (China) near:', 'Lake Mansarovar', 'Tianchi Lake', 'Qinghai Lake', 'Pangong Lake', ''],
+]);
+QP(P25 + ' · Pakistan Affairs', 'pk_const', [
+  ['The minimum age to contest a Senate election in Pakistan is:', '30 years', '25 years', '35 years', '40 years', 'For the National Assembly it is 25 years.'],
+]);
+
+QP(P25 + ' · Islamic Studies', 'is_seerah', [
+  ['Which event does the Holy Quran call "Fath-e-Mubeen" (a clear victory)?', 'The Treaty of Hudaybiyyah', 'The Conquest of Makkah', 'The Battle of Badr', 'The Battle of Hunain', 'Surah Al-Fath, verse 1.'],
+  ['Ghazwa-e-Khandaq is also called:', 'Ghazwa al-Ahzab', 'Yaum al-Furqan', 'Ghazwa Zaat-us-Salasil', 'Ghazwa Tabuk', 'Ahzab means "the confederates": several tribes attacked Madinah together.'],
+  ['Before accepting Islam, Hazrat Abdullah bin Salam (RA) was a:', 'Jew', 'Christian', 'Polytheist', 'Magian', 'He was a rabbi of Madinah.'],
+  ['Hazrat Zainab bint Khuzaimah (RA) was the Holy Prophet\'s ﷺ:', 'Wife', 'Aunt', 'Daughter', 'Foster sister', 'She was called Umm-ul-Masakeen, "mother of the poor".'],
+  ['Who wrote the Treaty of Hudaybiyyah for the Muslims?', 'Hazrat Ali (RA)', 'Hazrat Abu Bakr (RA)', 'Hazrat Zaid bin Thabit (RA)', 'Hazrat Umar (RA)', ''],
+  ['Which of these is one of the Ummahat-ul-Momineen (mothers of the believers)?', 'Hazrat Hafsa (RA)', 'Hazrat Umm Hani (RA)', 'Hazrat Khaula (RA)', 'Hazrat Atiya (RA)', 'In the paper the right option was "None of these" because none of the three listed was a wife of the Prophet ﷺ.'],
+  ['Dar-e-Arqam was in:', 'Makkah', 'Madinah', 'Quba', 'Taif', 'The house of Hazrat Arqam (RA) near Mount Safa, the early centre of Islam.'],
+  ['The Holy Prophet ﷺ stood up in respect for the funeral of a:', 'Jew', 'Christian', 'Polytheist', 'Magian', 'Asked why, he said: "Was it not a human soul?" (Bukhari).'],
+]);
+QP(P25 + ' · Islamic Studies', 'is_pillars', [
+  ['If a man dies without children, his widow\'s share of his estate is:', 'One-fourth', 'One-half', 'One-third', 'One-eighth', 'With children it is one-eighth (Surah An-Nisa, verse 12).'],
+  ['Salat-ul-Kusoof is offered at the time of:', 'A solar eclipse', 'A lunar eclipse', 'A storm', 'A drought', 'Salat-ul-Khusoof is for a lunar eclipse; Salat-ul-Istisqa is for rain.'],
+  ['Hadith Taqreeri is:', 'The Prophet\'s ﷺ silent approval of a Companion\'s act', 'A saying of the Prophet ﷺ', 'A deed of the Prophet ﷺ', 'A saying of a Companion', 'Qauli = saying, Fe\'li = deed, Taqreeri = silent approval.'],
+  ['The one rite without which Hajj is not valid at all is:', 'Wuquf at Arafah', 'Sa\'i', 'Rami', 'Tawaf-e-Wida', 'The Prophet ﷺ said: "Hajj is Arafah."'],
+]);
+QP(P25 + ' · Islamic Studies', 'is_hist', [
+  ['Haroon-ur-Rasheed asked whom to write a book on public finance (Kitab-ul-Kharaj)?', 'Imam Abu Yusuf', 'Imam Awzai', 'Imam Muhammad bin Hasan', 'Imam Malik', ''],
+  ['Hazrat Ali Hajveri (Data Ganj Bakhsh) came to Lahore in the time of:', 'Masud Ghaznavi', 'Mahmud Ghaznavi', 'Shahabuddin Ghori', 'Qutbuddin Aibak', ''],
+  ['Who first treated the Hindus of Sindh like "People of the Book" (Ahl-e-Kitab)?', 'Muhammad bin Qasim', 'Hazrat Usman (RA)', 'Muhallab bin Abi Sufra', 'Mahmud Ghaznavi', ''],
+  ['Shaikh Ahmad Sirhindi (Mujaddid Alf Sani) belonged to which Sufi order?', 'Naqshbandiyya', 'Qadiriyya', 'Suhrawardiyya', 'Chishtiyya', ''],
+  ['The subcontinent produced about a quarter of the world\'s GDP during the reign of:', 'Aurangzeb Alamgir', 'Akbar', 'Shah Jahan', 'Babur', 'Estimates by the economic historian Angus Maddison.'],
+  ['The Silk Letter (Reshmi Rumal) Movement aimed at the freedom of:', 'The subcontinent', 'Afghanistan', 'Turkey', 'Hijaz', 'Led by Deoband\'s Shaikh-ul-Hind Mahmud Hasan (1913–1920).'],
+]);
+
+QP(P25 + ' · General Science', 'sc_phy', [
+  ['Wind energy is caused by:', 'Uneven heating of the Earth\'s surface', 'The Earth\'s magnetic field', 'Ocean tides', 'Volcanic heat', ''],
+  ['Light is guided through the core of an optical fibre by:', 'Total internal reflection', 'Refraction', 'Diffraction', 'Polarisation', ''],
+  ['The waves used for line-of-sight (LOS) communication are:', 'Space waves', 'Ground waves', 'Sky waves', 'Sound waves', 'Space waves travel straight from transmitter to receiver, as in TV and mobile links.'],
+]);
+QP(P25 + ' · General Science', 'gk_geo', [
+  ['Winds that blow towards the west in the tropics are called:', 'Trade winds', 'Westerlies', 'Polar easterlies', 'Monsoon winds', 'Trade winds blow from the east, towards the equator; the westerlies blow towards the east.'],
+]);
+QP(P25 + ' · General Science', 'sc_body', [
+  ['Perinatal transmission of a disease is from:', 'Mother to infant', 'Animal to human', 'Food to human', 'Insect to human', 'It happens around the time of birth, e.g. hepatitis B or HIV.'],
+  ['Which plant group needs both land and water to complete its life cycle?', 'Bryophytes', 'Gymnosperms', 'Angiosperms', 'Fungi', 'Mosses need water for their sperm to swim to the egg; they are called the amphibians of the plant kingdom.'],
+  ['The most carbohydrates come from:', 'Whole grains', 'Nuts', 'Plant oils', 'Meat', ''],
+  ['Which class of animals has the largest number of species?', 'Insects', 'Fish', 'Mammals', 'Birds', ''],
+  ['The fastest enzyme known is:', 'Carbonic anhydrase', 'Pepsin', 'DNA polymerase', 'Amylase', ''],
+]);
+QP(P25 + ' · General Science', 'sc_chem', [
+  ['Stewing meat in a covered earthenware jug to preserve it is called:', 'Jugging', 'Curing', 'Smoking', 'Canning', ''],
+  ['Which is used as a stabiliser in ice cream?', 'Gelatin', 'Sugar', 'Salt', 'Vinegar', ''],
+  ['Adding vitamins to milk is called:', 'Fortification', 'Pasteurisation', 'Fermentation', 'Homogenisation', ''],
+  ['Raw guava is used to make:', 'Both jam and jelly', 'Jam only', 'Jelly only', 'Neither jam nor jelly', 'Guava is rich in pectin, which sets jams and jellies.'],
+]);
+QP(P25 + ' · General Science', 'cp_net', [
+  ['The amount of data sent in a given time is called:', 'Bandwidth', 'Noise', 'Frequency', 'Latency', ''],
+]);
+QP(P25 + ' · General Science', 'sc_inv', [
+  ['Who coined the term "Artificial Intelligence" and is called its father?', 'John McCarthy', 'Alan Turing', 'Charles Babbage', 'Tim Berners-Lee', 'At the Dartmouth workshop of 1956.'],
+]);
+
+QP(P25 + ' · Economics', 'cs_eco', [
+  ['For a non-smoker, the price elasticity of demand for cigarettes is:', 'Perfectly inelastic', 'Unitary elastic', 'Perfectly elastic', 'Relatively inelastic', 'A non-smoker buys none at any price, so price changes nothing.'],
+  ['Unemployment that rises and falls with the business cycle is:', 'Cyclical', 'Seasonal', 'Frictional', 'Structural', ''],
+  ['Which of these is NOT part of Pareto efficiency?', 'Equity', 'Consumption efficiency', 'Production efficiency', 'Allocative efficiency', 'Pareto efficiency says nothing about fair shares.'],
+  ['Marginal utility is:', 'The extra satisfaction from one more unit', 'Total satisfaction from all units', 'Satisfaction from a substitute good', 'Consumer surplus', ''],
+  ['Disposable income is:', 'Personal income left after income taxes', 'The same as personal income', 'Income spent only on consumption', 'Income without welfare payments', ''],
+  ['A country that pays large net incomes to foreign investors is likely to have:', 'GDP larger than GNP', 'GNP larger than GDP', 'Faster growth than the other country', 'Equal GDP and GNP', 'GNP = GDP + net income from abroad; paying out makes GNP smaller.'],
+  ['According to Keynes, money supply and the rate of interest are:', 'Negatively related', 'Positively related', 'Unrelated', 'Equal', 'More money lowers the interest rate (liquidity preference).'],
+  ['Trade based on absolute advantage was put forward by:', 'Adam Smith', 'David Ricardo', 'Alfred Marshall', 'Lionel Robbins', 'Ricardo later gave comparative advantage.'],
+  ['The doctrine of comparative advantage says trade brings gains when countries:', 'Specialise in what they make at a relatively lower cost', 'Have the same opportunity costs', 'Have absolute advantage in everything', 'Enjoy economies of scale', ''],
+  ['The Human Development Index runs on a scale of:', '0 to 1', '1 to 100', '-1 to +1', '1 to 10', ''],
+  ['The balance-of-payments account that records trade in financial assets is the:', 'Capital (financial) account', 'Current account', 'Trade account', 'Services account', 'Older textbooks call it the capital account; the IMF now calls it the financial account.'],
+  ['The LM curve shows equilibrium in the:', 'Money market', 'Goods market', 'Labour market', 'Foreign exchange market', 'The IS curve shows the goods market.'],
+  ['Classical economics is mainly:', 'Supply-side economics', 'Demand-side economics', 'Welfare economics', 'Development economics', 'Say\'s law: supply creates its own demand.'],
+  ['Which of these is NOT a component of GDP?', 'The rate of unemployment', 'Household consumption', 'Business investment', 'Government spending', 'GDP = C + I + G + (X − M).'],
+  ['The trade-off between inflation and unemployment is shown by the:', 'Phillips curve', 'Laffer curve', 'Lorenz curve', 'Engel curve', 'Okun\'s law links unemployment with output.'],
+  ['An increase in the money supply, other things equal, most directly raises the:', 'Rate of inflation', 'Rate of unemployment', 'Labour force participation', 'Exchange value of the currency', ''],
+  ['Automatic stabilisers are tools of:', 'Fiscal policy', 'Monetary policy', 'Trade policy', 'Exchange-rate policy', 'E.g. income tax and unemployment benefits change by themselves with the economy.'],
+  ['The World Bank sorts countries into four income groups by:', 'Gross National Income per person', 'GDP growth rate', 'Unemployment rate', 'Human Development Index', ''],
+]);
+
+QP(P25 + ' · International Relations', 'cs_ir', [
+  ['The world\'s first university department of International Relations was set up at:', 'Aberystwyth (Wales), 1919', 'Oxford, 1919', 'Harvard, 1925', 'Cambridge, 1920', 'The Woodrow Wilson Chair at Aberystwyth.'],
+  ['In International Relations, "anarchy" means:', 'No world government above states', 'Chaos and lawlessness', 'Fear of enemies', 'Civil war', ''],
+  ['The only sea with no coastline, a "sea within a sea", is the:', 'Sargasso Sea', 'Aegean Sea', 'Red Sea', 'Dead Sea', 'It lies in the North Atlantic, bounded by ocean currents.'],
+  ['The Ankara Declaration of December 2024 was between:', 'Ethiopia and Somalia', 'Armenia and Azerbaijan', 'Iran and Saudi Arabia', 'Sudan and South Sudan', 'Türkiye mediated their dispute over Ethiopia\'s sea access.'],
+  ['Which movement did Gandhi launch in 1942?', 'Quit India Movement', 'Civil Disobedience Movement', 'Non-Cooperation Movement', 'Khilafat Movement', ''],
+  ['Which European country is called the "Land of a Thousand Lakes"?', 'Finland', 'Norway', 'Iceland', 'Sweden', ''],
+  ['Who usually play the biggest role in implementing policy?', 'Bureaucrats', 'Politicians', 'Legislators', 'Judges', ''],
+  ['The US Affordable Care Act of 2010 is known as:', 'Obamacare', 'Bidencare', 'Trumpcare', 'Medicare', ''],
+  ['Brexit is the United Kingdom\'s decision to:', 'Leave the European Union', 'Leave NATO', 'Leave the Commonwealth', 'Leave the United Nations', ''],
+  ['China\'s One-Child Policy was mainly meant to:', 'Control population growth', 'Regulate the economy', 'Promote urbanisation', 'Reduce pollution', ''],
+  ['"Abenomics" refers to Japan\'s:', 'Economic revival policies of PM Shinzo Abe', 'Trade with India', 'Trade with the US', 'Defence policy', 'Its "three arrows": monetary easing, fiscal stimulus and structural reform.'],
+  ['What brought the United States into the Second World War?', 'The attack on Pearl Harbor', 'The invasion of Poland', 'D-Day', 'The fall of France', '7 December 1941.'],
+  ['The African National Congress (ANC) fought against:', 'Apartheid in South Africa', 'French colonial rule', 'Economic inequality in Africa', 'Military rule in Nigeria', ''],
+  ['The WHO declared Covid-19 a global pandemic in:', 'March 2020', 'January 2020', 'May 2020', 'December 2019', '11 March 2020.'],
+  ['The Mau Mau Rebellion took place in:', 'Kenya', 'Nigeria', 'Ghana', 'Uganda', 'Against British rule, 1952–1960.'],
+  ['Immanuel Kant and John Locke gave the philosophical basis of:', 'Liberalism', 'Realism', 'Marxism', 'Constructivism', ''],
+  ['The modern state system is said to begin with:', 'The Peace of Westphalia (1648)', 'The Treaty of Versailles', 'The end of the Second World War', 'The Congress of Vienna', ''],
+  ['The Balfour Declaration of 1917 was issued by:', 'Britain', 'The United States', 'Russia', 'France', ''],
+  ['The League of Nations was proposed by US President:', 'Woodrow Wilson', 'Harry S. Truman', 'Franklin D. Roosevelt', 'Theodore Roosevelt', 'In the paper the options were Truman, Kissinger and Reagan, so the answer was "None of these".'],
+  ['The Second World War began with Germany\'s attack on:', 'Poland', 'Austria', 'Russia', 'France', '1 September 1939.'],
+  ['The Monroe Doctrine (1823) was part of the foreign policy of:', 'The United States', 'Britain', 'Germany', 'Russia', ''],
+  ['The US policy of containing Soviet expansion was first argued by:', 'George F. Kennan', 'George C. Marshall', 'Cordell Hull', 'Henry Kissinger', 'In his "Long Telegram" (1946) and "X Article" (1947).'],
+  ['Glasnost and Perestroika were the policies of:', 'Mikhail Gorbachev', 'Joseph Stalin', 'Leonid Brezhnev', 'Boris Yeltsin', ''],
+  ['The Soviet Union broke into fifteen countries in:', 'December 1991', 'December 1989', 'December 1990', 'August 1992', ''],
+  ['Democratic Peace theory rests on "Perpetual Peace", written by:', 'Immanuel Kant', 'Karl Marx', 'Paul Kennedy', 'Hugo Grotius', ''],
+  ['The Rimland theory was given by:', 'Nicholas Spykman', 'Halford Mackinder', 'Alfred Mahan', 'Karl Haushofer', 'Mackinder gave the Heartland theory; Mahan sea power.'],
+  ['The Cuban Missile Crisis took place in:', '1962', '1965', '1967', '1959', ''],
+  ['China\'s Belt and Road Initiative plans how many land economic corridors?', 'Six', 'Four', 'Twelve', 'Eight', 'CPEC is one of them.'],
+  ['The "Axis Powers" were a side in:', 'The Second World War', 'The First World War', 'The Cold War', 'The Korean War', 'Germany, Italy and Japan.'],
+  ['How many Sustainable Development Goals (SDGs) are there?', '17', '15', '11', '18', 'Adopted by the UN in 2015 for 2030.'],
+  ['NATO was formed in:', '1949', '1948', '1950', '1955', ''],
+  ['Weapons of mass destruction are:', 'Nuclear, chemical and biological weapons', 'Nuclear, conventional and biological weapons', 'Chemical, ballistic and biological weapons', 'Nuclear, cyber and chemical weapons', ''],
+  ['SALT-I was signed in:', '1972', '1971', '1973', '1979', 'SALT-II was signed in 1979.'],
+]);
+
+QP(P25 + ' · Political Science', 'cs_pol', [
+  ['Which Muslim scholar gave the cyclical theory of the rise and fall of states?', 'Ibn Khaldun', 'Shah Waliullah', 'Ibn Taymiyyah', 'Al-Farabi', 'In the Muqaddimah, built on "asabiyyah" (group feeling).'],
+  ['Who gathered the rules of public law into one book, "Al-Ahkam al-Sultaniyya"?', 'Al-Mawardi', 'Al-Farabi', 'Imam Ghazali', 'Ibn Khaldun', ''],
+  ['"The Open Society and Its Enemies" was written by:', 'Karl Popper', 'John Rawls', 'Kierkegaard', 'Isaiah Berlin', ''],
+  ['Who argued that liberal democracy is the final form of government ("The End of History")?', 'Francis Fukuyama', 'Samuel Huntington', 'J. J. Rousseau', 'Michel Foucault', ''],
+  ['The theory of cultural hegemony was given by:', 'Antonio Gramsci', 'Montesquieu', 'Jacques Derrida', 'Jean-Paul Sartre', ''],
+  ['Which of these is NOT a social contract thinker?', 'Karl Marx', 'Thomas Hobbes', 'John Locke', 'J. J. Rousseau', 'In the paper all three options were social contract thinkers, so the answer was "None of these".'],
+  ['The word "law" comes from the old Teutonic (Norse) word:', 'Lag', 'Logos', 'League', 'Lex', 'Lag means something fixed or laid down.'],
+  ['In a democracy, the government changes peacefully through:', 'Fresh elections', 'A coup d\'état', 'Street movements', 'Royal decree', ''],
+  ['A country\'s constitution is its:', 'Supreme law', 'Subordinate law', 'Municipal law', 'Customary law', ''],
+  ['Public administration is the study of:', 'Government affairs and their management', 'Social movements', 'Political parties', 'International law', ''],
+  ['In a parliamentary democracy, the president is a:', 'Titular (nominal) head', 'Real executive', 'De facto ruler', 'Head of government', ''],
+  ['Separation of powers is the main feature of the:', 'Presidential system', 'Parliamentary system', 'Unitary system', 'Confederal system', ''],
+  ['"Political power grows out of the barrel of a gun." Who held this view of armed revolution?', 'Mao Zedong', 'Karl Marx', 'Immanuel Kant', 'Lenin', ''],
+]);
+
+QP(P25 + ' · English', 'en_ant', [
+  ['Antonym of BLUSTER:', 'Meekness', 'Bravado', 'Boast', 'Confidence', 'Bluster = loud, aggressive talk.'],
+  ['Antonym of BAROQUE:', 'Minimalist', 'Ornate', 'Classical', 'Rococo', 'Baroque = highly decorated.'],
+  ['Antonym of KILTER (in good order):', 'Out-of-sync', 'Balance', 'Order', 'Harmony', ''],
+  ['Antonym of DILETTANTE:', 'Connoisseur', 'Amateur', 'Novice', 'Enthusiast', 'A dilettante dabbles; a connoisseur is an expert judge.'],
+  ['Antonym of CONFABULATION (making up false memories):', 'Verification', 'Fabrication', 'Distortion', 'Exaggeration', ''],
+  ['Antonym of PERSPICACITY:', 'Naivety', 'Acumen', 'Astuteness', 'Intelligence', 'Perspicacity = sharp insight.'],
+]);
+QP(P25 + ' · English', 'en_syn', [
+  ['Synonym of FRABJOUS:', 'Wonderful', 'Surprising', 'Gloomy', 'Strange', 'A word made up by Lewis Carroll: fabulous + joyous.'],
+  ['Synonym of PROPINQUITY:', 'Closeness', 'Distance', 'Remoteness', 'Isolation', ''],
+  ['Synonym of DESIDERIUM:', 'Craving', 'Satisfaction', 'Fulfilment', 'Contentment', 'A longing for something lost.'],
+  ['Synonym of MACADAMISED:', 'Paved', 'Muddy', 'Grassy', 'Flooded', 'Macadam: a road of crushed stone, after John McAdam.'],
+  ['Synonym of SIBYLLINE:', 'Enigmatic', 'Obvious', 'Transparent', 'Plain', 'Like the mysterious sayings of the Sibyls.'],
+  ['Synonym of LEVITATE:', 'Float', 'Sink', 'Plod', 'Wander', ''],
+  ['Synonym of ACCUBATION:', 'Reclining', 'Conversation', 'Walking', 'Occupation', 'Lying down, as the Romans did at meals.'],
 ]);
 
 ;
@@ -2618,7 +2968,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.0.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.1.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -2726,7 +3076,7 @@ const NAV = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['e
 const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff" opacity=".16"/><path d="M32 9l19 7v14c0 12-8 21-19 25C21 51 13 42 13 30V16z" fill="#fff"/><path d="M32 17l12 4.5v9c0 8-5 14-12 17-7-3-12-9-12-17v-9z" fill="#0b6b43"/><path d="M26 32l4 4 8-9" stroke="#f2c55c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function render() {
   closeModal();
-  if (!S.onboard && !['welcome', 'pickjob', 'job', 'finder', 'node', 'explore', 'search', 'byedu', 'guide', 'pay', 'bybps', 'interview'].includes(cur()[0])) stack = [['welcome', {}]];
+  if (!S.onboard && !['welcome', 'pickjob', 'job', 'finder', 'node', 'explore', 'search', 'byedu', 'guide', 'pay', 'bybps', 'interview', 'papers'].includes(cur()[0])) stack = [['welcome', {}]];
   const [v, p] = cur(), r = (V[v] || V.home)(p) || V.home();
   const root = $id('app'), isTab = stack.length === 1 && NAV.some(n => n[0] === v);
   root.innerHTML = (r.noHead ? '' : '<header class="top">' + (isTab ? LOGO : '<button class="back" data-act="goBack" aria-label="Back">‹</button>') +
@@ -2778,7 +3128,7 @@ function generated(t, R) {
 // a question ready to show: options taken and shuffled (seeded papers shuffle the same way everywhere)
 function present(q, R) {
   const r = R || Math.random, o = options(q, r), ord = shuffle(o.map((_, i) => i), r);
-  return { id: q.id, t: q.t, q: q.q, o: ord.map(i => o[i]), a: ord.indexOf(0), e: q.e, gen: q.gen };
+  return { id: q.id, t: q.t, q: q.q, o: ord.map(i => o[i]), a: ord.indexOf(0), e: q.e, gen: q.gen, src: q.src };
 }
 // n questions from one topic: unseen first, then the rest; generated topics mix fresh ones in
 function fromTopic(t, n, R, avoid) {
@@ -2997,7 +3347,7 @@ function record(q, ok) {
   if (!ok) { S.mist[q.id] = { q: q.q, o: q.o, a: q.a, e: q.e, t: q.t, at: Date.now(), n: ((S.mist[q.id] || {}).n || 0) + 1 };
     const ks = Object.keys(S.mist); if (ks.length > 400) ks.sort((a, b) => S.mist[a].at - S.mist[b].at).slice(0, ks.length - 400).forEach(k => delete S.mist[k]); }
   else if (S.mist[q.id] && QZ && QZ.kind === 'vault') delete S.mist[q.id];
-  if (!payActive() && !trialLeft()) S.free = { [today()]: (S.free[today()] || 0) + 1 };
+  if (!(QZ && QZ.kind === 'paper') && !payActive() && !trialLeft()) S.free = { [today()]: (S.free[today()] || 0) + 1 };
   save();
 }
 function streak() { let n = 0; for (let k = 0; k < 400; k++) { const d = pkDay(Date.now() - k * 864e5); if ((S.days[d] || {}).q) n++; else if (k) break; } return n; }
@@ -3038,7 +3388,7 @@ ACT.pick = k => {
   const z = QZ, i = z.i, q = z.items[i]; k = +k;
   if (z.mode === 'practice') {
     if (z.shown[i]) return;
-    if (!payActive() && !trialLeft() && freeLeft() <= 0) return limitSheet();
+    if (z.kind !== 'paper' && !payActive() && !trialLeft() && freeLeft() <= 0) return limitSheet();
     z.ans[i] = k; z.shown[i] = 1; const ok = k === q.a; record(q, ok); beep(ok ? 'ok' : 'bad'); buzz(ok ? 10 : 40);
   } else { z.ans[i] = z.ans[i] === k ? null : k; if (z.ans[i] == null) delete z.ans[i]; buzz(8); }
   render();
@@ -3133,7 +3483,7 @@ ACT.reportGo = why => {
 ;
 /* src/app/views.js */
 /* The screens. */
-const SUBJ_ICON = { gk: '🌍', pak: '🇵🇰', isl: '🕌', sci: '🔬', eng: '🔤', urdu: '✍️', math: '➗', rsn: '🧩', comp: '💻', law: '⚖️', edu: '🍎', rev: '🗺️' };
+const SUBJ_ICON = { gk: '🌍', pak: '🇵🇰', isl: '🕌', sci: '🔬', eng: '🔤', urdu: '✍️', math: '➗', rsn: '🧩', comp: '💻', law: '⚖️', edu: '🍎', rev: '🗺️', ca: '📰', css: '🎓' };
 function trialStart() { if (S.trial || !TRIAL_H() || payActive()) return; S.trial = { at: Date.now(), until: Date.now() + TRIAL_H() * 3600e3 }; save(); }
 
 /* ---------- first screens ---------- */
@@ -3381,7 +3731,7 @@ V.settings = () => ({ title: 'Settings', html:
   '<div class="item tap" data-act="toggleP" data-arg="vib"><span class="ic">📳</span><div class="grow"><b>Vibration</b></div><span class="pill' + (S.prefs.vib ? '' : ' mute') + '">' + (S.prefs.vib ? 'On' : 'Off') + '</span></div>' +
   '<div class="item tap" data-go="backup"><span class="ic">💾</span><div class="grow"><b>Backup & restore</b><small class="mute">Keep progress on a new phone · restore your pass</small></div><span class="chev">›</span></div>' +
   '<div class="item tap" data-act="refresh"><span class="ic">🔄</span><div class="grow"><b>Update the app</b><small class="mute">Version ' + esc(APP.version) + '</small></div><span class="chev">›</span></div></div>' +
-  '<div class="card"><h3>About</h3><p class="small mute">' + esc(APP.disclaimer) + '</p><p class="small mute">' + fmt(BANK.qs.length) + ' written and fact-based MCQs, fresh maths and reasoning questions every time, ' + fmt(BANK.cards.length) + ' flashcards and ' + JOBS.length + ' job guides. A person checks every reported question.</p>' +
+  '<div class="card"><h3>About</h3><p class="small mute">' + esc(APP.disclaimer) + '</p><p class="small mute">' + fmt(BANK.qs.length) + ' written and fact-based MCQs, fresh maths and reasoning questions every time, ' + fmt(BANK.cards.length) + ' flashcards and ' + JOBS.length + ' job guides. A person checks every reported question.</p><p class="small mute">Country data: mledoze/countries (Open Database License).</p>' +
   '<button class="btn" data-act="share">Share the app</button></div>' });
 ACT.saveSet = () => { S.name = ($id('st_name').value || '').trim(); S.examDate = $id('st_date').value || ''; save(); toast('Saved'); back(); };
 ACT.toggleP = k => { S.prefs[k] = !S.prefs[k]; save(); render(); };
@@ -3665,6 +4015,73 @@ V.practice = p => {
   const r = _vprac0(p), c = courseOf(), first = c.split.map(([s]) => SUBJ[s] && SUBJ[s].topics.map(([t]) => t).find(t => NOTES[t])).filter(Boolean)[0];
   const read = Object.keys(S.notesSeen || {}).length;
   if (first) r.html = r.html.replace('<div class="sect">Learn</div><div class="card" style="padding:4px 14px">', '<div class="sect">Learn</div><div class="card" style="padding:4px 14px"><div class="item tap" data-go="notes" data-arg="' + first + '"><span class="ic">📖</span><div class="grow"><b>Short notes</b><small class="mute">The points tests repeat — ' + Object.keys(NOTES).length + ' topics · ' + read + ' read</small></div><span class="chev">›</span></div>');
+  return r;
+};
+
+;
+/* src/app/papers.js */
+/* Real past papers: every bank question that carries `src` (added with QP) is grouped by its paper. Free for
+   everyone, in the paper's own order: practise (answers at once) or sit it timed (1 minute a question). */
+const PAPERS = (() => {
+  const m = {};
+  BANK.qs.forEach(q => { if (q.src && !HIDE[q.id]) (m[q.src] = m[q.src] || []).push(q); });
+  return Object.keys(m).sort().map(k => ({ id: k, n: k.split(' · ')[1] || k, year: k.split(' · ')[0], qs: m[k] }));
+})();
+const paperBy = id => PAPERS.find(p => p.id === id);
+V.papers = () => {
+  if (!PAPERS.length) return { title: 'Real papers', html: '<div class="card empty">Coming soon.</div>' };
+  const tot = PAPERS.reduce((a, p) => a + p.qs.length, 0), done = S.papers || {};
+  return { title: 'Real papers', html:
+    '<div class="card hero"><small class="mute">📜 REAL QUESTIONS</small><div class="h2">' + esc(PAPERS[0].year) + ' MCQ papers</div>' +
+    '<p class="small" style="margin:8px 0 0">' + fmt(tot) + ' questions from the real FPSC papers, sorted by subject. Every answer was checked again by hand; ' +
+    'where the paper\'s answer was "None of these", we give the actual answer. Free for everyone.</p></div>' +
+    '<div class="card" style="padding:4px 14px">' + PAPERS.map(p => {
+      const d = done[p.id];
+      return '<div class="item"><span class="ic">' + (SUBJ_ICON[(TOPIC[p.qs[0].t] || {}).s] || '📜') + '</span><div class="grow"><b>' + esc(p.n) + '</b><small class="mute">' +
+        plural(p.qs.length, 'question') + (d ? ' · best ' + d + '%' : '') + '</small></div>' +
+        '<button class="btn sm" data-act="paperGo" data-arg="p|' + esc(p.id) + '">Practise</button><button class="btn sm gold" data-act="paperGo" data-arg="t|' + esc(p.id) + '">Timed</button></div>';
+    }).join('') + '</div>' +
+    '<p class="small mute" style="padding:0 6px">Questions were reported by candidates and preparation sites after the exam; items with a doubtful answer were left out. ' +
+    'Spotted a mistake? Tap ⚑ Report on the question.</p>' };
+};
+ACT.paperGo = a => {
+  const [mode, id] = [a.slice(0, 1), a.slice(2)], p = paperBy(id); if (!p) return;
+  const items = p.qs.map(q => Object.assign(present(q), { s: (TOPIC[q.t] || {}).s }));
+  startQuiz({ items, title: p.year + ' · ' + p.n, kind: 'paper', paper: p.id, mode: mode === 't' ? 'exam' : 'practice', min: mode === 't' ? p.qs.length : 0 });
+};
+// the paper's name on every real question, and the best score per paper
+const _vquizP = V.quiz;
+V.quiz = p => {
+  const r = _vquizP(p), q = QZ && QZ.items[QZ.i];
+  if (q && q.src) r.html = r.html.replace('<div class="qtext"', '<div class="srcchip">📜 Real question · ' + esc(q.src) + '</div><div class="qtext"');
+  return r;
+};
+const _finishP = finish;
+finish = function () {
+  const z = QZ;
+  if (z && z.kind === 'paper') {
+    const n = z.items.length, c = z.items.filter((q, i) => z.ans[i] === q.a).length, pc = n ? Math.round(c * 100 / n) : 0;
+    S.papers = S.papers || {}; if (!(S.papers[z.paper] >= pc)) S.papers[z.paper] = pc; save();
+  }
+  return _finishP.apply(this, arguments);
+};
+// doors: Practice → Learn, the CSS guide, and Home's tiles
+const _vprac1 = V.practice;
+V.practice = p => {
+  const r = _vprac1(p);
+  if (PAPERS.length) r.html = r.html.replace('<div class="sect">Learn</div><div class="card" style="padding:4px 14px">', '<div class="sect">Learn</div><div class="card" style="padding:4px 14px"><div class="item tap" data-go="papers"><span class="ic">📜</span><div class="grow"><b>Real ' + esc(PAPERS[0].year) + ' papers</b><small class="mute">' + PAPERS.reduce((a, x) => a + x.qs.length, 0) + ' real questions · answers checked</small></div><span class="chev">›</span></div>');
+  return r;
+};
+const _vguideP = V.guide;
+V.guide = p => {
+  const r = _vguideP(p);
+  if (PAPERS.length) r.html = '<div class="item tap card" data-go="papers" style="padding:12px 14px"><span class="ic">📜</span><div class="grow"><b>Try the real ' + esc(PAPERS[0].year) + ' MCQs</b><small class="mute">' + PAPERS.length + ' subjects · free</small></div><span class="chev">›</span></div>' + r.html;
+  return r;
+};
+const _vhomeP = V.home;
+V.home = p => {
+  const r = _vhomeP(p);
+  if (PAPERS.length) r.html = r.html.replace('<div class="tile tap" data-go="interview">', '<div class="tile tap" data-go="papers"><span>📜</span><b>Real papers</b><small>' + esc(PAPERS[0].year) + ' · free</small></div><div class="tile tap" data-go="subject" data-arg="ca"><span>📰</span><b>Current affairs</b><small>2024–26 · checked</small></div><div class="tile tap" data-go="interview">');
   return r;
 };
 

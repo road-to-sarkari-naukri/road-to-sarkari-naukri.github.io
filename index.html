@@ -214,6 +214,10 @@ nav.tabs a.on:after{content:"";display:block;width:18px;height:3px;border-radius
 .tile span{font-size:24px;display:block}.tile b{display:block;margin-top:4px}.tile small{color:var(--mute);font-size:12px}
 .notes{padding:6px 14px}.np{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.55}.np:last-child{border:0}
 .nk{width:24px;height:24px;border-radius:8px;background:var(--acs);color:var(--ac);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+.sbn{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:14px;padding:11px 4px 11px 12px;margin:0 0 12px;box-shadow:var(--sh);font-weight:600;line-height:1.45}
+.sbn a{color:var(--ac);font-weight:800;white-space:nowrap}.sbn-i{font-size:18px;line-height:1.3}
+.sbn-good{border-left-color:var(--good)}.sbn-sale{border-left-color:var(--gold)}.sbn-warn{border-left-color:var(--bad)}
+.sbn-x{border:0;background:transparent;color:var(--mute);font:inherit;font-size:15px;min-width:40px;min-height:40px;margin:-9px 0 -9px auto;cursor:pointer;flex:none}
 </style>
 </head>
 <body>
@@ -3192,7 +3196,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.2.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.2.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -3231,7 +3235,8 @@ let CFG = (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {};
 function loadCfg() {
   return fetch(APP.packUrl + '?t=' + Math.floor(Date.now() / 600e3), { cache: 'no-store' }).then(r => r.json()).then(p => {
     const c = (p && p.config) || {}, mine = k => ((p && p[k]) || {})[APP.key];
-    CFG = { pay: c.pay || {}, api: c.api || '', blockTids: c.blockTids || [], qhide: mine('qhide') || [], news: mine('news') || [], alerts: mine('alerts') || [] };
+    const site = ((c.sites || {})[APP.key]) || {};          // the studio's per-app controls (banner, free hours, news)
+    CFG = { pay: c.pay || {}, api: c.api || '', blockTids: c.blockTids || [], qhide: mine('qhide') || [], news: site.news || mine('news') || [], alerts: mine('alerts') || [], site };
     try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) { }
     (CFG.qhide || []).forEach(id => { HIDE[id] = 1; });
   }).catch(() => { });
@@ -3421,7 +3426,7 @@ const FEATURES = [
 const FEAT = Object.fromEntries(FEATURES.map(f => [f[0], f]));
 const FREE_DAILY = 30;
 const PLAN_TIER = Object.fromEntries(PLANS.map(p => [p.id, p.tier]));
-const TRIAL_H = () => { const h = PAY().trialHours; return h != null ? Math.max(0, Math.min(+h || 0, 72)) : 1; };
+const TRIAL_H = () => { const o = (CFG.site || {}).trialHours, h = o != null ? o : PAY().trialHours; return h != null ? Math.max(0, Math.min(+h || 0, 72)) : 1; };
 function trialLeft() { if (!S.trial) return 0; return Math.max(0, Math.min(S.trial.until, S.trial.at + TRIAL_H() * 3600e3) - Date.now()); }
 function payActive() { const p = S.pay; if (!p || !p.tid) return false; if ((CFG.blockTids || []).includes(p.tid) || p.off) return false; return p.until === 0 || p.until > Date.now(); }
 function tierNow() { if (payActive()) return PLAN_TIER[S.pay.plan] || 1; return trialLeft() > 0 ? 4 : 0; }
@@ -4492,6 +4497,30 @@ V.me = p => {
     '<div class="sect">Badges · ' + Object.keys(b).length + ' of ' + BADGES.length + '</div><div class="badges">' + BADGES.map(([id, ic, n, how]) => '<div class="bdg' + (b[id] ? ' on' : '') + '" title="' + esc(how) + '"><span>' + ic + '</span><b>' + esc(n) + '</b><small>' + esc(how) + '</small></div>').join('') + '</div>' + r.html;
   return r;
 };
+
+;
+/* src/app/site.js */
+/* The owner's controls from the Mohafiz studio (12.46.0): pack.json config.sites.srk =
+   { banner: {t, u, tone: info|good|sale|warn, until: YYYY-MM-DD, id}, trialHours, news: [{t, d, src, url}] }.
+   The banner sits on top of Home until its last day (Pakistan time); a student can close it, and a new one shows again. */
+const SITE_TONES = { info: '📣', good: '✅', sale: '🎁', warn: '⚠️' };
+function siteBanner() {
+  const b = (CFG.site || {}).banner;
+  if (!b || !b.t) return null;
+  const pk = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+  if (b.until && String(b.until) < pk) return null;
+  const id = String(b.id || b.t);
+  return S.bannerX === id ? null : Object.assign({}, b, { id });
+}
+function bannerHtml() {
+  const b = siteBanner(); if (!b) return '';
+  const tone = SITE_TONES[b.tone] ? b.tone : 'info', link = b.u && /^https:\/\//.test(b.u);
+  return '<div class="sbn sbn-' + tone + '" role="status"><span class="sbn-i" aria-hidden="true">' + SITE_TONES[tone] + '</span><div class="grow">' + esc(b.t) +
+    (link ? ' <a href="' + esc(b.u) + '" target="_blank" rel="noopener">Open ›</a>' : '') + '</div><button class="sbn-x" data-act="bannerClose" aria-label="Close">✕</button></div>';
+}
+ACT.bannerClose = () => { const b = siteBanner(); if (b) { S.bannerX = b.id; save(); track('banner_close'); } render(); };
+const _vhomeS = V.home;
+V.home = p => { const r = _vhomeS(p), h = bannerHtml(); if (h) r.html = h + r.html; return r; };
 
 ;
 /* src/app/boot.js */

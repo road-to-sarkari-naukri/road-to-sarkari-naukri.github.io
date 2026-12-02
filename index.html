@@ -138,6 +138,81 @@ nav.tabs a.on{color:var(--ac)}
 .badge.w1{background:rgba(19,145,79,.14);color:var(--good)}
 .badge.w2{background:rgba(201,154,46,.18);color:var(--warn)}
 @media (max-width:380px){.pal{grid-template-columns:repeat(8,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+/* ---------- Sarkari 2: premium layer ---------- */
+header.top{background:linear-gradient(120deg,#0b6b43,#0a5537 60%,#0d7a4d)}
+.h2{font-size:19px;font-weight:850;line-height:1.25;letter-spacing:.1px}
+.lead{margin:2px 2px 12px;line-height:1.6}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(242,197,92,.28),transparent 70%);pointer-events:none}
+.hero .pill.light,.pill.light{background:rgba(255,255,255,.16);color:#fff}
+.btn.light{color:#fff;border-color:rgba(255,255,255,.35)}
+.pill.ok{background:rgba(58,211,138,.22);color:#c8ffe2}.pill.no{background:rgba(255,107,94,.22);color:#ffd9d4}
+.row.wrap{flex-wrap:wrap;gap:6px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:12px;box-shadow:var(--sh);font-weight:600}
+.finder .hnum{font-size:40px}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.org{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;box-shadow:var(--sh);cursor:pointer;transition:transform .15s}
+.org:active{transform:scale(.97)}
+.org b{display:block;font-size:15px}.org small{display:block;color:var(--mute);font-size:11px;line-height:1.3;margin-top:2px}
+.oi{width:44px;height:44px;border-radius:14px;display:inline-grid;place-items:center;font-size:24px;background:var(--acs);flex:none}
+.hero .oi{background:rgba(255,255,255,.14)}.oi.lg{width:54px;height:54px;font-size:30px}
+.item .ic.big{font-size:22px}
+.feature{border:1px solid var(--gold);background:linear-gradient(135deg,rgba(242,197,92,.14),var(--card))}
+.crumbs{font-size:12.5px;color:var(--mute);margin:-2px 2px 10px;font-weight:600}.crumbs a{color:var(--ac);cursor:pointer;text-decoration:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.facts.in{margin-top:6px}
+.fact small{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;font-weight:700}.fact b{font-size:14px;line-height:1.35;display:block}
+.segs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px;scrollbar-width:none;position:sticky;top:56px;z-index:5;background:var(--bg)}
+.segs::-webkit-scrollbar{display:none}
+.seg{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.seg.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(11,107,67,.3)}
+.ul{margin:6px 0 0;padding-inline-start:20px}.ul li{margin:5px 0}
+.note{background:rgba(201,154,46,.12);border-radius:10px;padding:9px 11px;font-size:13px;margin:12px 0 0}
+.verdict{margin-top:12px;padding:11px 12px;border-radius:12px;font-weight:600;font-size:14px}
+.verdict.ok{background:rgba(19,145,79,.12);color:var(--good)}.verdict.no{background:rgba(196,57,47,.1);color:var(--bad)}
+.steps{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:0 0 14px;position:relative}
+.steps li:not(:last-child):before{content:"";position:absolute;left:14px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.sn{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;box-shadow:0 0 0 4px var(--acs)}
+.ladder{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column-reverse;gap:6px}
+.ladder li{background:var(--acs);border-radius:10px;padding:8px 12px;font-weight:650;position:relative}
+.ladder li:first-child{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1e03}
+.ladder li:last-child{border:2px solid var(--gold)}
+.syl{padding:8px 0;border-bottom:1px solid var(--line)}.syl:last-child{border:0}.syl b{display:block}
+details.qa{border-bottom:1px solid var(--line);padding:10px 0}details.qa:last-of-type{border:0}
+details.qa summary{font-weight:700;cursor:pointer;list-style:none}details.qa summary:before{content:"▸ ";color:var(--ac)}details.qa[open] summary:before{content:"▾ "}
+details.qa p{margin:8px 0 0;color:var(--mute)}
+.fit{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-top:3px}
+.fit.ok{background:rgba(19,145,79,.13);color:var(--good)}.fit.no{background:rgba(196,57,47,.1);color:var(--bad)}
+.rtk{border-color:var(--gold)}
+.rank{background:linear-gradient(135deg,#0b6b43,#13914f);color:#fff;border:0}.rank .mute{color:rgba(255,255,255,.8)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px;margin-bottom:12px}
+.bdg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;opacity:.45;filter:grayscale(1)}
+.bdg.on{opacity:1;filter:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,197,92,.25)}
+.bdg span{font-size:26px;display:block}.bdg b{display:block;font-size:12px;line-height:1.25}.bdg small{display:block;font-size:10.5px;color:var(--mute);line-height:1.25;margin-top:2px}
+.qtools{display:flex;align-items:center;gap:6px;margin:-4px 0 8px}.lvl{font-size:12px;font-weight:800;color:var(--gold)}
+.combo{margin-inline-start:auto;font-weight:900;color:#e0670f;animation:pop .35s ease}
+.opt.pop{animation:pop .3s ease}.opt.shake{animation:shake .35s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:rip .5s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(2.4);opacity:0}}
+.enter{animation:enter .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+nav.tabs a.on svg{filter:drop-shadow(0 2px 6px rgba(11,107,67,.35))}
+nav.tabs a.on:after{content:"";display:block;width:18px;height:3px;border-radius:3px;background:var(--ac);margin-top:1px}
+.card.tap,.item.tap{transition:background .15s}
+@media (prefers-reduced-motion:reduce){.enter,.opt.pop,.opt.shake,.combo,.rip{animation:none}}
+.feature b,.feature small{display:block}
+.road{padding:14px}.road .bar{margin-bottom:6px}
+.rstep{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.rstep:last-child{border:0}.rstep b{display:block;font-size:14.5px}
+.rn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--line);color:var(--mute);flex:none}
+.rstep.ok .rn{background:var(--good);color:#fff}.rstep.bad .rn{background:var(--bad);color:#fff}.rstep.ok b{color:var(--good)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.tile span{font-size:24px;display:block}.tile b{display:block;margin-top:4px}.tile small{color:var(--mute);font-size:12px}
+.notes{padding:6px 14px}.np{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.55}.np:last-child{border:0}
+.nk{width:24px;height:24px;border-radius:8px;background:var(--acs);color:var(--ac);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
 </style>
 </head>
 <body>
@@ -520,6 +595,387 @@ const JOBS = [
   ['mod', 'Ministry of Defence (civilian posts)', 'intel', 'MoD / FPSC', 'clerk', 1, 'Civilian staff of defence offices.'],
   ['testing', 'NTS / PTS / OTS / UTS / ETEA tests', 'tests', 'Testing services', 'general', 1, 'Testing services run the written tests for hundreds of departments — same style of MCQ paper.']
 ];
+
+;
+/* src/data/details.js */
+/* Job details. Each job may give:
+     bps   starting grade (number) or [low, high] when the post covers several grades; omitted when it varies too much
+     edu   minimum qualification level (EDU_LEVELS id) and eduT the wording; age [min, max] typical upper/lower limits
+     g     'f' when only women may apply; prov  'fed' | 'pb' | 'sd' | 'kp' | 'bl' | 'any' (each province its own)
+     what  what the job is, day to day; career  the usual ladder; train  where training happens; phys  'police' etc.
+   Everything an advert can change is shown as "typical — check your advert". Stages come from the test (STAGES). */
+const STAGES = {
+  css: ['Apply online when FPSC announces the CSS examination', 'MCQ-based Preliminary Test (MPT) — qualify with 33%', 'Written examination: 6 compulsory papers + optional subjects (1,200 marks)', 'Medical examination', 'Psychological assessment', 'Viva voce (with the psychology, 300 marks)', 'Final merit, group allocation by merit, preference and quota', 'Common Training Program at the Civil Services Academy, Lahore, then your group\'s academy'],
+  fpsc: ['Apply online against the post in an FPSC Combined Advertisement', 'MCQ test — 100 marks, 40% to qualify, −0.25 per wrong answer', 'Document scrutiny of the candidates in the merit ratio', 'Interview', 'Recommendation to the ministry, then appointment'],
+  ppsc: ['Apply online against the PPSC advertisement', 'MCQ test (general + professional part); some posts add a written paper', 'Interview', 'Merit list and recommendation', 'Appointment by the department'],
+  provincial: ['Apply online to your province\'s commission', 'Screening MCQ test', 'Written examination where the post requires it (PMS / CCE)', 'Interview (and psychological assessment for PMS / CCE)', 'Merit list, recommendation, appointment'],
+  police: ['Apply (online or at the district police lines) against the advert', 'Physical measurement: height and chest', 'Running test (e.g. 1 mile)', 'Written MCQ test', 'Interview', 'Medical and character verification', 'Basic training at a police training school'],
+  policeo: ['Apply online to the provincial public service commission', 'Written MCQ test (general + law and policing)', 'Physical measurement and running test', 'Interview', 'Medical and verification', 'Training at a police training college'],
+  federalle: ['Apply online (FPSC or the agency\'s own advert)', 'Written MCQ test', 'Physical test for uniformed posts', 'Interview', 'Medical and security clearance', 'Training'],
+  forces: ['Register at a selection and recruitment centre (or online)', 'Initial written / intelligence test', 'Physical test and measurements', 'Medical examination', 'Interview', 'Final merit, joining and training'],
+  teacher: ['Apply online against the district / department advert', 'Test (by a testing service or the commission) — general + pedagogy + subject', 'Merit: test marks plus academic marks (as the policy sets)', 'Interview / demonstration lesson where required', 'Merit list and appointment order'],
+  clerk: ['Apply against the advert', 'Typing / computer test where the post needs it', 'MCQ test (general, English, maths, computer)', 'Interview', 'Merit list and appointment'],
+  revenue: ['Apply against the advert (Board of Revenue or the provincial commission)', 'MCQ test (general + land revenue for revenue posts)', 'Interview', 'Merit list and appointment', 'Departmental training (patwar school / revenue academy)'],
+  bank: ['Apply online to the bank\'s programme', 'Aptitude test (English, quantitative, analytical) + banking awareness', 'Interview (sometimes a group discussion)', 'Offer, training, posting'],
+  general: ['Apply against the advert', 'Written MCQ test (general + professional part)', 'Interview', 'Merit list and appointment'] };
+
+// Physical standards most adverts use (always the advert's own numbers first)
+const PHYS = {
+  police: ['Height: 5′7″ men, 5′2″ women (typical; no relaxation in most adverts)', 'Chest (men): 33″ normal, 34½″ expanded', 'Running: about 1 mile in 7 minutes (men) / 10 minutes (women), as in the ICT Police notice', 'Eyesight and general medical fitness'],
+  forces: ['Height, chest and weight standards set by each service — read the advert', 'A running test and basic exercises (e.g. push-ups, sit-ups)', 'Full medical examination']
+};
+
+const DET = {
+  /* CSS — all start in BS-17 */
+  pas: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then specialised training at the Civil Services Academy, Lahore',
+    what: ['Runs district administration: law and order with the police, revenue, development, emergencies', 'Later moves to the provincial and federal secretariats, writing and running policy'],
+    career: ['Assistant Commissioner (BS-17)', 'Additional Deputy Commissioner / Deputy Secretary (BS-18)', 'Deputy Commissioner (BS-19)', 'Commissioner / Additional Secretary (BS-20)', 'Secretary, Chief Secretary (BS-21/22)'] },
+  psp: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the National Police Academy, Islamabad',
+    what: ['Commands police units: a sub-division as ASP, then a district', 'Crime control, investigation oversight, public order, security of events'],
+    career: ['ASP (BS-17)', 'SP (BS-18)', 'SSP / District Police Officer (BS-19)', 'DIG (BS-20)', 'Additional IG (BS-21)', 'Inspector General (BS-22)'] },
+  fsp: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the Foreign Service Academy, Islamabad',
+    what: ['Represents Pakistan abroad: embassies, high commissions, missions to the UN', 'At the Ministry of Foreign Affairs: policy desks, protocol, consular work'],
+    career: ['Assistant Director / Third Secretary', 'Second and First Secretary', 'Counsellor, Minister', 'Ambassador / High Commissioner, Additional and Foreign Secretary'] },
+  irs: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then Inland Revenue\'s training directorate',
+    what: ['Income tax and sales tax: audits, assessments, enforcement, taxpayer facilitation under the FBR'],
+    career: ['Assistant Commissioner IR (BS-17)', 'Deputy Commissioner (BS-18)', 'Additional Commissioner (BS-19)', 'Commissioner (BS-20)', 'Chief Commissioner (BS-21)'] },
+  customs: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then Customs\' training directorate',
+    what: ['Ports, airports and borders: duties on imports and exports, valuation, anti-smuggling'],
+    career: ['Assistant Collector (BS-17)', 'Deputy Collector (BS-18)', 'Additional Collector (BS-19)', 'Collector (BS-20)', 'Chief Collector (BS-21)'] },
+  paas: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the Pakistan Audit & Accounts Academy, Lahore',
+    what: ['Audits the government\'s spending and keeps its accounts, under the Auditor-General of Pakistan'],
+    career: ['Assistant Accountant General / Assistant Director Audit (BS-17)', 'Deputy (BS-18)', 'Director (BS-19)', 'Accountant General / Director General (BS-20/21)'] },
+  ctg: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the group\'s specialised training',
+    what: ['Trade policy at the Ministry of Commerce', 'Trade officers (commercial attachés) in Pakistan\'s missions abroad promote exports'],
+    career: ['Assistant Director (BS-17)', 'Deputy Director (BS-18)', 'Trade officer abroad', 'Director General / senior ministry posts'] },
+  info: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the Information Service Academy, Islamabad',
+    what: ['Government communication: the Press Information Department, media relations, press attachés abroad'],
+    career: ['Information Officer / Assistant Director (BS-17)', 'Deputy Principal Information Officer', 'Press attaché / Director General'] },
+  omg: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the Secretariat Training Institute, Islamabad',
+    what: ['The federal secretariat\'s backbone: files, summaries and policy work in the ministries (also called the Secretariat Group)'],
+    career: ['Section Officer (BS-17)', 'Senior Section Officer (BS-18)', 'Deputy Secretary (BS-19)', 'Joint Secretary (BS-20)', 'Additional Secretary (BS-21)'] },
+  mlc: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the group\'s specialised training',
+    what: ['Runs cantonment boards (municipal services in cantonments) and manages military lands'],
+    career: ['Assistant Military Estates Officer / Cantonment Executive Officer (BS-17)', 'Military Estates Officer', 'Director, Director General'] },
+  postal: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the Postal Staff College, Islamabad',
+    what: ['Manages Pakistan Post: mail, money orders, savings and its large network of post offices'],
+    career: ['Assistant Superintendent / Assistant Director (BS-17)', 'Divisional Superintendent', 'Postmaster General', 'Director General'] },
+  rail: { bps: 17, edu: 'bach', age: [21, 30], prov: 'fed', train: 'Common Training Program, then the Pakistan Railways Academy, Lahore',
+    what: ['Runs Pakistan Railways\' traffic and commercial side: trains, freight, passenger services'],
+    career: ['Assistant Transportation / Commercial Officer (BS-17)', 'Divisional Superintendent', 'General Manager'] },
+
+  /* Provincial services */
+  pms_pb: { bps: 17, edu: 'bach', age: [21, 30], prov: 'pb', train: 'Provincial training institute after appointment',
+    what: ['Punjab\'s own officers: Assistant Commissioner, Section Officer and similar BS-17 posts in the province'],
+    career: ['BS-17 (AC / Section Officer)', 'BS-18', 'BS-19 and above in the provincial secretariat and field'],
+    note: 'Age 21–30; serving government officials may go up to 35. The subject scheme has changed between cycles — check the current PPSC advertisement.' },
+  pms_kp: { bps: 17, edu: 'bach', prov: 'kp', what: ['Khyber Pakhtunkhwa\'s provincial officers: Assistant Commissioner, Section Officer and similar posts'] },
+  cce_sd: { bps: 17, edu: 'bach', prov: 'sd', what: ['Sindh\'s Combined Competitive Examination fills BS-17 posts across Sindh\'s services'] },
+  cce_bl: { bps: 17, edu: 'bach', prov: 'bl', what: ['Balochistan\'s Combined Competitive Examination fills BS-17 posts across its services'] },
+  tehsildar: { bps: 16, edu: 'bach', prov: 'any', what: ['Head of revenue in a tehsil: land records, mutations, revenue collection, magistrate-level duties'], career: ['Tehsildar', 'Revenue Officer / higher provincial posts'] },
+  naib_tehsildar: { bps: 14, edu: 'bach', prov: 'any', what: ['Assists the Tehsildar: attests mutations, supervises patwaris and kanungos, revenue courts'], career: ['Naib Tehsildar', 'Tehsildar'] },
+  eto: { bps: 16, edu: 'bach', prov: 'any', what: ['Excise & Taxation Officer: vehicle registration and token tax, property tax, excise duties'] },
+  eti: { edu: 'bach', prov: 'any', what: ['Excise & Taxation Inspector: field work for vehicle registration, property tax and excise'] },
+
+  /* Police */
+  si_pb: { bps: 14, edu: 'bach', age: [20, 25], prov: 'pb', phys: 'police', train: 'Police training college', what: ['Investigates cases, leads a police post or a section of a police station'], career: ['Sub-Inspector (BS-14)', 'Inspector / SHO (BS-16)', 'DSP (BS-17) by promotion'],
+    note: 'PPSC Advt 36/2025 (Lahore region): age 20–25, height 5′7″ / 5′2″, chest 33–34½″.' },
+  asi_pb: { bps: 11, edu: 'inter', prov: 'pb', phys: 'police', train: 'Police training college', what: ['Assists in investigation and station work; patrols, records, first response'], career: ['ASI (BS-11)', 'Sub-Inspector (BS-14)', 'Inspector (BS-16)'] },
+  asi_sd: { edu: 'inter', prov: 'sd', phys: 'police', what: ['Sindh Police ASI through SPSC: investigation, station work, patrol'] },
+  police_kp: { bps: 7, edu: 'matric', age: [18, 25], prov: 'kp', phys: 'police', what: ['KP Police constable: patrol, guard duty, station work; the test is usually through ETEA'] },
+  constable: { bps: 7, edu: 'matric', age: [18, 25], prov: 'any', phys: 'police', train: 'Police training school', what: ['Constable / lady constable: patrol, guard, traffic, station duties'], career: ['Constable (BS-7)', 'Head Constable', 'ASI by promotion'] },
+  ict_police: { bps: 7, edu: 'matric', age: [18, 25], prov: 'fed', phys: 'police', what: ['Islamabad Capital Territory Police constable'], note: 'ICT notice: Matric, 18–25, 5′7″ / 5′2″, chest 33–34½″, 1 mile in 7 min (men) / 10 min (women); no relaxation in height, chest or age.' },
+  warden: { edu: 'bach', prov: 'pb', what: ['Traffic Warden: traffic management and road safety in Punjab\'s cities'] },
+  ctd: { edu: 'bach', prov: 'any', phys: 'police', what: ['Counter Terrorism Department: intelligence-led operations and investigation of terrorism cases'] },
+  ace: { edu: 'bach', prov: 'any', what: ['Anti-Corruption Establishment: inquiries and cases against corruption in government'] },
+  nhmp: { edu: 'inter', prov: 'fed', phys: 'police', what: ['National Highways & Motorway Police: patrolling, road safety and help on the motorways and national highways'] },
+  fia: { bps: [7, 17], edu: 'inter', prov: 'fed', phys: 'police', what: ['Federal Investigation Agency: immigration at airports and borders, cyber crime, anti-human-trafficking, anti-corruption'], note: 'Posts from Constable (BS-7) to Assistant Director (BS-17); each has its own advert and education.' },
+  ib: { prov: 'fed', what: ['Intelligence Bureau: civilian intelligence for the federal government'] },
+  anf: { prov: 'fed', phys: 'police', what: ['Anti-Narcotics Force: drug interdiction and cases'] },
+  asf: { prov: 'fed', phys: 'police', what: ['Airports Security Force: security at airports'] },
+  fc: { prov: 'any', phys: 'forces', what: ['Frontier Corps (KP / Balochistan): border security and internal security duties'] },
+  rangers: { prov: 'any', phys: 'forces', what: ['Rangers (Punjab / Sindh): border and internal security'] },
+  coastguard: { prov: 'fed', phys: 'forces', what: ['Pakistan Coast Guards: coastal security and anti-smuggling'] },
+  rescue: { edu: 'matric', prov: 'any', what: ['Rescue 1122: emergency response — ambulance, fire and rescue'] },
+
+  /* Forces */
+  sipahi: { edu: 'matric', prov: 'any', phys: 'forces', what: ['Soldier in the Pakistan Army'] },
+  army_clerk: { edu: 'inter', prov: 'any', phys: 'forces', what: ['Clerk in the Pakistan Army: office and record work'] },
+  airman: { edu: 'matric', prov: 'any', phys: 'forces', what: ['Airman in the Pakistan Air Force: technical and support trades'] },
+  sailor: { edu: 'matric', prov: 'any', phys: 'forces', what: ['Sailor in the Pakistan Navy: seamanship and technical branches'] },
+  afns: { edu: 'inter', g: 'f', prov: 'any', what: ['Armed Forces Nursing Service: commissioned nursing officers (women)'] },
+  amc: { edu: 'prof', prov: 'any', what: ['Army Medical Corps: doctors join as commissioned officers'] },
+  lcc: { edu: 'inter', prov: 'any', what: ['PMA Long Course: become a commissioned officer of the Pakistan Army — the ISSB road (see Road to Kakul)'] },
+  army_civ: { edu: 'matric', prov: 'any', what: ['Civilian posts in Army units: clerks, storekeepers, drivers and others'] },
+
+  /* Teaching */
+  lecturer: { bps: 17, edu: 'master', prov: 'any', what: ['Teaches intermediate and degree classes in a government college'], career: ['Lecturer (BS-17)', 'Assistant Professor (BS-18)', 'Associate Professor (BS-19)', 'Professor (BS-20)'] },
+  lecturer_fed: { bps: 17, edu: 'master', prov: 'fed', what: ['Lecturer in federal government colleges (Islamabad and federal areas)'], career: ['Lecturer (BS-17)', 'Assistant Professor (BS-18)', 'Associate Professor (BS-19)', 'Professor (BS-20)'] },
+  ss: { bps: 17, edu: 'master', prov: 'any', what: ['Subject Specialist: teaches intermediate classes in higher secondary schools'] },
+  sst: { edu: 'bach', prov: 'any', what: ['Secondary School Teacher: classes 6–10'] },
+  est: { edu: 'bach', prov: 'any', what: ['Elementary School Teacher: classes 1–8'] },
+  pst: { edu: 'inter', prov: 'any', what: ['Primary School Teacher: classes 1–5'] },
+  ese: { edu: 'bach', prov: 'pb', what: ['School Education Department educators (Punjab)'] },
+  headmaster: { edu: 'master', prov: 'any', what: ['Heads a school: teaching quality, staff and management'] },
+  aeo: { edu: 'master', prov: 'any', what: ['Assistant Education Officer: supervises and supports a cluster of schools'] },
+
+  /* Health */
+  mo: { bps: 17, edu: 'prof', prov: 'any', what: ['Medical Officer in government hospitals and health units (MBBS + registration)'] },
+  dental: { bps: 17, edu: 'prof', prov: 'any', what: ['Dental Surgeon in government hospitals (BDS + registration)'] },
+  pharmacist: { bps: 17, edu: 'prof', prov: 'any', what: ['Pharmacist / Drug Inspector in hospitals and the health department (Pharm-D)'] },
+  nurse: { bps: 16, edu: 'prof', prov: 'any', what: ['Charge Nurse in government hospitals (nursing degree / diploma + registration)'] },
+  lhv: { edu: 'prof', g: 'f', prov: 'any', what: ['Lady Health Visitor: mother-and-child health in the community'] },
+  dispenser: { edu: 'matric', prov: 'any', what: ['Dispenser in government health facilities (with the dispensing course)'] },
+
+  /* Law */
+  civil_judge: { edu: 'prof', prov: 'any', what: ['Civil Judge-cum-Judicial Magistrate: civil suits and criminal trials in the lower courts; selected by the High Court'] },
+  adpp: { bps: 17, edu: 'prof', prov: 'any', what: ['Assistant District Public Prosecutor: prosecutes criminal cases for the State (LLB + bar membership)'] },
+  law_officer: { edu: 'prof', prov: 'any', what: ['Law Officer in departments: legal opinions, court cases for the department'] },
+
+  /* Finance */
+  sbp: { edu: 'master', prov: 'fed', what: ['State Bank of Pakistan officer: central banking, supervision, research'] },
+  nbp: { edu: 'bach', prov: 'fed', what: ['National Bank of Pakistan officer: branch banking and operations'] },
+  bop: { edu: 'bach', prov: 'pb', what: ['Bank of Punjab officer'] },
+  ztbl: { edu: 'bach', prov: 'fed', what: ['Zarai Taraqiati Bank: agricultural credit officer'] },
+  auditor: { bps: 11, edu: 'bach', prov: 'fed', what: ['Auditor in the offices of the Auditor-General / Accountant General'] },
+  fbr_insp: { bps: 16, edu: 'bach', prov: 'fed', what: ['Inspector Inland Revenue / Customs under the FBR'] },
+  ad_accounts: { bps: 17, edu: 'master', prov: 'any', what: ['Assistant Director (Accounts / Audit) in federal or provincial departments'] },
+
+  /* Offices */
+  assistant: { edu: 'bach', prov: 'any', what: ['Assistant in a ministry or department: files, notes, record'] },
+  aps: { edu: 'bach', prov: 'any', what: ['Assistant Private Secretary: shorthand, typing and office of a senior officer'] },
+  clerk: { bps: [9, 11], edu: 'inter', prov: 'any', what: ['Junior / Senior Clerk (LDC / UDC): office correspondence and record'] },
+  deo: { edu: 'inter', prov: 'any', what: ['Data Entry Operator: computer data entry and office IT'] },
+  ecp: { edu: 'bach', prov: 'fed', what: ['Election Commission posts: election and office work'] },
+  nadra: { edu: 'inter', prov: 'fed', what: ['NADRA: registration centres and data work'] },
+  pbs: { edu: 'bach', prov: 'fed', what: ['Pakistan Bureau of Statistics: surveys, census and statistics'] },
+  naib_qasid: { bps: [1, 2], edu: 'matric', prov: 'any', what: ['Naib Qasid / office attendant'] },
+
+  /* Land & local */
+  patwari: { edu: 'inter', prov: 'any', what: ['Keeps the village land records (jamabandi, mutations, girdawari)'], train: 'Patwar school after selection' },
+  secretary_uc: { edu: 'bach', prov: 'any', what: ['Secretary Union Council: births, deaths and marriages registration, local services'] },
+  swo: { bps: 17, edu: 'master', prov: 'any', what: ['Social Welfare Officer: welfare programmes and institutions'] },
+  labour: { edu: 'bach', prov: 'any', what: ['Labour Officer: labour laws in factories and establishments'] },
+  food_insp: { edu: 'bach', prov: 'any', what: ['Food Inspector / Food Grains Inspector: food procurement and safety'] },
+
+  /* Technical */
+  aee: { bps: 17, edu: 'prof', prov: 'any', what: ['Assistant Executive Engineer (BE / BSc Engineering + PEC registration)'] },
+  wapda: { prov: 'fed', what: ['WAPDA and the electricity distribution companies: engineers, line staff and offices'] },
+  paec: { prov: 'fed', what: ['Pakistan Atomic Energy Commission: scientists, engineers and technicians'] },
+  suparco: { prov: 'fed', what: ['SUPARCO, the space agency: engineers and scientists'] },
+  ogdcl: { prov: 'fed', what: ['OGDCL and the energy companies: engineers, geologists and officers'] },
+  railways: { prov: 'fed', what: ['Pakistan Railways: clerical, technical and operating staff'] },
+  post: { prov: 'fed', what: ['Pakistan Post: postal assistants, clerks and officers'] },
+  phe: { edu: 'prof', prov: 'any', what: ['Public Health Engineering: water supply and sanitation schemes'] },
+
+  /* Agriculture */
+  agri_officer: { bps: 17, edu: 'prof', prov: 'any', what: ['Agriculture Officer (BSc Hons Agriculture): extension, crops, pests'] },
+  vet: { bps: 17, edu: 'prof', prov: 'any', what: ['Veterinary Officer (DVM): animal health and livestock'] },
+  forest: { prov: 'any', what: ['Forest department: forest guards, foresters, range officers'] },
+  wildlife: { prov: 'any', what: ['Wildlife department: protection of wildlife and parks'] },
+  fisheries: { bps: 17, edu: 'master', prov: 'any', what: ['Fisheries Officer: fish farming and fisheries development'] },
+
+  /* Intelligence & others */
+  isi: { prov: 'fed', what: ['Civilian posts in the Inter-Services Intelligence'] },
+  mod: { prov: 'fed', what: ['Ministry of Defence: civilian office posts'] },
+  testing: { prov: 'any', what: ['Tests conducted by NTS, ETEA, PTS, OTS and others for many departments'] }
+};
+
+// Common interview questions and how to answer them (no scripts to memorise: what the panel listens for)
+const INTERVIEW = {
+  all: [['Tell us about yourself.', 'Two minutes: education, district, one strength with an example, why this post. Do not recite your CV.'],
+    ['Why do you want a government job?', 'Service, stability and the chance to solve real problems — and give one problem this post solves.'],
+    ['Why should we select you?', 'Match one or two of your strengths to the job\'s actual duties, with proof.'],
+    ['What do you know about this department?', 'Its role, who heads it, one recent development. Read the department\'s website before the interview.'],
+    ['Tell us about your district.', 'Population, main crops or industry, one problem and one idea. Panels love candidates who know their own area.'],
+    ['What is your weakness?', 'A real but harmless one, and what you are doing about it.'],
+    ['Current affairs', 'The top national and international stories of the last month, with your own one-line view.']],
+  police: [['How will you deal with an angry crowd?', 'Calm, communication first, minimum force within the law, back-up and reporting.'], ['What is an FIR?', 'First Information Report under CrPC section 154, for cognizable offences.'], ['How will you treat a woman complainant?', 'With dignity, privacy, a woman officer where possible, and a prompt case.']],
+  teacher: [['How will you handle a weak student?', 'Find the gap (diagnostic), small steps, practice, encouragement, parents involved.'], ['How will you keep a class of 60 engaged?', 'Clear rules, activities, questioning, group work, quick checks for understanding.'], ['What is Bloom\'s taxonomy?', 'Levels of thinking from remembering to creating; good teaching climbs them.']],
+  css: [['Why this group as your first choice?', 'Show you know the group\'s real work and its training, and how your strengths fit.'], ['Your view on a current national issue', 'Balanced: the facts, two sides, a practical way forward. Avoid party politics.'], ['Questions on your optional subjects', 'Expect basics of your optionals — the panel checks that you understand what you studied.']],
+  revenue: [['What is a jamabandi?', 'The record of rights: ownership and cultivation of land in a village.'], ['How is a mutation (intiqal) done?', 'The patwari enters it, the revenue officer attests it after notice and verification.']],
+  bank: [['What does the State Bank do?', 'Monetary policy, regulation of banks, currency issue, foreign exchange reserves.'], ['What is KYC?', 'Know Your Customer: verifying identity and source of funds to stop fraud and money laundering.']]
+};
+const INTERVIEW_OF = { css: 'css', police: 'police', policeo: 'police', federalle: 'police', teacher: 'teacher', revenue: 'revenue', bank: 'bank' };
+
+;
+/* src/data/explore.js */
+/* Explore: the way a student finds his job — a main link, then a sub-link, then the post. Every node is either a
+   recruiter (org), a group of posts (grp) or a guide page; kids are node ids or job ids (from JOBS). Facts here are the
+   stable ones; anything an advert can change says so. Sources: docs/research2.md. */
+const NODES = {
+  /* ---------- the commissions ---------- */
+  fpsc: { t: 'org', n: 'FPSC', full: 'Federal Public Service Commission', ic: '🏛️', site: 'fpsc.gov.pk',
+    sub: 'CSS and federal posts in BS-16 and above',
+    about: ['The Federal Public Service Commission recruits officers for the federal government. Its two big doors are the CSS examination (the 12 groups of the Central Superior Services) and General Recruitment — individual federal posts advertised through the year in "Combined Advertisements".',
+      'Seats are shared by merit and provincial/regional quotas, so where your domicile is matters for federal posts too.'],
+    facts: [['Main exam', 'CSS (once a year)'], ['Other posts', 'Combined Advertisements, all year'], ['Test type', 'MCQ for BS-16 and above (since 2025)'], ['Quota', 'Merit + provincial/regional quotas']],
+    kids: ['css', 'fpsc_gr'] },
+  css: { t: 'grp', n: 'CSS — Central Superior Services', ic: '🎖️', course: 'css', sub: '12 groups: PAS, PSP, Foreign Service, Customs, IRS and more',
+    about: ['CSS is the competitive examination for the 12 occupational groups and services of the federal government, all starting in BS-17. One examination, one merit list: your position on it and your preferences decide your group.',
+      'The road: an MCQ-based Preliminary Test (MPT) to qualify → a written examination of 1,200 marks → medical → psychological assessment → viva voce (300 marks) → allocation → the Common Training Program at the Civil Services Academy, Lahore, then your group\'s own academy.'],
+    facts: [['Age', '21–30 (cut-off 31 Dec of the year before; 2-year relaxation for some categories) — check the latest notice'], ['Education', 'Bachelor\'s degree, at least 2nd division'], ['Attempts', '3'], ['Screening', 'MPT (MCQs); 33% to qualify'], ['Written', '6 compulsory × 100 + optional subjects worth 600 (at most 200 from one group)'], ['Pass marks', '40% in each compulsory, 33% in each optional, 50% aggregate'], ['Interview', 'Psychological assessment + viva voce: 300 marks'], ['Start', 'BS-17']],
+    guide: 'css_guide', kids: ['pas', 'psp', 'fsp', 'irs', 'customs', 'paas', 'ctg', 'info', 'omg', 'mlc', 'postal', 'rail'] },
+  fpsc_gr: { t: 'grp', n: 'FPSC General Recruitment', ic: '📋', course: 'fpsc', sub: 'Inspectors, lecturers, assistant directors, assistants',
+    about: ['Single posts for federal ministries and departments, announced in FPSC "Combined Advertisements" several times a year.',
+      'For BS-16 and BS-17 posts the test is one MCQ paper of 100 marks: 40% to qualify, with 0.25 deducted for each wrong answer. Those who qualify are called for document scrutiny and an interview (often the next day, under the fast-track system).'],
+    facts: [['Test', 'MCQ, 100 marks (BS-16/17)'], ['Qualify', '40%'], ['Negative marking', '−0.25 per wrong answer'], ['Then', 'Documents + interview'], ['Where', 'FPSC Combined Advertisements']],
+    kids: ['lecturer_fed', 'fbr_insp', 'ad_accounts', 'aee', 'assistant', 'aps', 'auditor', 'fia', 'nhmp', 'ict_police', 'ecp', 'pbs', 'post', 'mod'] },
+  ppsc: { t: 'org', n: 'PPSC', full: 'Punjab Public Service Commission', ic: '🟢', site: 'ppsc.gop.pk', prov: 'pb',
+    sub: 'PMS, Punjab Police officers, tehsildars, lecturers and more',
+    about: ['The Punjab Public Service Commission recruits for the Government of Punjab: the Provincial Management Service (PMS), police officers (SI, ASI), revenue officers, lecturers, medical officers and hundreds of other posts.',
+      'Most posts need a Punjab domicile. Most tests are a single MCQ paper; some posts add a written paper; all end in an interview.'],
+    facts: [['Domicile', 'Punjab (for most posts)'], ['Test', 'Usually one MCQ paper'], ['Then', 'Interview, merit list'], ['Big exam', 'PMS / Combined Competitive Examination']],
+    kids: ['pms_pb', 'police_off', 'revenue_off', 'psc_posts'] },
+  kppsc: { t: 'org', n: 'KPPSC', full: 'Khyber Pakhtunkhwa Public Service Commission', ic: '🔵', site: 'kppsc.gov.pk', prov: 'kp',
+    sub: 'PMS KP and provincial posts', about: ['Recruits for the Government of Khyber Pakhtunkhwa: the Provincial Management Service and provincial posts in BS-16 and above (many lower posts go through ETEA).'],
+    facts: [['Domicile', 'Khyber Pakhtunkhwa'], ['Big exam', 'PMS (KP)'], ['Lower posts', 'Often through ETEA']], kids: ['pms_kp', 'police_kp', 'psc_posts'] },
+  spsc: { t: 'org', n: 'SPSC', full: 'Sindh Public Service Commission', ic: '🟠', site: 'spsc.gov.pk', prov: 'sd',
+    sub: 'CCE Sindh, Sindh Police ASI and provincial posts', about: ['Recruits for the Government of Sindh, including the Combined Competitive Examination (CCE) for Sindh\'s provincial services and police ASIs.'],
+    facts: [['Domicile', 'Sindh (rural/urban quotas)'], ['Big exam', 'CCE Sindh']], kids: ['cce_sd', 'asi_sd', 'psc_posts'] },
+  bpsc: { t: 'org', n: 'BPSC', full: 'Balochistan Public Service Commission', ic: '🟤', site: 'bpsc.gob.pk', prov: 'bl',
+    sub: 'CCE Balochistan and provincial posts', about: ['Recruits for the Government of Balochistan, including its Combined Competitive Examination and lecturers, doctors and officers.'],
+    facts: [['Domicile', 'Balochistan'], ['Big exam', 'CCE Balochistan']], kids: ['cce_bl', 'psc_posts'] },
+  psc_posts: { t: 'grp', n: 'Posts every provincial commission recruits', ic: '🗂️', course: 'ppsc', sub: 'Tehsildar, lecturer, medical officer, excise officer…',
+    about: ['Each province\'s commission (PPSC, KPPSC, SPSC, BPSC) recruits these posts for its own government, with its own advert, domicile rule and test. The general paper is the same kind of MCQ test everywhere; the professional part depends on the post.'],
+    kids: ['tehsildar', 'naib_tehsildar', 'eto', 'eti', 'lecturer', 'ss', 'headmaster', 'aeo', 'mo', 'dental', 'pharmacist', 'adpp', 'law_officer', 'agri_officer', 'vet', 'fisheries', 'secretary_uc', 'swo', 'labour', 'food_insp', 'phe'] },
+  police_off: { t: 'grp', n: 'Police officers (SI, ASI)', ic: '🚔', course: 'policeo', sub: 'Through the provincial commissions',
+    about: ['Sub-Inspectors and Assistant Sub-Inspectors are recruited directly through the provincial public service commissions: a written MCQ test, physical measurement and a run, an interview, then the medical and training.'],
+    kids: ['si_pb', 'asi_pb', 'asi_sd', 'ctd', 'ace', 'warden'] },
+  revenue_off: { t: 'grp', n: 'Revenue officers', ic: '🗺️', course: 'revenue', sub: 'Tehsildar, Naib Tehsildar, Patwari',
+    about: ['The revenue department keeps the land records and collects land revenue. Tehsildars and Naib Tehsildars come through the provincial commission; patwaris through the Board of Revenue\'s own test.'],
+    kids: ['tehsildar', 'naib_tehsildar', 'patwari'] },
+
+  /* ---------- the departments ---------- */
+  d_police: { t: 'grp', n: 'Police & law enforcement', ic: '🚓', sub: 'Constable to Inspector, federal agencies, paramilitary',
+    about: ['Policing in Pakistan is provincial (Punjab, Sindh, KP, Balochistan Police; Islamabad Capital Territory Police) with federal agencies on top (FIA, NHMP, IB, ANF, ASF) and the civil armed forces (FC, Rangers, Coast Guards).',
+      'Every route has a physical test. The numbers below are the ones most adverts use — your advert decides.'],
+    facts: [['Constable', 'Matric · 18–25 · 5′7″ men, 5′2″ women · chest 33–34½″ (typical)'], ['ASI / SI', 'Intermediate / Bachelor\'s · through the provincial PSC'], ['Run', 'e.g. 1 mile in 7 min (men), 10 min (women) — ICT Police notice']],
+    kids: ['constable', 'ict_police', 'police_kp', 'police_off', 'fia', 'nhmp', 'ib', 'anf', 'asf', 'fc', 'rangers', 'coastguard', 'rescue'] },
+  d_forces: { t: 'grp', n: 'Armed forces', ic: '🎖️', course: 'forces', sub: 'Soldier, airman, sailor, nursing, doctors, clerks',
+    about: ['Soldiers, airmen and sailors join through the selection and recruitment centres of the Army, PAF and Navy: registration, initial tests, physical and medical, an interview, then training.',
+      'Want to be an officer through PMA Long Course, GD Pilot or the Navy? That is ISSB — our sister app Road to Kakul covers it completely.'],
+    kids: ['sipahi', 'army_clerk', 'airman', 'sailor', 'afns', 'amc', 'lcc', 'army_civ'], rtk: 1 },
+  d_edu: { t: 'grp', n: 'Teaching', ic: '📚', course: 'teacher', sub: 'PST, EST, SST, educators, lecturers, subject specialists',
+    about: ['School teachers are hired by the provincial school education departments (often through a testing service and academic merit); college lecturers and subject specialists through the provincial commissions; federal lecturers through FPSC.',
+      'Tests mix general knowledge with pedagogy (teaching methods, child development, assessment) and your subject.'],
+    kids: ['pst', 'est', 'sst', 'ese', 'ss', 'lecturer', 'lecturer_fed', 'headmaster', 'aeo'] },
+  d_health: { t: 'grp', n: 'Health', ic: '🩺', sub: 'Medical officers, dentists, nurses, pharmacists, LHVs',
+    about: ['Doctors, dentists and pharmacists enter in BS-17 through the provincial commissions; nurses and paramedics through the health departments. The test is general knowledge plus your professional subject.'],
+    kids: ['mo', 'dental', 'nurse', 'pharmacist', 'lhv', 'dispenser'] },
+  d_law: { t: 'grp', n: 'Judiciary & law', ic: '⚖️', sub: 'Civil judge, prosecutors, law officers',
+    about: ['Civil Judges are selected by the High Court of each province; prosecutors and law officers through the provincial commissions. The professional part is law: the Constitution, PPC, CrPC, CPC, Qanun-e-Shahadat.'],
+    kids: ['civil_judge', 'adpp', 'law_officer'] },
+  d_finance: { t: 'grp', n: 'Banks, revenue & accounts', ic: '🏦', course: 'bank', sub: 'SBP, NBP, BOP, ZTBL, auditors, FBR',
+    about: ['Banks recruit officers through their own programmes, usually with a testing service: aptitude (English, maths, analytical) plus banking awareness. Federal finance posts (auditor, FBR inspector, assistant director accounts) come through FPSC.'],
+    kids: ['sbp', 'nbp', 'bop', 'ztbl', 'auditor', 'fbr_insp', 'ad_accounts'] },
+  d_office: { t: 'grp', n: 'Offices & clerical', ic: '🗂️', course: 'clerk', sub: 'Assistant, APS, clerk, data entry, NADRA, ECP',
+    about: ['Office posts run every ministry and department. The test is general knowledge, English, basic maths and computer skills; some posts add a typing or shorthand test.'],
+    kids: ['assistant', 'aps', 'clerk', 'deo', 'ecp', 'nadra', 'pbs', 'naib_qasid', 'mod'] },
+  d_local: { t: 'grp', n: 'Land & local government', ic: '🗺️', course: 'revenue', sub: 'Patwari, tehsildar, union council, welfare',
+    about: ['Revenue officers keep land records; local government and welfare officers run union councils and social programmes.'],
+    kids: ['patwari', 'tehsildar', 'naib_tehsildar', 'secretary_uc', 'swo', 'labour', 'food_insp'] },
+  d_tech: { t: 'grp', n: 'Engineering & technical', ic: '⚙️', sub: 'WAPDA, PAEC, SUPARCO, OGDCL, Railways, Post',
+    about: ['Engineers enter as Assistant Executive Engineers (BS-17) through FPSC or the provincial commissions; the big corporations (WAPDA, PAEC, SUPARCO, OGDCL) recruit through their own tests.'],
+    kids: ['aee', 'wapda', 'paec', 'suparco', 'ogdcl', 'railways', 'post', 'phe'] },
+  d_agri: { t: 'grp', n: 'Agriculture, livestock & environment', ic: '🌾', sub: 'Agriculture officer, vet, forest, wildlife, fisheries',
+    about: ['Agriculture and veterinary officers (BS-17) come through the provincial commissions; forest and wildlife staff through their departments.'],
+    kids: ['agri_officer', 'vet', 'forest', 'wildlife', 'fisheries'] },
+  d_intel: { t: 'grp', n: 'Intelligence & defence (civil)', ic: '🛡️', sub: 'ISI, IB, Ministry of Defence', kids: ['isi', 'ib', 'mod'],
+    about: ['Civilian posts in the intelligence agencies and the Ministry of Defence. Adverts are public; the selection adds a security clearance.'] },
+  d_tests: { t: 'grp', n: 'Testing services', ic: '📝', sub: 'NTS, ETEA, PTS, OTS and others', kids: ['testing'],
+    about: ['Many departments outsource their written test to a testing service. The pattern is the department\'s: read the advert for the subjects and marks. Our general paper covers what they all share.'] },
+
+  /* ---------- guides ---------- */
+  css_guide: { t: 'guide', n: 'CSS: the complete road', ic: '🧭', sub: 'MPT, written, psychology, viva and allocation' }
+};
+// The two front doors of Explore: commissions, then departments
+const EXPLORE_ORGS = ['fpsc', 'ppsc', 'kppsc', 'spsc', 'bpsc'];
+const EXPLORE_DEPTS = ['d_police', 'd_forces', 'd_edu', 'd_health', 'd_law', 'd_finance', 'd_office', 'd_local', 'd_tech', 'd_agri', 'd_intel', 'd_tests'];
+// Qualification levels for the Job Finder and "By qualification"
+const EDU_LEVELS = [['matric', 'Matric (10 years)'], ['inter', 'Intermediate (12 years)'], ['bach', 'Bachelor\'s (14 years)'], ['master', 'Master\'s / BS (16 years)'], ['prof', 'Professional degree (MBBS, BDS, LLB, BE, DVM, Pharm-D…)']];
+const PROVINCES = [['pb', 'Punjab'], ['sd', 'Sindh'], ['kp', 'Khyber Pakhtunkhwa'], ['bl', 'Balochistan'], ['ict', 'Islamabad'], ['gb', 'Gilgit-Baltistan'], ['ajk', 'Azad Kashmir']];
+
+;
+/* src/data/notes.js */
+/* Short notes for every topic: the points tests ask again and again, and the method for the skill subjects.
+   Only what the standard textbooks agree on. NOTES[topic] = [point, ...]; a point may start with a bold label "X: ". */
+const NOTES = {
+  gk_geo: ['Largest ocean: Pacific. Largest continent: Asia; smallest: Australia.', 'Longest river: the Nile (the Amazon carries the most water).', 'Highest peak: Mount Everest, 8,849 m, on the Nepal–China border.', 'Largest hot desert: the Sahara. Deepest point: the Mariana Trench (about 11 km).', 'Largest country by area: Russia; smallest: Vatican City. Most populous: India (since 2023), then China.', 'Lines: the Equator is 0° latitude; the Prime Meridian (Greenwich) is 0° longitude.'],
+  gk_cap: ['Capitals tests love: Australia – Canberra, Canada – Ottawa, Turkey – Ankara, Brazil – Brasília, Nigeria – Abuja.', 'More: Myanmar – Naypyidaw, Kazakhstan – Astana, Switzerland – Bern, New Zealand – Wellington.', 'Currencies: Japan yen, China renminbi (yuan), Bangladesh taka, Afghanistan afghani, Iran rial.', 'Saudi Arabia riyal, UAE dirham, Turkey lira, UK pound sterling, the euro in the Eurozone.', 'Method: learn neighbours together — the test gives four capitals of one region as options.'],
+  gk_org: ['UN: founded 24 Oct 1945, HQ New York, 193 members; Pakistan joined 30 Sep 1947.', 'OIC: founded 1969, HQ Jeddah, 57 members. SAARC: founded 1985 in Dhaka, secretariat in Kathmandu, 8 members.', 'SCO: founded 2001; Pakistan a full member since 2017. ECO: HQ Tehran.', 'IMF and World Bank: created at Bretton Woods (1944), HQ Washington DC. WTO: 1995, Geneva.', 'NATO: HQ Brussels. ASEAN: HQ Jakarta. UNESCO: Paris. WHO: Geneva. UNICEF: New York.'],
+  gk_hist: ['American independence: 1776. French Revolution: 1789. Russian Revolution: 1917.', 'First World War: 1914–1918. Second World War: 1939–1945.', 'The Berlin Wall fell in 1989; the USSR dissolved in 1991.', 'Method: anchor dates to a century and a sequence — options are often close years.'],
+  gk_books: ['"The Republic" – Plato; "The Prince" – Machiavelli; "The Wealth of Nations" – Adam Smith.', '"Das Kapital" – Karl Marx; "On the Origin of Species" – Charles Darwin; "War and Peace" – Leo Tolstoy.', '"India Wins Freedom" – Maulana Abul Kalam Azad; "Jinnah of Pakistan" – Stanley Wolpert.', '"Friends Not Masters" – Ayub Khan; "In the Line of Fire" – Pervez Musharraf.', '"Pakistan or the Partition of India" – Dr B. R. Ambedkar.'],
+  gk_misc: ['Benazir Bhutto: first woman elected Prime Minister of a Muslim country (1988).', 'Neil Armstrong: first person on the Moon (1969). Yuri Gagarin: first person in space (1961).', 'Japan: Land of the Rising Sun. Finland: Land of a Thousand Lakes.', 'Dr Abdus Salam: Pakistan\'s first Nobel laureate (Physics, 1979). Malala Yousafzai: Nobel Peace Prize 2014.'],
+  pk_move: ['Simla Deputation: 1 Oct 1906. All-India Muslim League: founded 30 Dec 1906 in Dhaka.', 'Lucknow Pact: 1916. Khilafat Movement: 1919–1924. Jinnah\'s Fourteen Points: 1929.', 'Allama Iqbal\'s Allahabad Address (idea of a Muslim state in the north-west): 1930.', 'Lahore (Pakistan) Resolution: 23 March 1940 at Minto Park (now Iqbal Park), moved by A. K. Fazlul Haq.', 'Cripps Mission 1942, Cabinet Mission 1946, the 3 June Plan 1947, independence 14 August 1947.'],
+  pk_post: ['First Governor-General: Quaid-e-Azam Muhammad Ali Jinnah. First Prime Minister: Liaquat Ali Khan.', 'Objectives Resolution: 12 March 1949 (now Article 2-A of the Constitution).', 'Constitutions: 1956 (23 March 1956), 1962 (Ayub Khan), 1973 (in force from 14 August 1973).', 'Indus Waters Treaty with India: 1960, through the World Bank.', 'East Pakistan separated on 16 December 1971. Nuclear tests at Chagai: 28 May 1998 (Youm-e-Takbeer).'],
+  pk_const: ['The 1973 Constitution: Parliament (Majlis-e-Shoora) = the President + the National Assembly + the Senate.', 'Islam is the State religion (Article 2); Urdu is the national language (Article 251).', 'Fundamental rights: Articles 8–28. Right to education 25-A, information 19-A, fair trial 10-A — added by the 18th Amendment (2010).', 'High treason: Article 6. Council of Common Interests: Article 153. National Finance Commission: Article 160.', 'The 18th Amendment (2010) strengthened provincial autonomy and abolished the concurrent list.'],
+  pk_geo: ['Pakistan borders China, India, Afghanistan (Durand Line, 1893) and Iran.', 'K2 (8,611 m) is the world\'s second-highest peak; Nanga Parbat (8,126 m) is the "killer mountain".', 'The Indus is the longest river. Tarbela Dam is on the Indus; Mangla Dam on the Jhelum.', 'Khyber Pass leads to Afghanistan; Khunjerab Pass to China on the Karakoram Highway.', 'Gwadar is the deep-sea port on the Balochistan coast; Thar is the desert of Sindh.'],
+  pk_econ: ['The State Bank of Pakistan was inaugurated on 1 July 1948. The fiscal year runs July–June.', 'Main crops: wheat, cotton, rice, sugarcane, maize. Textiles are the largest export.', 'Sui gas was discovered in 1952; Thar holds large coal reserves.', 'The Pakistan Stock Exchange was formed in 2016 by merging the Karachi, Lahore and Islamabad exchanges.', 'CPEC: the China–Pakistan Economic Corridor, linking Gwadar to western China.'],
+  pk_cult: ['National flower: jasmine. National bird: chukar. National animal: markhor. National tree: deodar.', 'National anthem: written by Hafeez Jalandhari, music by Ahmed G. Chagla; adopted 1954.', 'National poet: Allama Muhammad Iqbal. National language: Urdu.', 'National game: hockey (as usually given in tests).'],
+  is_quran: ['114 Surahs, 30 Paras, 7 Manzils; revealed over about 23 years.', 'First revelation: the opening verses of Surah Al-Alaq, in the Cave of Hira.', 'Longest Surah: Al-Baqarah; shortest: Al-Kauthar. Surah Yasin: "the heart of the Quran".', 'Surah At-Tawbah does not begin with Bismillah; Surah An-Naml contains it twice.', 'Compiled in one book under Hazrat Abu Bakr (RA); standard copies sent out under Hazrat Usman (RA).'],
+  is_seerah: ['Born in Makkah in 570 AD, the Year of the Elephant. First revelation at the age of 40.', 'Hijrah to Madinah: 622 AD — the start of the Hijri calendar (introduced by Hazrat Umar (RA)).', 'Battles: Badr 2 AH (313 Muslims), Uhud 3 AH, the Trench (Khandaq) 5 AH.', 'Treaty of Hudaibiya 6 AH; Conquest of Makkah 8 AH; Farewell Hajj 10 AH.', 'Passed away in 11 AH (632 AD) in Madinah; buried in Masjid-e-Nabawi.'],
+  is_hist: ['The four Rightly Guided Caliphs: Abu Bakr, Umar, Usman and Ali (RA).', 'Hazrat Umar (RA): Hijri calendar, the Diwan, conquest of Jerusalem. Hazrat Usman (RA): standard copies of the Quran, first navy.', 'Karbala: 61 AH. The Umayyads began with Hazrat Muawiya (RA); the Abbasids ruled from Baghdad.', 'Tariq bin Ziyad entered Spain in 711 AD; Muhammad bin Qasim conquered Sindh in 712 AD.', 'Salahuddin Ayyubi retook Jerusalem in 1187; Sultan Muhammad II took Constantinople in 1453.'],
+  is_pillars: ['The five pillars: Shahadah, Salah, Zakat, Sawm (fasting), Hajj.', 'Zakat: 2.5% of savings above the nisab (gold 7.5 tola, silver 52.5 tola).', 'Seventeen Fard rakats a day in the five prayers.', 'Fasting in Ramadan became obligatory in 2 AH; Hajj in 9 AH.', 'Hajj is in Zul-Hijjah; the Day of Arafah is 9 Zul-Hijjah; Eid-ul-Adha 10 Zul-Hijjah.'],
+  is_prophets: ['25 Prophets are named in the Quran. The first Prophet: Hazrat Adam (AS); the last: Hazrat Muhammad ﷺ.', 'Books: Taurat – Musa (AS), Zaboor – Dawood (AS), Injeel – Isa (AS), the Quran – Muhammad ﷺ.', 'Titles: Khalilullah – Ibrahim (AS), Kalimullah – Musa (AS), Ruhullah – Isa (AS), Zabihullah – Ismail (AS), Safiullah – Adam (AS).', 'Hazrat Musa (AS) is the Prophet named most often in the Quran.'],
+  sc_body: ['Largest organ: the skin. Largest gland: the liver. Smallest bone: the stapes, in the ear.', 'An adult has 206 bones. Normal body temperature: 37 °C (98.6 °F).', 'Blood groups A, B, AB, O. O-negative: universal donor; AB-positive: universal recipient.', 'Insulin comes from the pancreas; red blood cells are made in the bone marrow.', 'Deficiencies: vitamin C – scurvy, vitamin D – rickets, vitamin A – night blindness, iron – anaemia.'],
+  sc_phy: ['Light travels at about 3 × 10⁸ m/s; sound travels faster in solids than in air.', 'Units: force – newton, power – watt, energy – joule, resistance – ohm, pressure – pascal.', 'A rainbow forms by refraction and dispersion of sunlight in raindrops.', 'Water boils at 100 °C at sea level; at high altitude it boils lower.', 'Newton\'s first law: a body stays at rest or in uniform motion unless a force acts on it.'],
+  sc_chem: ['Water H₂O, common salt NaCl, laughing gas N₂O, dry ice is solid CO₂.', 'Air: about 78% nitrogen and 21% oxygen.', 'pH 7 is neutral; below 7 acidic; above 7 basic (alkaline).', 'Symbols: gold Au, silver Ag, iron Fe, sodium Na, potassium K, lead Pb, mercury Hg (a liquid metal).', 'Diamond and graphite are both forms of carbon.'],
+  sc_space: ['Eight planets. Largest: Jupiter; smallest: Mercury; hottest: Venus; the red planet: Mars.', 'Pluto was reclassified as a dwarf planet in 2006.', 'Sunlight takes about 8 minutes to reach Earth.', 'Earth turns once in 24 hours and goes round the Sun in about 365¼ days.', 'Pakistan\'s iCube-Qamar went to the Moon aboard China\'s Chang\'e-6 mission in 2024.'],
+  sc_inv: ['Telephone – Alexander Graham Bell; electric bulb – Thomas Edison; radio – Marconi.', 'Penicillin – Alexander Fleming (1928); X-rays – Wilhelm Röntgen; dynamite – Alfred Nobel.', 'Laws of motion and gravitation – Isaac Newton; theory of relativity – Albert Einstein.', 'The World Wide Web – Tim Berners-Lee.'],
+  sc_units: ['SI base units: metre, kilogram, second, ampere, kelvin, mole, candela.', '1 inch = 2.54 cm; 1 mile ≈ 1.609 km; 1 kg ≈ 2.2 lb.', '°F = °C × 9/5 + 32. −40 is the same in both scales.', 'A knot measures the speed of ships; a light-year is a distance, not a time.'],
+  en_syn: ['Read the whole sentence first, then find the word that keeps its meaning.', 'Use roots: bene (good), mal (bad), chron (time), phil (love), voc (call).', 'Eliminate options of a different part of speech or a different tone.', 'Learn words in groups of the same meaning — tests repeat them.'],
+  en_ant: ['Watch prefixes that reverse meaning: un-, in-, im-, dis-, mis-, non-.', 'The antonym must be the same part of speech as the word.', 'Beware of a synonym hidden among the options — it is the trap.'],
+  en_idiom: ['An idiom\'s meaning is not the sum of its words: "a piece of cake" means very easy.', 'Common: "to bell the cat" – to face a risk for others; "to burn the midnight oil" – to work late.', '"At sixes and sevens" – in confusion; "a white elephant" – costly but useless.', 'Picture the situation the idiom comes from — it usually reveals the meaning.'],
+  en_owd: ['One who cannot be corrected: incorrigible. One who knows everything: omniscient.', 'A person who loves mankind: philanthropist. Fear of heights: acrophobia.', 'Murder of a king: regicide. A life history written by oneself: autobiography.', 'Break the word into roots — "-cide" killing, "omni-" all, "-phobia" fear.'],
+  en_gram: ['Subject–verb agreement: "Each of the boys IS…", "One of the students HAS…".', '"Neither … nor" / "either … or": the verb agrees with the nearer subject.', 'Articles go by sound: AN hour, AN honest man, A university, A one-way street.', 'Use "since" with a point of time and "for" with a period: since 2020, for three years.', '"Unless" already means "if not": never write "unless … not".'],
+  en_spell: ['Traps tests use: accommodate, embarrass, occurrence, separate, definitely.', 'More: necessary, committee, millennium, conscience, privilege, rhythm.', 'Rule: i before e except after c (receive, believe) — with exceptions (weird, seize).'],
+  ur_adab: ['"مراۃ العروس" ڈپٹی نذیر احمد کا ناول ہے جسے اردو کا پہلا ناول مانا جاتا ہے۔', '"باغ و بہار" میر امن دہلوی، "فسانۂ عجائب" رجب علی بیگ سرور۔', '"آبِ حیات" محمد حسین آزاد، "مقدمۂ شعر و شاعری" الطاف حسین حالی۔', '"بانگِ درا"، "بالِ جبریل"، "ضربِ کلیم" علامہ اقبال کے اردو مجموعے ہیں۔'],
+  ur_shair: ['علامہ اقبال: شاعرِ مشرق۔ جوش ملیح آبادی: شاعرِ انقلاب۔ میر تقی میر: خدائے سخن۔', 'مولوی عبدالحق: بابائے اردو۔ اکبر الہ آبادی: لسان العصر۔', 'تخلص: مرزا اسد اللہ خان "غالب"، الطاف حسین "حالی"، شیخ ابراہیم "ذوق"۔'],
+  ur_lugh: ['آفتاب = سورج، مہتاب = چاند، ابر = بادل، شجر = درخت، فلک = آسمان۔', 'سخی کا متضاد بخیل، عروج کا متضاد زوال، فتح کا متضاد شکست۔', 'محاورہ لفظی معنی میں نہیں ہوتا: "آنکھ کا تارا" یعنی بہت پیارا۔'],
+  ur_qawaid: ['اسم: کسی شخص، جگہ یا چیز کا نام۔ فعل: کام کا کرنا یا ہونا۔ ضمیر: اسم کی جگہ۔ صفت: اسم کی خوبی یا خامی۔', 'مصدر کے آخر میں "نا" آتا ہے: لکھنا، پڑھنا۔', 'غزل کا پہلا شعر مطلع اور آخری شعر (جس میں تخلص ہو) مقطع کہلاتا ہے۔', 'رباعی چار مصرعوں کی مخصوص بحر میں نظم ہے؛ مرثیہ غم میں، قصیدہ تعریف میں۔'],
+  mt_arith: ['x% of y = x × y ÷ 100. Percentage change = change ÷ original × 100.', 'Average = total ÷ number of items. New average after adding a value: recompute the total.', 'Ratio a : b — divide a quantity Q into a/(a+b) and b/(a+b) parts.', 'Successive changes of +a% and −b%: net = a − b − ab/100 %.'],
+  mt_profit: ['Profit = SP − CP; profit % = profit ÷ CP × 100 (always on the cost price).', 'Discount is on the marked price: SP = MP × (100 − d%) ÷ 100.', 'Simple interest = P × R × T ÷ 100.', 'Compound amount = P × (1 + R/100)ᵀ.'],
+  mt_tsd: ['Speed = distance ÷ time. km/h × 5/18 = m/s.', 'Average speed for equal distances at a and b: 2ab ÷ (a + b).', 'Trains: time to pass = (sum of lengths) ÷ relative speed.', 'Work: if A takes a days and B takes b days, together they take ab ÷ (a + b) days.'],
+  mt_num: ['LCM × HCF = product of the two numbers.', 'Divisibility: by 3 if the digit sum divides by 3; by 4 if the last two digits do; by 9 if the digit sum does.', 'Prime numbers below 20: 2, 3, 5, 7, 11, 13, 17, 19. 1 is not prime.', 'Sum of the first n natural numbers = n(n + 1) ÷ 2.'],
+  mt_geo: ['Rectangle: area l × b, perimeter 2(l + b). Square: area a².', 'Triangle: area ½ × base × height. Right triangle: a² + b² = c².', 'Circle: area πr², circumference 2πr (π ≈ 22/7).', 'Angles of a triangle add to 180°; of a quadrilateral to 360°.'],
+  mt_alg: ['(a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; a² − b² = (a + b)(a − b).', 'To solve ax + b = c: x = (c − b) ÷ a.', 'Substitute the options back into the equation when stuck — it is often fastest.'],
+  rs_series: ['Look at the differences between terms; if they also change, look at the differences of those.', 'Common patterns: +n, ×n, squares, cubes, primes, alternate series mixed together.', 'Letters: use positions A=1 … Z=26.'],
+  rs_code: ['Write positions (A=1 … Z=26) and find the shift between the word and its code.', 'Check reversal (A↔Z: the pair adds to 27) and fixed shifts (+1, −2…).', 'Confirm the rule on every letter before using it.'],
+  rs_odd: ['Odd one out: find the rule three of the options share (category, number property, spelling).', 'Analogies: state the relation of the first pair in a sentence, then apply it to the second.'],
+  rs_dir: ['North–East–South–West go clockwise; a right turn moves one step clockwise.', 'Draw it on paper; for distance use Pythagoras.', 'Blood relations: draw a family tree with + for male and − for female.'],
+  rs_cal: ['An ordinary year has 1 odd day; a leap year 2. A century year is a leap year only if divisible by 400.', 'Clock angle = |30H − 5.5M| degrees (H hours, M minutes).', 'The hands overlap 11 times in 12 hours.'],
+  cp_basic: ['The CPU (ALU + control unit) is the brain; RAM is volatile; ROM keeps data without power.', '1 byte = 8 bits; 1 KB = 1,024 bytes; 1 GB = 1,024 MB.', 'Input: keyboard, mouse, scanner. Output: monitor, printer, speaker.', 'Compiler translates a whole program; an interpreter line by line.'],
+  cp_office: ['Ctrl+C copy, Ctrl+V paste, Ctrl+X cut, Ctrl+Z undo, Ctrl+Y redo, Ctrl+S save, Ctrl+P print.', 'Ctrl+B bold, Ctrl+I italic, Ctrl+U underline; Ctrl+F find, Ctrl+H replace.', 'Excel: every formula starts with "="; a cell is where a row meets a column; SUM, AVERAGE, MAX, MIN, COUNT, IF.', 'Word files: .docx; Excel: .xlsx; PowerPoint: .pptx.'],
+  cp_net: ['LAN covers a building, MAN a city, WAN a country or the world; the Internet is a network of networks.', 'HTTPS shows a padlock: the connection is encrypted.', 'A router connects your network to the Internet; DNS turns names into IP addresses.', 'Phishing: fake messages that steal passwords. Never share an OTP.'],
+  cp_abbr: ['CPU Central Processing Unit, RAM Random Access Memory, ROM Read Only Memory.', 'URL Uniform Resource Locator, HTTP HyperText Transfer Protocol, HTML HyperText Markup Language.', 'LAN Local Area Network, ISP Internet Service Provider, PDF Portable Document Format.'],
+  lw_ppc: ['The Pakistan Penal Code dates from 1860.', 'Section 302: qatl-i-amd (intentional murder). 324: attempt to commit qatl-i-amd.', '379: theft. 392: robbery. 395: dacoity. 420: cheating. 489-F: dishonestly issuing a cheque.', '34: acts done by several persons in furtherance of common intention.'],
+  lw_crpc: ['The Code of Criminal Procedure dates from 1898.', 'Section 154: FIR in cognizable cases. 155: non-cognizable cases. 144: urgent orders against nuisance or danger.', '161: police examination of witnesses. 164: confessions before a Magistrate. 173: the police report (challan).', 'Bail: 496 bailable, 497 non-bailable, 498 pre-arrest bail. An arrested person must reach a Magistrate within 24 hours.'],
+  lw_qso: ['Qanun-e-Shahadat Order: 1984, replacing the Evidence Act of 1872.', 'A confession to a police officer cannot be proved (Article 38); a confession in police custody cannot be proved unless made before a Magistrate (Article 39).', 'Burden of proof: Article 117.'],
+  lw_cons: ['Fundamental rights: Articles 8–28. Equality before law: Article 25. Security of person: Article 9.', 'Safeguards on arrest and detention: Article 10; fair trial: 10-A.', 'Freedom of speech: 19; right to information: 19-A; right to education (5–16 years): 25-A.'],
+  lw_police: ['Police Order 2002 replaced the Police Act of 1861 (with provincial changes since).', 'Ranks upward: Constable, Head Constable, ASI, SI, Inspector, DSP, SP, SSP, DIG, Additional IG, IG.', 'Cognizable offence: police may arrest without warrant. Bailable: bail is a right.', 'Helplines: 15 police, 1122 rescue.'],
+  ed_theory: ['Piaget: sensorimotor (0–2), pre-operational (2–7), concrete operational (7–11), formal operational (11+).', 'Vygotsky: the Zone of Proximal Development and scaffolding.', 'Pavlov: classical conditioning. Skinner: operant conditioning and reinforcement. Thorndike: laws of learning.', 'Maslow: hierarchy of needs, from physiological up to self-actualisation. Gardner: multiple intelligences.'],
+  ed_method: ['Maxims: known to unknown, simple to complex, concrete to abstract.', 'Inductive: examples → rule. Deductive: rule → examples.', 'A lesson plan starts with objectives; it ends with evaluation and homework.', 'Methods: lecture, discussion, demonstration, project (Kilpatrick), discovery (Bruner), cooperative learning.'],
+  ed_assess: ['Formative assessment improves learning during teaching; summative grades it at the end.', 'Valid: measures what it should. Reliable: gives consistent results.', 'Diagnostic tests find specific weaknesses; achievement tests measure what was learned; aptitude tests predict.', 'Bloom (revised): remember, understand, apply, analyse, evaluate, create.'],
+  ed_child: ['Individual differences: children differ in ability, interest and pace.', 'Intrinsic motivation comes from interest; extrinsic from rewards and marks.', 'Inclusive education teaches all children together, including those with special needs.', 'Article 25-A: free and compulsory education for ages 5 to 16.'],
+  rv_terms: ['Jamabandi: the record of rights (ownership and cultivation). Khasra Girdawari: crop inspection each harvest.', 'Intiqal (mutation): change of ownership entered in the record. Fard: a certified copy for a piece of land.', 'Khewat: ownership holding number. Khatauni: cultivation (tenancy) holding number.', 'Shajra Kishtwar: the village field map. Rabi: winter crop; Kharif: summer crop.'],
+  rv_meas: ['1 kanal = 20 marla; 1 acre = 8 kanal; 1 murabba (square) = 25 acres.', '1 marla (revenue) = 272.25 sq ft; 1 kanal = 5,445 sq ft; 1 acre = 43,560 sq ft.', '1 hectare ≈ 2.47 acres.'],
+  rv_law: ['The patwari keeps the village records; the kanungo (girdawar) supervises patwaris.', 'The Tehsildar heads revenue in a tehsil; the Deputy Commissioner is the district Collector.', 'The Board of Revenue is the highest revenue authority of a province.', 'Punjab Land Revenue Act, 1967; computerised records by the Punjab Land Records Authority.']
+};
+
+;
+/* src/data/pay.js */
+/* Basic Pay Scales 2026 (federal; Finance Division O.M. of 21 July 2026, in force from 1 July 2026; the 2022 and 2025
+   ad-hoc relief allowances were merged into them, and a further 7% was sanctioned on basic pay). [minimum, annual
+   increment, stages]; maximum = minimum + increment × stages (every row checks). Provinces adopt the same scales by
+   their own notifications. Allowances (house rent, conveyance, medical) come on top and differ by post and city. */
+const PAY26 = {
+  1: [16280, 520, 30], 2: [16600, 590, 30], 3: [17130, 700, 30], 4: [17650, 800, 30], 5: [18300, 910, 30],
+  6: [18930, 1010, 30], 7: [19590, 1100, 30], 8: [20290, 1210, 30], 9: [20990, 1310, 30], 10: [21680, 1430, 30],
+  11: [22410, 1580, 30], 12: [23750, 1720, 30], 13: [25420, 1880, 30], 14: [27060, 2090, 30], 15: [28730, 2380, 30],
+  16: [33720, 2720, 30], 17: [54140, 4110, 20], 18: [68330, 5120, 20], 19: [105510, 5450, 20], 20: [123090, 8040, 14],
+  21: [136680, 8920, 14], 22: [146770, 10470, 14] };
+const PAY_NOTE = 'Basic Pay Scales 2026 (Finance Division, from 1 July 2026). Basic pay only — allowances come on top and depend on the post and city. Provinces notify their own copies.';
 
 ;
 /* src/bank/core.js */
@@ -2162,7 +2618,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '0.1.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '2.0.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -2187,7 +2643,7 @@ const KEY = 'srk_state_v1', CFG_KEY = 'srk_cfg_v1';
 function defState() {
   return { v: 1, created: Date.now(), dev: genId(), onboard: false, name: '', job: '', course: 'general', examDate: '',
     stats: {}, seen: {}, days: {}, tests: [], mist: {}, bm: {}, cards: {}, cardDay: null, daily: {}, grand: {}, prefs: { sound: true, vib: true },
-    pay: null, payHist: [], payWait: null, payPlan: '', trial: null, free: {}, xp: 0, hidden: {}, last: null };
+    pay: null, payHist: [], payWait: null, payPlan: '', trial: null, free: {}, xp: 0, hidden: {}, last: null, prof: null, badges: {} };
 }
 function loadState() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v) return Object.assign(defState(), s); } catch (e) { } return defState(); }
 let S = loadState(), saveT = 0;
@@ -2264,13 +2720,13 @@ const ICON = {
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
   practice: '<path d="M4 5h16M4 12h16M4 19h10"/>',
   tests: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  jobs: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/>',
+  explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' };
-const NAV = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['jobs', 'Jobs'], ['me', 'Me']];
+const NAV = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['explore', 'Explore'], ['me', 'Me']];
 const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff" opacity=".16"/><path d="M32 9l19 7v14c0 12-8 21-19 25C21 51 13 42 13 30V16z" fill="#fff"/><path d="M32 17l12 4.5v9c0 8-5 14-12 17-7-3-12-9-12-17v-9z" fill="#0b6b43"/><path d="M26 32l4 4 8-9" stroke="#f2c55c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function render() {
   closeModal();
-  if (!S.onboard && !['welcome', 'pickjob', 'job'].includes(cur()[0])) stack = [['welcome', {}]];
+  if (!S.onboard && !['welcome', 'pickjob', 'job', 'finder', 'node', 'explore', 'search', 'byedu', 'guide', 'pay', 'bybps', 'interview'].includes(cur()[0])) stack = [['welcome', {}]];
   const [v, p] = cur(), r = (V[v] || V.home)(p) || V.home();
   const root = $id('app'), isTab = stack.length === 1 && NAV.some(n => n[0] === v);
   root.innerHTML = (r.noHead ? '' : '<header class="top">' + (isTab ? LOGO : '<button class="back" data-act="goBack" aria-label="Back">‹</button>') +
@@ -2687,7 +3143,7 @@ V.welcome = () => ({ noHead: true, noNav: true, html:
   '<div class="card"><div class="item"><span class="ic">🎯</span><div class="grow"><b>Your job, your test pattern</b><small class="mute">100 jobs — police, teachers, FPSC, PPSC, CSS, banks, revenue and more</small></div></div>' +
   '<div class="item"><span class="ic">📝</span><div class="grow"><b>' + fmt(Math.floor((BANK.qs.length) / 100) * 100) + '+ MCQs with explanations</b><small class="mute">Plus fresh maths and reasoning questions every time</small></div></div>' +
   '<div class="item"><span class="ic">⏱️</span><div class="grow"><b>Real exam practice</b><small class="mute">Timed mocks with negative marking, exactly like your test</small></div></div></div>' +
-  '<button class="btn pri big" data-go="pickjob" data-arg="first">Choose your target job →</button><p class="small mute center" style="margin-top:14px">' + esc(APP.disclaimer) + '</p>' });
+  '<button class="btn pri big" data-go="finder" data-arg="first">🎯 Find the jobs I can apply for</button><button class="btn big" data-go="explore">I know my job — let me browse</button><p class="small mute center" style="margin-top:14px">' + esc(APP.disclaimer) + '</p>' });
 
 V.pickjob = p => {
   const q = String(p.q || '').toLowerCase(), first = p.arg === 'first' || p.first;
@@ -2931,6 +3387,465 @@ ACT.saveSet = () => { S.name = ($id('st_name').value || '').trim(); S.examDate =
 ACT.toggleP = k => { S.prefs[k] = !S.prefs[k]; save(); render(); };
 ACT.share = () => { const t = 'Free government jobs preparation — police, teachers, FPSC, PPSC, CSS and more: ' + (APP.url || location.href); if (navigator.share) navigator.share({ text: t }).catch(() => { }); else location.href = 'https://wa.me/?text=' + encodeURIComponent(t); };
 ACT.refresh = () => { saveNow(); if (window.appRefresh) return window.appRefresh(); location.reload(); };
+
+;
+/* src/app/explore.js */
+/* Explore (Sarkari 2): commission → group → post, departments, the Job Finder, search, the pay table and the guides.
+   Every job page has six tabs: Overview, Eligibility, Selection, Test, Pay & career, Prepare. */
+const EDU_RANK = { matric: 1, inter: 2, bach: 3, master: 4, prof: 5 };
+const EDU_NAME = Object.fromEntries(EDU_LEVELS);
+const PROV_NAME = Object.fromEntries(PROVINCES);
+// first parent of every node/job, for breadcrumbs ("FPSC › CSS › PAS")
+const PARENT = {};
+[...EXPLORE_ORGS, ...EXPLORE_DEPTS].forEach(function walk(id) { (NODES[id].kids || []).forEach(k => { if (!PARENT[k]) { PARENT[k] = id; if (NODES[k]) walk(k); } }); });
+const crumbs = id => { const out = []; let x = PARENT[id]; while (x) { out.unshift(x); x = PARENT[x]; } return out; };
+const DETOF = id => DET[id] || {};
+const pay0 = b => PAY26[b] ? PAY26[b][0] : 0;
+const payMax = b => PAY26[b] ? PAY26[b][0] + PAY26[b][1] * PAY26[b][2] : 0;
+function payText(bps, long) {
+  if (!bps) return '';
+  if (Array.isArray(bps)) return 'BPS-' + bps[0] + ' to ' + bps[1] + (long ? ' · from Rs ' + fmt(pay0(bps[0])) : '');
+  return 'BPS-' + bps + (long ? ' · Rs ' + fmt(pay0(bps)) + ' starting basic' : '');
+}
+const nodeCount = id => { const n = NODES[id]; if (!n) return 1; return (n.kids || []).reduce((a, k) => a + (NODES[k] ? nodeCount(k) : 1), 0); };
+
+/* ---------- does this job fit me? (the Job Finder's profile) ---------- */
+function fitOf(jid) {
+  const p = S.prof; if (!p || !p.edu) return null;
+  const d = DETOF(jid), why = [];
+  let ok = true;
+  if (d.edu) { const need = EDU_RANK[d.edu], mine = EDU_RANK[p.edu];
+    const eduOk = d.edu === 'prof' ? p.edu === 'prof' : mine >= need;
+    if (!eduOk) { ok = false; why.push('needs ' + EDU_NAME[d.edu].split(' (')[0]); } }
+  if (d.age && p.age) { if (p.age < d.age[0]) { ok = false; why.push('minimum age ' + d.age[0]); } else if (p.age > d.age[1]) { ok = false; why.push('upper age ' + d.age[1] + ' (relaxations may apply)'); } }
+  if (d.g === 'f' && p.g === 'm') { ok = false; why.push('women only'); }
+  if (d.prov && !['fed', 'any'].includes(d.prov) && p.prov && p.prov !== d.prov) { ok = false; why.push(PROV_NAME[d.prov] + ' domicile'); }
+  return { ok, why };
+}
+const fitTag = jid => { const f = fitOf(jid); return f ? (f.ok ? '<span class="fit ok">✓ You fit</span>' : '<span class="fit no">' + esc(f.why[0]) + '</span>') : ''; };
+
+/* ---------- list rows ---------- */
+function jobRow(jid) {
+  const j = JOB[jid], d = DETOF(jid); if (!j) return '';
+  return '<div class="item tap" data-go="job" data-arg="' + jid + '"><span class="ic">' + (SECTOR[j.sec] || {}).ic + '</span><div class="grow"><b>' + esc(j.n) + '</b><small class="mute">' +
+    esc(j.by) + (d.bps ? ' · ' + payText(d.bps) : '') + '</small>' + fitTag(jid) + '</div><span class="chev">›</span></div>';
+}
+function nodeRow(id) {
+  const n = NODES[id]; if (!n) return jobRow(id);
+  return '<div class="item tap" data-go="node" data-arg="' + id + '"><span class="ic big">' + n.ic + '</span><div class="grow"><b>' + esc(n.n) + '</b><small class="mute">' + esc(n.sub || '') + '</small></div>' +
+    '<span class="pill mute">' + nodeCount(id) + '</span><span class="chev">›</span></div>';
+}
+const crumbBar = id => { const c = crumbs(id); return c.length ? '<div class="crumbs"><a data-tab="explore">Explore</a>' + c.map(x => ' › <a data-go="node" data-arg="' + x + '">' + esc(NODES[x].n.split(' — ')[0]) + '</a>').join('') + '</div>' : '<div class="crumbs"><a data-tab="explore">Explore</a></div>'; };
+
+/* ---------- Explore home ---------- */
+V.explore = () => {
+  const fits = S.prof && S.prof.edu ? JOBS.filter(j => (fitOf(j[0]) || {}).ok).length : 0;
+  return { title: 'Explore jobs', html:
+    '<div class="search tap" data-go="search">🔎 <span class="mute">Search 100 jobs, commissions, topics…</span></div>' +
+    '<div class="card hero finder tap" data-go="finder"><div class="row"><div class="grow"><small class="mute">JOB FINDER</small><div class="h2">' + (fits ? fits + ' jobs you can apply for' : 'Which jobs can I apply for?') + '</div>' +
+    '<small class="mute">' + (fits ? 'Based on your qualification, age and province — tap to change' : 'Answer 4 quick questions — qualification, age, province — and see every job open to you') + '</small></div><span class="hnum">🎯</span></div></div>' +
+    '<div class="sect">Commissions</div><div class="orgs">' + EXPLORE_ORGS.map(id => { const n = NODES[id];
+      return '<div class="org tap" data-go="node" data-arg="' + id + '"><span class="oi">' + n.ic + '</span><b>' + esc(n.n) + '</b><small>' + esc(n.full.replace(' Public Service Commission', ' PSC')) + '</small></div>'; }).join('') + '</div>' +
+    '<div class="card feature tap" data-go="node" data-arg="css"><div class="row"><span class="ic big">🎖️</span><div class="grow"><b>CSS: 12 groups, one exam</b><small class="mute">PAS, Police, Foreign Service, Customs, Inland Revenue… what each does, its training and its ladder</small></div><span class="chev">›</span></div></div>' +
+    '<div class="sect">Departments</div><div class="card" style="padding:4px 14px">' + EXPLORE_DEPTS.map(nodeRow).join('') + '</div>' +
+    '<div class="sect">By qualification</div><div class="chips">' + EDU_LEVELS.map(([k, n]) => '<span class="chip" data-go="byedu" data-arg="' + k + '">' + esc(n.split(' (')[0]) + '</span>').join('') + '</div>' +
+    '<div class="sect">Know before you apply</div><div class="card" style="padding:4px 14px">' +
+    '<div class="item tap" data-go="pay"><span class="ic">💰</span><div class="grow"><b>Pay scales 2026</b><small class="mute">Starting basic pay of every grade, BPS-1 to BPS-22</small></div><span class="chev">›</span></div>' +
+    '<div class="item tap" data-go="guide" data-arg="css_guide"><span class="ic">🧭</span><div class="grow"><b>CSS: the complete road</b><small class="mute">MPT, written, psychology, viva, allocation</small></div><span class="chev">›</span></div>' +
+    '<div class="item tap" data-go="interview"><span class="ic">🎤</span><div class="grow"><b>Interview preparation</b><small class="mute">What every panel asks — and what they listen for</small></div><span class="chev">›</span></div></div>' };
+};
+V.jobs = V.explore;
+
+/* ---------- a commission or a group ---------- */
+V.node = p => {
+  const id = p.arg, n = NODES[id]; if (!n) return V.explore();
+  if (n.t === 'guide') return V.guide({ arg: id });
+  const c = n.course && COURSES[n.course];
+  const kids = n.kids || [], sub = kids.filter(k => NODES[k]), jobs = kids.filter(k => !NODES[k]);
+  return { title: n.n.split(' — ')[0], html: crumbBar(id) +
+    '<div class="card hero node"><div class="row"><span class="oi lg">' + n.ic + '</span><div class="grow"><div class="h2">' + esc(n.n) + '</div>' + (n.full ? '<small class="mute">' + esc(n.full) + '</small>' : '') + '</div></div>' +
+    (n.site ? '<small class="mute">Official website: ' + esc(n.site) + '</small>' : '') + '</div>' +
+    (n.about || []).map(t => '<p class="lead">' + esc(t) + '</p>').join('') +
+    (n.facts ? '<div class="card facts">' + n.facts.map(([k, v]) => '<div class="fact"><small class="mute">' + esc(k) + '</small><b>' + esc(v) + '</b></div>').join('') + '</div>' : '') +
+    (n.guide ? '<button class="btn gold big" data-go="guide" data-arg="' + n.guide + '">🧭 Read: ' + esc(NODES[n.guide].n) + '</button>' : '') +
+    (n.rtk ? '<div class="card rtk"><b>Officer through ISSB?</b><p class="small mute" style="margin:4px 0 8px">PMA Long Course, GD Pilot, Navy cadets — ISSB tests, interview, GTO and the medical are covered in our sister app.</p><a class="btn sm" href="https://roadtokakul.github.io/" target="_blank" rel="noopener">Open Road to Kakul ↗</a></div>' : '') +
+    (sub.length ? '<div class="sect">Inside ' + esc(n.n.split(' — ')[0]) + '</div><div class="card" style="padding:4px 14px">' + sub.map(nodeRow).join('') + '</div>' : '') +
+    (jobs.length ? '<div class="sect">' + (sub.length ? 'Posts' : plural(jobs.length, 'post')) + '</div><div class="card" style="padding:4px 14px">' + jobs.map(jobRow).join('') + '</div>' : '') +
+    (c ? '<div class="sect">The test</div><div class="card"><b>' + esc(c.n) + '</b><div class="grid3" style="margin:10px 0"><div class="kpi"><b>' + c.q + '</b><small>MCQs</small></div><div class="kpi"><b>' + c.min + '</b><small>minutes</small></div><div class="kpi"><b>' + (c.neg ? '−' + c.neg : 'None') + '</b><small>per wrong</small></div></div>' +
+      '<button class="btn pri big" data-act="mockCourse" data-arg="' + n.course + '">Practise this test' + lockTag('mock') + '</button></div>' : '') };
+};
+ACT.mockCourse = cid => { if (need('mock')) return; const c = COURSES[cid]; startQuiz({ title: c.short + ' mock test', items: paper(splitFor(c)), mode: 'exam', min: c.min, neg: c.neg, pass: c.pass, kind: 'mock', course: cid }); };
+
+/* ---------- the job page ---------- */
+const JOB_TABS = [['over', 'Overview'], ['elig', 'Eligibility'], ['sel', 'Selection'], ['test', 'Test'], ['pay', 'Pay & career'], ['prep', 'Prepare']];
+V.job = p => {
+  const j = JOB[p.arg] || JOB[S.job]; if (!j) return V.explore();
+  const d = DETOF(j.id), c = COURSES[j.course], t = p.tab || 'over', mine = S.job === j.id, f = fitOf(j.id);
+  const head = crumbBar(j.id) + '<div class="card hero job"><small class="mute">' + esc(SECTOR[j.sec].ic + ' ' + SECTOR[j.sec].n) + '</small><div class="h2">' + esc(j.n) + '</div>' +
+    '<div class="row wrap" style="margin-top:8px">' + (d.bps ? '<span class="pill gold">' + payText(d.bps) + '</span>' : '') + '<span class="pill light">' + esc(j.by) + '</span>' + (f ? (f.ok ? '<span class="pill ok">✓ You fit</span>' : '<span class="pill no">✗ ' + esc(f.why[0]) + '</span>') : '') + '</div>' +
+    '<div class="row" style="margin-top:10px;gap:8px">' + (mine ? '<span class="pill light">★ Your target</span>' : '<button class="btn sm gold" data-act="setJob" data-arg="' + j.id + '">Make this my target</button>') +
+    '<button class="btn sm ghost light" data-act="listen" data-arg="' + j.id + '">🔊 Listen</button></div></div>' +
+    '<div class="segs" role="tablist">' + JOB_TABS.map(([k, n]) => '<button class="seg' + (k === t ? ' on' : '') + '" data-act="jobTab" data-arg="' + k + '">' + n + '</button>').join('') + '</div>';
+  let body = '';
+  if (t === 'over') body = '<div class="card"><h3>What the job is</h3><ul class="ul">' + (d.what || [j.note]).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="small mute" style="margin:8px 0 0">' + esc(j.note) + '</p></div>' +
+    '<div class="card facts">' + [['Recruited by', j.by], ['Grade', d.bps ? payText(d.bps) : 'In the advert'], ['Starting basic pay', d.bps ? 'Rs ' + fmt(pay0([].concat(d.bps)[0])) : '—'], ['Test', c.short + ' · ' + c.q + ' MCQs · ' + c.min + ' min'],
+      ['Education', d.edu ? EDU_NAME[d.edu].split(' (')[0] : 'In the advert'], ['Age', d.age ? d.age[0] + '–' + d.age[1] + ' (typical)' : 'In the advert']].map(([k, v]) => '<div class="fact"><small class="mute">' + k + '</small><b>' + esc(v) + '</b></div>').join('') + '</div>' +
+    '<button class="btn pri big" data-act="mockFor" data-arg="' + j.id + '">⏱️ Take a mock in this pattern' + lockTag('mock') + '</button><button class="btn big" data-act="jobTab" data-arg="prep">📅 How to prepare</button>';
+  else if (t === 'elig') body = '<div class="card"><h3>Who can apply</h3><div class="facts in">' + [['Education', d.edu ? EDU_NAME[d.edu] : 'As in the advert'], ['Age', d.age ? d.age[0] + ' to ' + d.age[1] + ' years (typical)' : 'As in the advert'],
+      ['Gender', d.g === 'f' ? 'Women' : 'Men and women'], ['Domicile', d.prov === 'fed' ? 'All Pakistan (federal quotas)' : d.prov === 'any' ? 'The province that advertises it' : PROV_NAME[d.prov] || '—']].map(([k, v]) => '<div class="fact"><small class="mute">' + k + '</small><b>' + esc(v) + '</b></div>').join('') + '</div>' +
+    (d.note ? '<p class="note">ℹ️ ' + esc(d.note) + '</p>' : '') +
+    (f ? '<div class="verdict ' + (f.ok ? 'ok' : 'no') + '">' + (f.ok ? '✓ On your profile you can apply (check the advert\'s exact limits).' : '✗ Not yet on your profile: ' + esc(f.why.join(', ')) + '.') + ' <a class="tap" data-go="finder">Edit profile</a></div>' : '<button class="btn gold big" data-go="finder">Check if I can apply</button>') + '</div>' +
+    (d.phys ? '<div class="card"><h3>🏃 Physical standards</h3><ul class="ul">' + PHYS[d.phys].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') +
+    '<p class="small mute">Limits differ between adverts and provinces, and relaxations exist (e.g. for government servants and some categories). The official advert is always final.</p>';
+  else if (t === 'sel') body = '<div class="card"><h3>From application to joining</h3><ol class="steps">' + (STAGES[j.course] || STAGES.general).map((s, i) => '<li><span class="sn">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join('') + '</ol></div>' +
+    (d.train ? '<div class="card"><h3>🎓 Training</h3><p style="margin:0">' + esc(d.train) + '</p></div>' : '');
+  else if (t === 'test') body = '<div class="card"><h3>' + esc(c.n) + '</h3><div class="grid3" style="margin:8px 0 12px"><div class="kpi"><b>' + c.q + '</b><small>MCQs</small></div><div class="kpi"><b>' + c.min + '</b><small>minutes</small></div><div class="kpi"><b>' + (c.neg ? '−' + c.neg : 'None') + '</b><small>per wrong</small></div></div>' +
+    '<table class="t"><tr><th>Subject</th><th>MCQs</th><th></th></tr>' + c.split.map(([s, n]) => '<tr><td>' + (SUBJ_ICON[s] || '') + ' ' + esc((SUBJ[s] || {}).n || s) + '</td><td>' + n + '</td><td>' + (SUBJ[s] && topicsOf(s).length ? '<a class="tap" data-go="subject" data-arg="' + s + '">Practise</a>' : '<small class="mute">coming</small>') + '</td></tr>').join('') + '</table>' +
+    '<p class="small mute" style="margin:10px 0 0">' + esc(c.sure) + '</p></div>' +
+    '<div class="card"><h3>Syllabus — what each subject covers</h3>' + c.split.filter(([s]) => SUBJ[s]).map(([s]) => '<div class="syl"><b>' + (SUBJ_ICON[s] || '') + ' ' + esc(SUBJ[s].n) + '</b><small class="mute">' + SUBJ[s].topics.map(([, n]) => esc(n)).join(' · ') + '</small></div>').join('') + '</div>' +
+    '<button class="btn pri big" data-act="mockFor" data-arg="' + j.id + '">⏱️ Full mock in this pattern' + lockTag('mock') + '</button><button class="btn big" data-go="advert">📄 My advert\'s test (set your own numbers)' + lockTag('advert') + '</button>';
+  else if (t === 'pay') body = (d.bps ? payCard([].concat(d.bps)) : '<div class="card"><h3>💰 Pay</h3><p style="margin:0">The grade is stated in each advert. See <a class="tap" data-go="pay">all pay scales 2026</a>.</p></div>') +
+    (d.career ? '<div class="card"><h3>📈 Career ladder (typical)</h3><ol class="ladder">' + d.career.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' : '') +
+    (d.train ? '<div class="card"><h3>🎓 Training</h3><p style="margin:0">' + esc(d.train) + '</p></div>' : '');
+  else body = prepCard(j, c);
+  return { title: j.n.split(' — ')[0], html: head + '<div class="tabbody">' + body + '</div>' };
+};
+ACT.jobTab = k => { const x = cur(); x[1].tab = k; render(); const s = document.querySelector('.segs'); if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+function payCard(b) {
+  return '<div class="card"><h3>💰 Pay (Basic Pay Scales 2026)</h3><table class="t"><tr><th>Grade</th><th>Starts</th><th>Yearly rise</th><th>Top</th></tr>' +
+    b.map(x => '<tr><td><b>BPS-' + x + '</b></td><td>Rs ' + fmt(pay0(x)) + '</td><td>Rs ' + fmt(PAY26[x][1]) + '</td><td>Rs ' + fmt(payMax(x)) + '</td></tr>').join('') + '</table>' +
+    '<p class="small mute" style="margin:8px 0 0">' + esc(PAY_NOTE) + '</p></div>';
+}
+function prepCard(j, c) {
+  const iv = (INTERVIEW[INTERVIEW_OF[j.course]] || []).concat(INTERVIEW.all.slice(0, 4));
+  const weeks = [['Weeks 1–2', 'Learn the pattern. Take the quick test. Read the notes of your weakest subject every day.'], ['Weeks 3–6', 'Topic by topic: 40 practice MCQs a day, the daily quiz, flashcards. Mistakes go to the Vault — clear it every Sunday.'],
+    ['Weeks 7–8', 'A full mock every other day under the real clock and negative marking. Study every wrong answer.'], ['Last week', 'Revise notes and the Vault only. One mock at the same hour as the real test. Sleep well.']];
+  return '<div class="card"><h3>📅 An 8-week plan</h3><ol class="steps">' + weeks.map(([w, t], i) => '<li><span class="sn">' + (i + 1) + '</span><span><b>' + w + '</b><br>' + esc(t) + '</span></li>').join('') + '</ol></div>' +
+    '<div class="card"><h3>💡 Tips for this test</h3><ul class="ul">' + c.tips.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' +
+    '<div class="card"><h3>🎤 The interview</h3>' + iv.map(([q, a]) => '<details class="qa"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '<a class="tap small" data-go="interview">All interview questions ›</a></div>' +
+    '<button class="btn pri big" data-act="smart">⚡ Start today\'s practice</button>';
+}
+ACT.listen = jid => {
+  const j = JOB[jid], d = DETOF(jid); if (!j) return;
+  speak(j.n + '. ' + (d.what || [j.note]).join('. ') + '. ' + (d.bps ? 'It starts in grade ' + [].concat(d.bps)[0] + ', basic pay ' + pay0([].concat(d.bps)[0]) + ' rupees. ' : '') + 'Recruited by ' + j.by.replace(/\//g, ' or ') + '.');
+};
+
+/* ---------- Job Finder ---------- */
+V.finder = p => {
+  const pr = S.prof || {}, chip = (k, v, n, on) => '<span class="chip' + (on ? ' on' : '') + '" data-act="prof" data-arg="' + k + ':' + v + '">' + esc(n) + '</span>';
+  const done = pr.edu && pr.prov;
+  const list = done ? JOBS.map(j => [j, fitOf(j[0])]) : [];
+  const ok = list.filter(([, f]) => f && f.ok), near = list.filter(([, f]) => f && !f.ok && f.why.length === 1);
+  const bySec = {}; ok.forEach(([j]) => { (bySec[j[2]] = bySec[j[2]] || []).push(j[0]); });
+  return { title: 'Job Finder', noNav: p.arg === 'first', html:
+    '<div class="card"><h3>1. Your highest qualification</h3><div class="chips">' + EDU_LEVELS.map(([k, n]) => chip('edu', k, n.split(' (')[0], pr.edu === k)).join('') + '</div>' +
+    '<h3 style="margin-top:14px">2. Your age</h3><div class="row"><input class="inp" id="pf_age" type="number" inputmode="numeric" min="15" max="60" placeholder="e.g. 23" value="' + (pr.age || '') + '" style="max-width:120px;margin:0" onchange="ACT.prof(\'age:\' + this.value)"><small class="mute">years</small></div>' +
+    '<h3 style="margin-top:14px">3. Your domicile</h3><div class="chips">' + PROVINCES.map(([k, n]) => chip('prov', k, n, pr.prov === k)).join('') + '</div>' +
+    '<h3 style="margin-top:14px">4. You are</h3><div class="chips">' + chip('g', 'm', 'A man', pr.g === 'm') + chip('g', 'f', 'A woman', pr.g === 'f') + '</div></div>' +
+    (done ? '<div class="card hero"><div class="hnum">' + ok.length + '</div><b>jobs you can apply for</b><br><small class="mute">On typical requirements — every advert has its own exact limits.' + (near.length ? ' ' + near.length + ' more are one step away.' : '') + '</small></div>' +
+      Object.entries(bySec).map(([s, ids]) => '<div class="sect">' + SECTOR[s].ic + ' ' + esc(SECTOR[s].n) + ' <span class="mute">(' + ids.length + ')</span></div><div class="card" style="padding:4px 14px">' + ids.map(jobRow).join('') + '</div>').join('') +
+      (near.length ? '<div class="sect">One step away</div><div class="card" style="padding:4px 14px">' + near.map(([j]) => jobRow(j[0])).join('') + '</div>' : '')
+      : '<div class="empty">Choose your qualification and domicile to see your jobs.</div>') };
+};
+ACT.prof = a => {
+  const [k, v] = String(a).split(':'); S.prof = S.prof || {};
+  S.prof[k] = k === 'age' ? (parseInt(v, 10) || null) : v; save(); track('finder', k); if (k !== 'age') render(); else render();
+};
+
+/* ---------- by qualification ---------- */
+V.byedu = p => {
+  const lv = p.arg, ids = JOBS.filter(j => DETOF(j[0]).edu === lv).map(j => j[0]);
+  return { title: (EDU_NAME[lv] || '').split(' (')[0] + ' jobs', html: '<p class="lead">Jobs whose usual minimum qualification is <b>' + esc(EDU_NAME[lv] || '') + '</b>. Higher qualifications can apply to them too.</p>' +
+    (ids.length ? '<div class="card" style="padding:4px 14px">' + ids.map(jobRow).join('') + '</div>' : '<div class="empty">None listed.</div>') + '<button class="btn gold big" data-go="finder">🎯 See every job I can apply for</button>' };
+};
+
+/* ---------- search ---------- */
+V.search = p => {
+  const q = String(p.q || '').trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const hit = s => words.every(w => s.toLowerCase().includes(w));
+  let res = '';
+  if (words.length) {
+    const nodes = Object.entries(NODES).filter(([, n]) => hit(n.n + ' ' + (n.full || '') + ' ' + (n.sub || ''))).map(([k]) => k);
+    const jobs = JOBS.filter(j => hit(j[1] + ' ' + j[3] + ' ' + j[6] + ' ' + (DETOF(j[0]).what || []).join(' '))).map(j => j[0]);
+    const tops = Object.values(TOPIC).filter(t => hit(t.n) && topicsOf(t.s).includes(t.id));
+    res = (nodes.length ? '<div class="sect">Commissions & groups</div><div class="card" style="padding:4px 14px">' + nodes.slice(0, 8).map(nodeRow).join('') + '</div>' : '') +
+      (jobs.length ? '<div class="sect">Jobs (' + jobs.length + ')</div><div class="card" style="padding:4px 14px">' + jobs.slice(0, 30).map(jobRow).join('') + '</div>' : '') +
+      (tops.length ? '<div class="sect">Practice topics</div><div class="card" style="padding:4px 14px">' + tops.slice(0, 10).map(t => '<div class="item tap" data-act="practiseTopic" data-arg="' + t.id + '"><span class="ic">' + (SUBJ_ICON[t.s] || '•') + '</span><div class="grow"><b' + dirOf(t.n) + '>' + esc(t.n) + '</b><small class="mute">' + esc(SUBJ[t.s].n) + '</small></div><span class="chev">›</span></div>').join('') + '</div>' : '') ||
+      '<div class="empty">Nothing found for "' + esc(q) + '". Try "police", "lecturer", "FPSC" or "patwari".</div>';
+  } else res = '<div class="sect">Popular</div><div class="chips">' + ['CSS', 'ASI', 'Constable', 'Lecturer', 'Patwari', 'Tehsildar', 'FIA', 'Teacher', 'Bank', 'Nurse'].map(x => '<span class="chip" data-act="searchFor" data-arg="' + x + '">' + x + '</span>').join('') + '</div>';
+  return { title: 'Search', html: '<input class="inp" id="sq" placeholder="Search jobs, commissions, topics…" value="' + esc(p.q || '') + '" oninput="ACT.searchFor(this.value, 1)" autocomplete="off">' + '<div id="sres">' + res + '</div>',
+    after: () => { const el = $id('sq'); if (el && !p.q) el.focus(); } };
+};
+ACT.searchFor = (v, typing) => { const c = cur(); c[1].q = v; const pos = ($id('sq') || {}).selectionStart; render(); const el = $id('sq'); if (el) { el.focus(); if (typing) try { el.setSelectionRange(pos, pos); } catch (e) { } } };
+
+/* ---------- pay scales ---------- */
+V.pay = () => ({ title: 'Pay scales 2026', html: '<p class="lead">Basic pay of every grade under the <b>Basic Pay Scales 2026</b>, in force from 1 July 2026. Your pay rises by one increment each year until the top of the scale.</p>' +
+  '<div class="card"><table class="t"><tr><th>Grade</th><th>Starts</th><th>+ yearly</th><th>Top</th><th>Jobs</th></tr>' + Object.keys(PAY26).map(Number).reverse().map(b => {
+    const n = JOBS.filter(j => [].concat(DETOF(j[0]).bps || []).includes(b)).length;
+    return '<tr><td><b>' + b + '</b></td><td>' + fmt(pay0(b)) + '</td><td>' + fmt(PAY26[b][1]) + '</td><td>' + fmt(payMax(b)) + '</td><td>' + (n ? '<a class="tap" data-go="bybps" data-arg="' + b + '">' + n + '</a>' : '') + '</td></tr>'; }).join('') + '</table>' +
+  '<p class="small mute" style="margin:8px 0 0">' + esc(PAY_NOTE) + '</p></div>' });
+V.bybps = p => { const b = +p.arg, ids = JOBS.filter(j => [].concat(DETOF(j[0]).bps || []).includes(b)).map(j => j[0]);
+  return { title: 'BPS-' + b + ' jobs', html: payCard([b]) + '<div class="card" style="padding:4px 14px">' + ids.map(jobRow).join('') + '</div>' }; };
+
+/* ---------- guides ---------- */
+V.guide = () => {
+  const groups = NODES.css.kids;
+  return { title: 'CSS: the complete road', html:
+    '<div class="card hero"><div class="h2">CSS in one page</div><small class="mute">From the first MCQ to your first posting as a BS-17 officer</small></div>' +
+    '<div class="card"><h3>The road</h3><ol class="steps">' + STAGES.css.map((s, i) => '<li><span class="sn">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join('') + '</ol></div>' +
+    '<div class="card facts">' + NODES.css.facts.map(([k, v]) => '<div class="fact"><small class="mute">' + esc(k) + '</small><b>' + esc(v) + '</b></div>').join('') + '</div>' +
+    '<div class="card"><h3>The written examination</h3><ul class="ul"><li><b>Compulsory (6 × 100):</b> Essay; English (Précis & Composition); General Science & Ability; Current Affairs; Pakistan Affairs; Islamic Studies (or Comparative Study of Major Religions for non-Muslims).</li>' +
+    '<li><b>Optional (600):</b> chosen from groups of subjects, at most 200 marks from any one group. Pick subjects you can score in, not the fashionable ones.</li><li><b>To pass:</b> 40% in each compulsory, 33% in each optional, 50% in the aggregate.</li></ul>' +
+    '<p class="small mute" style="margin:6px 0 0">The MPT (MCQs) only qualifies you to sit the written exam; its marks are not added to the merit.</p></div>' +
+    '<div class="card"><h3>The 12 groups at a glance</h3><table class="t"><tr><th>Group</th><th>Starts as</th><th>Trains at</th></tr>' + groups.map(g => { const d = DETOF(g);
+      return '<tr class="tap" data-go="job" data-arg="' + g + '"><td><b>' + esc(JOB[g].n.split(' — ').pop()) + '</b></td><td>' + esc((d.career || [''])[0].replace(/ \(BS-17\)/, '')) + '</td><td><small>' + esc((d.train || '').replace('Common Training Program, then ', '').replace('specialised training at the ', '')) + '</small></td></tr>'; }).join('') + '</table></div>' +
+    '<div class="card"><h3>How to prepare</h3><ul class="ul"><li>MPT first: English, General Ability (maths, reasoning), Islamiat, Pakistan Affairs, Current Affairs, Everyday Science — practise them here every day.</li>' +
+    '<li>Read one newspaper editorial a day and write one paragraph about it: that is your essay and précis practice.</li><li>Choose optionals by your background and past results, and finish their syllabus before the last three months.</li>' +
+    '<li>For the viva: know your district, your optionals, current affairs and why you want your first-choice group.</li></ul></div>' +
+    '<button class="btn pri big" data-act="mockCourse" data-arg="css">⏱️ Take a CSS MPT mock' + lockTag('mock') + '</button>' };
+};
+V.interview = () => ({ title: 'Interview preparation', html: '<p class="lead">Panels are not looking for memorised answers. They look for honesty, clarity and that you understand the job. Here is what they usually ask — and what they listen for.</p>' +
+  [['all', 'Every interview'], ['css', 'CSS / PMS viva'], ['police', 'Police & law enforcement'], ['teacher', 'Teaching'], ['revenue', 'Revenue'], ['bank', 'Banks']].map(([k, n]) =>
+    '<div class="sect">' + n + '</div><div class="card">' + INTERVIEW[k].map(([q, a]) => '<details class="qa"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</div>').join('') });
+
+/* ---------- Home: "Your road" to the target job, and the doors into Explore ---------- */
+const _jobTab0 = ACT.jobTab;
+ACT.jobTab = k => { S.road = S.road || {}; if (k === 'test' || k === 'prep' || k === 'elig') { S.road[k + '_' + S.job] = 1; save(); } _jobTab0(k); };
+function roadSteps() {
+  const j = JOB[S.job]; if (!j) return [];
+  const f = fitOf(j.id), r = S.road || {}, mocks = S.tests.filter(t => t.kind === 'mock' && t.course === j.course).length;
+  const allSubj = courseOf().split.every(([s]) => !SUBJ[s] || !topicsOf(s).length || SUBJ[s].topics.some(([t]) => S.stats[t]));
+  return [
+    ['Can I apply?', f ? (f.ok ? 'Yes, on your profile' : 'Not yet: ' + f.why[0]) : 'Check in the Job Finder', !!(f && f.ok), f && !f.ok ? 'bad' : '', 'go:finder'],
+    ['Know the test', 'Pattern, syllabus, negative marking', !!(r['test_' + j.id] || r.test_), '', 'tab:test'],
+    ['Practise every subject', allSubj ? 'Done — keep it daily' : 'Some subjects not started', allSubj, '', 'act:smart'],
+    ['3 full mocks', mocks + ' of 3 done', mocks >= 3, '', 'act:startMock'],
+    ['Ready for the interview', 'Questions and what panels look for', !!r['prep_' + j.id], '', 'tab:prep']];
+}
+ACT.roadGo = a => { const [k, v] = String(a).split(':'); if (k === 'go') go(v); else if (k === 'tab') go('job', { arg: S.job, tab: v }), (S.road = S.road || {}), (S.road[v + '_' + S.job] = 1), save(); else if (ACT[v]) ACT[v](); };
+const _vhome0 = V.home;
+V.home = p => {
+  const r = _vhome0(p), steps = roadSteps(); if (!steps.length) return r;
+  const done = steps.filter(s => s[2]).length, lv = level(S.xp), fits = S.prof && S.prof.edu ? JOBS.filter(j => (fitOf(j[0]) || {}).ok).length : 0;
+  const road = '<div class="sect">Your road to ' + esc(JOB[S.job].n.split(' — ')[0]) + ' · ' + done + '/' + steps.length + '</div><div class="card road">' + bar(Math.round(100 * done / steps.length), 'gold') +
+    steps.map(([t, s, ok, cls, a], i) => '<div class="rstep tap ' + (ok ? 'ok' : cls) + '" data-act="roadGo" data-arg="' + a + '"><span class="rn">' + (ok ? '✓' : i + 1) + '</span><div class="grow"><b>' + esc(t) + '</b><small class="mute">' + esc(s) + '</small></div><span class="chev">›</span></div>').join('') + '</div>';
+  const tiles = '<div class="tiles"><div class="tile tap" data-tab="explore"><span>🧭</span><b>Explore</b><small>100 jobs</small></div><div class="tile tap" data-go="finder"><span>🎯</span><b>Job Finder</b><small>' + (fits ? fits + ' fit you' : 'What can I apply for?') + '</small></div>' +
+    '<div class="tile tap" data-go="interview"><span>🎤</span><b>Interview</b><small>What panels ask</small></div><div class="tile tap" data-tab="me"><span>🎖️</span><b>' + esc(lv.name) + '</b><small>' + fmt(S.xp || 0) + ' XP · ' + streak() + '🔥</small></div></div>';
+  const ca = (CFG.news || []).filter(x => x && x.t).slice(0, 4);
+  const news = ca.length ? '<div class="sect">📰 Current affairs</div><div class="card" style="padding:4px 14px">' + ca.map(x => '<div class="item"><span class="ic">📰</span><div class="grow"><b>' + esc(x.t) + '</b><small class="mute">' + esc(x.d || '') + (x.src ? ' · ' + esc(x.src) : '') + '</small></div>' + (x.url ? '<a class="btn sm" href="' + esc(x.url) + '" target="_blank" rel="noopener">Read</a>' : '') + '</div>').join('') + '</div>' : '';
+  r.html = r.html.replace('<div class="sect">Today\'s plan</div>', road + tiles + news + '<div class="sect">Today\'s plan</div>');
+  return r;
+};
+
+;
+/* src/app/learn.js */
+/* Notes: the points tests repeat, for every topic — read, listen, then practise that topic. Free for everyone. */
+V.notes = p => {
+  const t = TOPIC[p.arg]; if (!t) return V.practice();
+  const s = SUBJ[t.s], pts = NOTES[t.id] || [], ts = s.topics.map(([id]) => id), i = ts.indexOf(t.id), next = ts[i + 1];
+  S.notesSeen = S.notesSeen || {}; if (!S.notesSeen[t.id]) { S.notesSeen[t.id] = Date.now(); save(); }
+  return { title: 'Notes', html: '<div class="crumbs"><a data-tab="practice">Practice</a> › <a data-go="subject" data-arg="' + s.id + '">' + esc(s.n) + '</a></div>' +
+    '<div class="card hero"><small class="mute">' + (SUBJ_ICON[s.id] || '') + ' ' + esc(s.n.toUpperCase()) + '</small><div class="h2"' + dirOf(t.n) + '>' + esc(t.n) + '</div>' +
+    '<div class="row" style="margin-top:10px;gap:8px"><button class="btn sm ghost light" data-act="readNotes" data-arg="' + t.id + '">🔊 Listen</button><small class="mute">' + plural(pts.length, 'key point') + '</small></div></div>' +
+    (pts.length ? '<div class="card notes"' + dirOf(pts[0]) + '>' + pts.map((x, k) => { const m = /^([^:]{2,28}):\s(.*)$/.exec(x);
+      return '<div class="np"><span class="nk">' + (k + 1) + '</span><span>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + esc(m[2]) : esc(x)) + '</span></div>'; }).join('') + '</div>' : '<div class="card empty">Notes for this topic are being written.</div>') +
+    '<button class="btn pri big" data-act="practiseTopic" data-arg="' + t.id + '">✍️ Practise ' + esc(t.n) + ' — 10 MCQs</button>' +
+    (next && TOPIC[next] ? '<button class="btn big" data-go="notes" data-arg="' + next + '">Next: ' + esc(TOPIC[next].n) + ' ›</button>' : '') };
+};
+ACT.readNotes = id => speak(TOPIC[id].n + '. ' + (NOTES[id] || []).join('. '));
+// every topic row gets its notes; every subject page a "read the notes" door
+const _vsubj0 = V.subject;
+V.subject = p => {
+  const r = _vsubj0(p);
+  r.html = r.html.replace(/<button class="btn sm" data-act="topicTest" data-arg="([a-z_]+)">/g, (m, t) => (NOTES[t] ? '<button class="btn sm ghost" data-go="notes" data-arg="' + t + '">📖</button>' : '') + m);
+  return r;
+};
+const _vprac0 = V.practice;
+V.practice = p => {
+  const r = _vprac0(p), c = courseOf(), first = c.split.map(([s]) => SUBJ[s] && SUBJ[s].topics.map(([t]) => t).find(t => NOTES[t])).filter(Boolean)[0];
+  const read = Object.keys(S.notesSeen || {}).length;
+  if (first) r.html = r.html.replace('<div class="sect">Learn</div><div class="card" style="padding:4px 14px">', '<div class="sect">Learn</div><div class="card" style="padding:4px 14px"><div class="item tap" data-go="notes" data-arg="' + first + '"><span class="ic">📖</span><div class="grow"><b>Short notes</b><small class="mute">The points tests repeat — ' + Object.keys(NOTES).length + ' topics · ' + read + ' read</small></div><span class="chev">›</span></div>');
+  return r;
+};
+
+;
+/* src/app/fx.js */
+/* The premium feel: synthesised sounds (no files to download), haptics, confetti, ripples on every tap, screens that
+   glide in, numbers that count up, and read-aloud. Sounds and vibration follow Settings; everything degrades quietly
+   on phones that cannot do it. */
+let FXA = null;
+function fxAudio() { try { FXA = FXA || new (window.AudioContext || window.webkitAudioContext)(); if (FXA.state === 'suspended') FXA.resume(); return FXA; } catch (e) { return null; } }
+function tone(f, at, dur, type, vol, to) {
+  const a = fxAudio(); if (!a) return;
+  const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(at, dur, vol, hp) {
+  const a = fxAudio(); if (!a) return;
+  const n = Math.floor(a.sampleRate * dur), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 1200;
+  s.buffer = b; g.gain.value = vol || 0.03; s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime + (at || 0));
+}
+const SFX = {
+  tap: () => tone(660, 0, 0.05, 'triangle', 0.025),
+  ok: () => { tone(784, 0, 0.12, 'sine', 0.06); tone(1175, 0.07, 0.18, 'sine', 0.05); },
+  bad: () => { tone(196, 0, 0.22, 'triangle', 0.07, 140); },
+  combo: n => { const base = 660 * Math.pow(1.06, Math.min(n, 12)); tone(base, 0, 0.09, 'sine', 0.05); tone(base * 1.5, 0.06, 0.14, 'sine', 0.045); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.06)),
+  level: () => { [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.08, 0.3, 'sawtooth', 0.025)); noise(0.35, 0.4, 0.02, 4000); },
+  badge: () => { [1319, 1568, 2093].forEach((f, i) => tone(f, i * 0.06, 0.25, 'sine', 0.04)); },
+  open: () => noise(0, 0.12, 0.015, 2500),
+  tick: () => tone(1200, 0, 0.03, 'square', 0.015)
+};
+// the base's simple beep becomes the full sound set
+beep = function (kind) { if (!S.prefs.sound) return; try { (SFX[kind] || SFX.tap)(); } catch (e) { } };
+const HAPT = { tap: 8, ok: [12], bad: [40, 40, 40], win: [20, 60, 20, 60, 40], level: [30, 50, 30, 50, 80], badge: [15, 40, 15] };
+function hapt(k) { try { if (S.prefs.vib && navigator.vibrate) navigator.vibrate(HAPT[k] || 10); } catch (e) { } }
+
+/* confetti on a canvas over the page */
+function confetti(n) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
+  c.className = 'confetti'; document.body.appendChild(c);
+  const col = ['#0e8a57', '#f2c55c', '#2fbf7c', '#ffffff', '#c99a2e', '#13914f'];
+  const P = Array.from({ length: n || 90 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 80, y: H * 0.35, vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 11 - 4, r: Math.random() * 6 + 3, c: col[Math.floor(Math.random() * col.length)], a: Math.random() * 6, s: (Math.random() - 0.5) * 0.3 }));
+  let t = 0; (function f() { x.clearRect(0, 0, W, H); P.forEach(p => { p.vy += 0.32; p.x += p.vx; p.y += p.vy; p.a += p.s; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6); x.restore(); });
+    if (++t < 110) requestAnimationFrame(f); else c.remove(); })();
+}
+celebrate = function () { beep('win'); hapt('win'); confetti(); };
+
+/* ripples on everything tappable */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.btn,.opt,.item.tap,.chip,.org,.seg,.tap.card,nav.tabs a'); if (!el || el.disabled) return;
+  const r = el.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height);
+  s.className = 'rip'; s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  el.style.overflow = 'hidden'; el.appendChild(s); setTimeout(() => s.remove(), 520);
+}, { passive: true });
+document.addEventListener('click', e => { if (e.target.closest('[data-go],[data-tab]')) { beep('tap'); hapt('tap'); } }, true);
+
+/* after every screen: glide in, count up */
+const _render0 = render;
+render = function () {
+  _render0.apply(this, arguments);
+  const m = document.querySelector('main'); if (!m) return;
+  [...m.children].slice(0, 14).forEach((el, i) => { el.classList.add('enter'); el.style.animationDelay = (i * 35) + 'ms'; });
+  m.querySelectorAll('[data-count]').forEach(countUp);
+  if (window.speechSynthesis && speechSynthesis.speaking && cur()[0] !== SPOKE_ON) speechSynthesis.cancel();
+};
+function countUp(el) {
+  const to = +el.dataset.count, suf = el.dataset.suf || ''; if (!(to > 0)) return;
+  const t0 = performance.now(), dur = 700;
+  (function f(t) { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = fmt(v) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+}
+
+/* read-aloud: English and Urdu voices when the phone has them */
+let SPOKE_ON = '';
+function speak(text, lang) {
+  if (!window.speechSynthesis) { toast('This phone cannot read aloud'); return; }
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); toast('Stopped'); return; }
+  const u = new SpeechSynthesisUtterance(String(text).replace(/[★✓✗•›→—]/g, ' ')), ur = lang === 'ur' || /[؀-ۿ]/.test(text);
+  const vs = speechSynthesis.getVoices(), v = ur ? vs.find(x => /^ur/i.test(x.lang)) : (vs.find(x => /en-(IN|PK|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)));
+  if (v) u.voice = v; u.lang = v ? v.lang : (ur ? 'ur-PK' : 'en-GB'); u.rate = 0.98; u.pitch = 1;
+  SPOKE_ON = cur()[0]; speechSynthesis.speak(u); toast('🔊 Reading aloud — tap again to stop');
+}
+ACT.readQ = () => { const z = QZ; if (!z) return; const q = z.items[z.i]; speak(q.q + '. ' + q.o.map((o, k) => 'ABCD'[k] + ', ' + o).join('. ')); };
+ACT.readExp = () => { const z = QZ; if (!z) return; const q = z.items[z.i]; speak((z.ans[z.i] === q.a ? 'Correct. ' : 'The answer is ' + q.o[q.a] + '. ') + (q.e || '')); };
+
+;
+/* src/app/gamify.js */
+/* Motivation: XP and levels, badges, answer combos, and a national rank for every test pattern (the shared backend's
+   /score: best score per phone, app "sk" + the pattern). Real numbers only — a rank appears once others have taken
+   the same pattern's mock. */
+const LEVELS = [[0, 'Aspirant'], [120, 'Candidate'], [350, 'Serious contender'], [800, 'Merit holder'], [1600, 'Topper'], [3200, 'Officer material'], [6400, 'Legend']];
+function level(xp) {
+  xp = xp || 0; let i = 0; while (i < LEVELS.length - 1 && xp >= LEVELS[i + 1][0]) i++;
+  const lo = LEVELS[i][0], hi = (LEVELS[i + 1] || [lo * 2])[0];
+  return { i, name: LEVELS[i][1], next: LEVELS[i + 1] ? LEVELS[i + 1][1] : '', pct: Math.min(100, Math.round(100 * (xp - lo) / Math.max(1, hi - lo))), toNext: Math.max(0, hi - xp) };
+}
+const answered = () => Object.values(S.stats).reduce((a, x) => a + x.n, 0);
+const BADGES = [
+  ['first', '🌱', 'First step', 'Answer your first question', () => answered() >= 1],
+  ['c50', '📝', 'Warming up', 'Answer 50 questions', () => answered() >= 50],
+  ['c500', '📚', 'Book worm', 'Answer 500 questions', () => answered() >= 500],
+  ['c2000', '🏛️', 'Pillar', 'Answer 2,000 questions', () => answered() >= 2000],
+  ['s3', '🔥', 'On fire', 'A 3-day streak', () => streak() >= 3],
+  ['s7', '⚡', 'Unstoppable', 'A 7-day streak', () => streak() >= 7],
+  ['s30', '🏆', 'Iron will', 'A 30-day streak', () => streak() >= 30],
+  ['mock', '⏱️', 'Exam hall', 'Finish a full mock test', () => S.tests.some(t => t.kind === 'mock')],
+  ['m70', '🎯', 'Sharp shooter', 'Score 70% in a full mock', () => S.tests.some(t => t.kind === 'mock' && t.pct >= 70)],
+  ['daily7', '📅', 'Regular', 'Do the daily quiz 7 times', () => Object.keys(S.daily).length >= 7],
+  ['combo10', '💥', 'Combo ×10', '10 right answers in a row', () => (S.bestCombo || 0) >= 10],
+  ['vault', '🔁', 'No mistake left behind', 'Clear 20 questions from the Mistake Vault', () => (S.vaultCleared || 0) >= 20],
+  ['all', '🧭', 'All-rounder', 'Practise every subject of your test', () => courseOf().split.every(([s]) => !SUBJ[s] || !topicsOf(s).length || SUBJ[s].topics.some(([t]) => S.stats[t]))],
+  ['finder', '🎯', 'Know your road', 'Use the Job Finder', () => !!(S.prof && S.prof.edu)]];
+function checkBadges() {
+  S.badges = S.badges || {}; const got = [];
+  BADGES.forEach(([id, ic, n, , ok]) => { try { if (!S.badges[id] && ok()) { S.badges[id] = Date.now(); got.push([ic, n]); } } catch (e) { } });
+  if (got.length) { save(); setTimeout(() => { beep('badge'); hapt('badge'); toast(got.map(([ic, n]) => ic + ' Badge: <b>' + esc(n) + '</b>').join('<br>')); }, 350); }
+}
+// every answer: XP, combos, level-ups, badges
+let COMBO = 0;
+const _record0 = record;
+record = function (q, ok) {
+  const lv0 = level(S.xp).i, inVault = ok && S.mist[q.id] && QZ && QZ.kind === 'vault';
+  _record0(q, ok);
+  if (inVault) S.vaultCleared = (S.vaultCleared || 0) + 1;
+  COMBO = ok ? COMBO + 1 : 0;
+  if (ok && COMBO >= 3) { S.xp += 1; S.bestCombo = Math.max(S.bestCombo || 0, COMBO); }
+  const lv = level(S.xp);
+  if (lv.i > lv0) setTimeout(() => { beep('level'); hapt('level'); confetti(70); modal('<div class="center"><div style="font-size:54px">🎖️</div><h2>Level up: ' + esc(lv.name) + '</h2><p class="mute">' + fmt(S.xp) + ' XP. Keep going — ' + (lv.next ? lv.toNext + ' XP to ' + esc(lv.next) + '.' : 'you are at the top.') + '</p><button class="btn pri big" data-act="close">Continue</button></div>'); }, 400);
+  checkBadges(); save();
+};
+const _pick0 = ACT.pick;
+ACT.pick = k => {
+  const z = QZ, before = z && z.shown[z.i];
+  _pick0(k);
+  if (z && z.mode === 'practice' && !before && z.shown[z.i] && COMBO >= 3) {
+    beep('combo'); const el = document.querySelector('.qhead'); if (el) el.insertAdjacentHTML('beforeend', '<span class="combo">🔥 ×' + COMBO + '</span>');
+  }
+  const o = document.querySelectorAll('.opt')[k]; if (o) o.classList.add(z && z.mode === 'practice' ? (k === z.items[z.i].a ? 'pop' : 'shake') : 'pop');
+};
+// the question screen gets read-aloud
+const _vquiz0 = V.quiz;
+V.quiz = p => {
+  const r = _vquiz0(p); if (!r || !QZ) return r;
+  const shown = QZ.mode === 'practice' && QZ.shown[QZ.i];
+  r.html = '<div class="qtools"><span class="lvl">' + esc(level(S.xp).name) + ' · ' + fmt(S.xp || 0) + ' XP</span><span class="grow"></span><button class="btn sm ghost" data-act="readQ">🔊 Read</button>' + (shown ? '<button class="btn sm ghost" data-act="readExp">🔊 Why</button>' : '') + '</div>' + r.html;
+  return r;
+};
+// after a full paper: the national rank for this pattern
+const _finish0 = finish;
+finish = function () {
+  const z = QZ; _finish0();
+  if (!z || !z.res) return;
+  checkBadges();
+  if (['mock', 'grand'].includes(z.kind) && apiOn()) {
+    const app = ('sk' + String(z.course || S.course).replace(/[^a-z]/g, '')).slice(0, 12);
+    apiCall('/score', { app, dev: S.dev, score: Math.round(z.res.pct * 10) }).then(o => {
+      if (o && o.ok) { z.rank = { pct: o.pct, of: o.of }; if (cur()[0] === 'result') render(); }
+    }).catch(() => { });
+  }
+};
+const _vres0 = V.result;
+V.result = p => {
+  const r = _vres0(p); if (!r || !QZ || !QZ.res) return r;
+  const lv = level(S.xp), rk = QZ.rank;
+  r.html = (rk && rk.of > 1 ? '<div class="card rank"><div class="row"><span class="oi">🏅</span><div class="grow"><b>Better than ' + rk.pct + '% of ' + fmt(rk.of) + ' students</b><small class="mute">who took this pattern\'s mock in the app (your best score counts)</small></div></div></div>' : '') +
+    '<div class="card"><div class="row sp"><b>' + esc(lv.name) + '</b><small class="mute">' + fmt(S.xp || 0) + ' XP' + (lv.next ? ' · ' + lv.toNext + ' to ' + esc(lv.next) : '') + '</small></div>' + bar(lv.pct, 'gold') + '</div>' + r.html;
+  return r;
+};
+// Me: level, badges
+const _vme0 = V.me;
+V.me = p => {
+  const r = _vme0(p), lv = level(S.xp), b = S.badges || {};
+  r.html = '<div class="card hero"><div class="row"><span class="oi lg">🎖️</span><div class="grow"><small class="mute">YOUR LEVEL</small><div class="h2">' + esc(lv.name) + '</div><small class="mute">' + fmt(S.xp || 0) + ' XP' + (lv.next ? ' · ' + lv.toNext + ' XP to ' + esc(lv.next) : '') + '</small></div></div><div style="margin-top:10px">' + bar(lv.pct, 'gold') + '</div></div>' +
+    '<div class="sect">Badges · ' + Object.keys(b).length + ' of ' + BADGES.length + '</div><div class="badges">' + BADGES.map(([id, ic, n, how]) => '<div class="bdg' + (b[id] ? ' on' : '') + '" title="' + esc(how) + '"><span>' + ic + '</span><b>' + esc(n) + '</b><small>' + esc(how) + '</small></div>').join('') + '</div>' + r.html;
+  return r;
+};
 
 ;
 /* src/app/boot.js */

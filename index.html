@@ -249,7 +249,7 @@ nav.tabs{background:var(--card);background:color-mix(in srgb,var(--card) 90%,tra
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 10px}
 .sh b{font-size:17px;font-weight:800;letter-spacing:-.25px}
 .sh a{flex:none;font-size:13px;font-weight:700;color:var(--ac);text-decoration:none}
-.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
 .hs::-webkit-scrollbar{display:none}
 .hs>*{scroll-snap-align:start;flex:none}
 .chips.sc{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
@@ -3455,7 +3455,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.1.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.1.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

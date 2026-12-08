@@ -397,6 +397,11 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
 .ticks6{list-style:none;padding:0;margin:6px 0 0}.ticks6 li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.ticks6 li:first-child{border-top:0}
 .ticks6.sm li{padding:4px 0;border:0}
 @media (max-width:360px){.plan.pc .p{font-size:16px}}
+/* 3.3: your next step */
+.nx7{border:1px solid rgba(217,170,60,.55);background:linear-gradient(160deg,rgba(217,170,60,.12),transparent 60%),var(--card)}
+.nx7 .k7{letter-spacing:.1em;font-weight:800;color:var(--warn);font-size:.74rem}
+.nx7 .pill7{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(217,170,60,.15);white-space:nowrap}
+.nx7 .h2{margin:6px 0 2px}.nx7 .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -3464,7 +3469,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.2.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.3.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -5281,6 +5286,62 @@ V.me = p => {
 };
 
 ;
+/* src/app/next.js */
+/* ---------- 3.3 (Dec 2026): an easy start ----------
+   - "Your next step": one card under the Home hero that always names the ONE thing to do now
+     (find your jobs → pick a target → a quick test → the daily quiz → today's practice → the test date)
+   - a streak that forgives one missed day: every 7 days in a row earns a freeze (up to 2), used by itself */
+const FRZ7_MAX = 2, GOAL7 = 20;
+function frz7() { if (!S.frz || typeof S.frz !== 'object') S.frz = { n: 0, days: [], got: '' }; S.frz.days = S.frz.days || []; return S.frz; }
+const qOn7 = d => ((S.days[d] || {}).q || 0) > 0;
+streak = function () {
+  const f = frz7(); let n = 0;
+  for (let k = 0; k < 400; k++) { const d = pkDay(Date.now() - k * 864e5); if (qOn7(d)) n++; else if (f.days.includes(d)) continue; else if (k) break; }
+  return n;
+};
+function frzCheck7() {
+  if (!S.onboard && !Object.keys(S.days || {}).length) return;
+  const f = frz7(), y = pkDay(Date.now() - 864e5), y2 = pkDay(Date.now() - 2 * 864e5);
+  if (qOn7(y) || f.days.includes(y) || f.n < 1 || !(qOn7(y2) || f.days.includes(y2))) return;
+  f.days.push(y); f.days = f.days.slice(-30); f.n--; save();
+  setTimeout(() => toast('🧊 A streak freeze kept your streak alive. Answer a question today to keep it going.'), 900);
+}
+// the first answer of a day that makes 7, 14, 21… days in a row earns a freeze
+function earn7() {
+  const f = frz7(), s = streak();
+  if (s >= 7 && s % 7 === 0 && f.got !== today() && f.n < FRZ7_MAX) { f.n++; f.got = today(); save(); setTimeout(() => toast('🧊 You earned a streak freeze. It saves your streak if you miss one day.'), 1200); }
+}
+{ const _rec7 = record; record = function () { const first = !qOn7(today()); const r = _rec7.apply(this, arguments); if (first && qOn7(today())) earn7(); return r; }; }
+
+function next7() {
+  const fit = fitIds(), j = JOB[S.job], done = (S.days[today()] || {}).q || 0;
+  if (!j && !fit) return { k: 'STEP 1 · 10 SECONDS', t: 'Find the jobs you can apply for', s: 'Tap your qualification and domicile. We list every job that fits you.', go: 'finder', b: 'Find my jobs' };
+  if (!j) return { k: 'STEP 2', t: fit.length + ' jobs fit you. Pick one as your target', s: 'We set up its exact test, a countdown and a daily plan.', go: 'pickjob', b: 'Pick my target' };
+  if (!(S.tests || []).some(t => t.kind === 'quick' || t.kind === 'mock')) return { k: 'STEP 3 · 20 MINUTES', t: 'Take a quick test in your job’s pattern', s: '20 questions, timed. You see where you stand and what to fix first.', act: 'quickTest', b: 'Start the quick test' };
+  if (S.daily[today()] == null) return { k: 'DAILY QUIZ', t: 'Today’s 10 questions', s: 'The same 10 for every student today. Two minutes.', act: 'daily', b: 'Take the quiz' };
+  const can = payActive() || trialLeft() || freeLeft() > 0;
+  if (done < GOAL7 && can) return { k: 'TODAY · ' + done + ' OF ' + GOAL7 + ' DONE', t: 'Practise your weak topics', s: '10 questions from the topics you miss most. Every answer is explained.', act: 'smart', b: done ? 'Continue' : 'Start' };
+  if (!S.examDate) return { k: 'ONE TAP', t: 'Add your test date', s: 'You get a countdown, and your plan steps up as the test gets close.', act: 'setDateSheet', b: 'Add the date' };
+  if (done < GOAL7) return { k: 'FREE QUESTIONS DONE FOR TODAY', t: 'Come back tomorrow for ' + FREE_DAILY + ' more', s: 'Or open everything with a pass: from Rs ' + fmt(PLANS[0].p) + ' a month, about Rs ' + Math.round(PLANS[0].p / PLANS[0].d) + ' a day.', go: 'passes', b: 'See the passes' };
+  return { k: 'DONE FOR TODAY ✓', t: 'Goal met', s: 'Want more? A full mock test in your job’s pattern.', act: 'startMock', b: 'One more test' };
+}
+function nextCard7() {
+  const n = next7(), f = frz7(), s = streak();
+  const tap = n.go ? 'data-go="' + n.go + '"' : 'data-act="' + n.act + '"';
+  return '<div class="card nx7"><div class="row sp"><small class="k7">' + esc(n.k) + '</small>' + (s > 0 ? '<span class="pill7">🔥 ' + s + (f.n ? ' · 🧊 ' + f.n : '') + '</span>' : '') + '</div>' +
+    '<div class="h2">' + esc(n.t) + '</div><p class="mute small">' + esc(n.s) + '</p><button class="btn gold big" ' + tap + '>' + esc(n.b) + ' →</button></div>';
+}
+{ const _home7 = V.home; V.home = p => {
+  const r = _home7(p); if (!r || !r.html) return r;
+  const bh = typeof bannerHtml === 'function' ? bannerHtml() : '', m = '<!--/hero-->' + (bh || '');
+  const i = r.html.indexOf(m);
+  r.html = i >= 0 ? r.html.slice(0, i + m.length) + nextCard7() + r.html.slice(i + m.length) : nextCard7() + r.html;
+  return r;
+}; V.welcome = V.home; }
+window.addEventListener('load', () => setTimeout(frzCheck7, 300));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) frzCheck7(); });
+
+;
 /* src/app/ur.js */
 /* Urdu names (3.1). Job, category, test and stage names in Urdu, keyed by id so a new English wording never breaks
    them. Acronyms (FPSC, PPSC, BPS-11, MCQs) stay in English letters, the way the adverts print them. */
@@ -5701,6 +5762,36 @@ const UR_RX = [
   [/^Next: (.+)$/, (m, t) => { const x = t(m[1]); return x && 'اگلا: ' + x; }],
   [/^(.+) \(typical\)$/, (m, t) => { const x = t(m[1]); return x && x + ' (عام طور پر)'; }],
 ];
+
+/* 3.3: "Your next step" and the streak freeze (next.js). Added only where no Urdu exists yet. */
+(() => { const add = {
+  'STEP #': 'مرحلہ #', '# SECONDS': '# سیکنڈ', '# MINUTES': '# منٹ',
+  'Find the jobs you can apply for': 'وہ نوکریاں دیکھیں جن کے لیے آپ درخواست دے سکتے ہیں',
+  'Tap your qualification and domicile. We list every job that fits you.': 'اپنی تعلیم اور ڈومیسائل پر ٹیپ کریں۔ ہم آپ کے لیے موزوں ہر نوکری دکھا دیں گے۔',
+  'Find my jobs': 'میری نوکریاں تلاش کریں',
+  '# jobs fit you. Pick one as your target': '# نوکریاں آپ کے لیے موزوں ہیں۔ ان میں سے ایک کو اپنا ہدف بنائیں',
+  'We set up its exact test, a countdown and a daily plan.': 'ہم اس کا اصل ٹیسٹ، الٹی گنتی اور روزانہ کا پلان تیار کر دیں گے۔',
+  'Pick my target': 'میرا ہدف چنیں',
+  'Take a quick test in your job’s pattern': 'اپنی نوکری کے پیٹرن میں ایک فوری ٹیسٹ دیں',
+  '# questions, timed. You see where you stand and what to fix first.': '# سوال، وقت کے ساتھ۔ آپ دیکھ لیں گے کہ آپ کہاں کھڑے ہیں اور پہلے کیا ٹھیک کرنا ہے۔',
+  'Start the quick test': 'فوری ٹیسٹ شروع کریں',
+  'DAILY QUIZ': 'روزانہ کوئز', 'Today’s # questions': 'آج کے # سوال',
+  'The same # for every student today. Two minutes.': 'آج ہر طالب علم کے لیے یہی # سوال۔ دو منٹ۔',
+  'Take the quiz': 'کوئز دیں', TODAY: 'آج', '# OF # DONE': '#2 میں سے #1 مکمل',
+  'Practise your weak topics': 'اپنے کمزور موضوعات کی پریکٹس کریں',
+  '# questions from the topics you miss most. Every answer is explained.': 'ان موضوعات سے # سوال جن میں آپ سب سے زیادہ غلطی کرتے ہیں۔ ہر جواب کی وضاحت ملتی ہے۔',
+  Start: 'شروع کریں', Continue: 'جاری رکھیں', 'ONE TAP': 'بس ایک ٹیپ',
+  'Add your test date': 'اپنے ٹیسٹ کی تاریخ ڈالیں',
+  'You get a countdown, and your plan steps up as the test gets close.': 'آپ کو الٹی گنتی ملے گی، اور ٹیسٹ قریب آتے ہی آپ کا پلان تیز ہو جائے گا۔',
+  'Add the date': 'تاریخ ڈالیں', 'FREE QUESTIONS DONE FOR TODAY': 'آج کے مفت سوال ختم',
+  'Come back tomorrow for # more': 'کل # اور سوالوں کے لیے واپس آئیں',
+  'Or open everything with a pass: from Rs # a month, about Rs # a day.': 'یا پاس سے سب کچھ کھولیں: #1 روپے مہینہ سے، تقریباً #2 روپے روزانہ۔',
+  'See the passes': 'پاس دیکھیں', 'DONE FOR TODAY ✓': 'آج کا کام مکمل ✓', 'Goal met': 'ہدف پورا',
+  'Want more? A full mock test in your job’s pattern.': 'اور چاہیے؟ اپنی نوکری کے پیٹرن میں ایک مکمل موک ٹیسٹ۔',
+  'One more test': 'ایک اور ٹیسٹ',
+  'A streak freeze kept your streak alive. Answer a question today to keep it going.': 'اسٹریک فریز نے آپ کا سلسلہ بچا لیا۔ اسے جاری رکھنے کے لیے آج ایک سوال حل کریں۔',
+  'You earned a streak freeze. It saves your streak if you miss one day.': 'آپ نے ایک اسٹریک فریز حاصل کر لیا۔ اگر ایک دن رہ جائے تو یہ آپ کا سلسلہ بچا لیتا ہے۔',
+}; Object.keys(add).forEach(k => { if (!(k in UR_TEXT)) UR_TEXT[k] = add[k]; }); })();
 
 ;
 /* src/app/urjobs.js */

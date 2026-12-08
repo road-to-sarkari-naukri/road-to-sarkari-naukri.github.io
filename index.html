@@ -388,6 +388,15 @@ html[lang=ur] .t td,html[lang=ur] .t th{text-align:right}
 html[dir=rtl] #gate ol{text-align:right;padding-left:0;padding-right:22px}
 html[dir=rtl] #gate{font-family:SrkUrdu,Inter,system-ui,sans-serif;line-height:1.9}
 html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
+/* Dec 2026: three short passes side by side */
+.pc6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.plan.pc{margin:0;padding:18px 6px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.plan.pc .pill{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px}
+.plan.pc .k{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.8}.plan.pc .p{font-size:19px;line-height:1.2}
+.plan.pc small{font-size:11px}.plan.pc .sv{color:var(--good);font-weight:800;margin-top:3px}
+.ticks6{list-style:none;padding:0;margin:6px 0 0}.ticks6 li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.ticks6 li:first-child{border-top:0}
+.ticks6.sm li{padding:4px 0;border:0}
+@media (max-width:360px){.plan.pc .p{font-size:16px}}
 </style>
 </head>
 <body>
@@ -3455,7 +3464,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.1.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.2.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -3667,8 +3676,13 @@ function splitFor(c) {
    (Raast / bank transfer from any app), types the Transaction ID, and the pass opens once the owner approves it (or
    the studio approves it from his phone's payment notification). The backend keeps 2 phones per pass.
    Plans reach the backend as "srk_<id>". Nothing is ever unlocked by the phone alone. */
-const PLANS = [{ id: 'w1', n: 'Starter · 7 days', p: 99, d: 7, tier: 1, tag: 'Try it' }, { id: 'm1', n: 'Pro · 30 days', p: 399, d: 30, tier: 2 },
-  { id: 'q3', n: 'Max · 90 days', p: 799, d: 90, tier: 3, tag: 'Recommended' }, { id: 'life', n: 'Ultra · until you are selected', p: 1499, d: 0, tier: 4, tag: 'Best value' }];
+// Dec 2026 (the owner): every pass opens everything; the only choice is how long. Rs 999 / 1,999 / 3,499.
+const PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4, tag: 'Recommended' },
+  { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4, tag: 'Best value' }];
+// passes sold before keep the tier they were sold with
+const OLD_PLANS = [{ id: 'w1', n: 'Starter · 7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: 'Pro · 30 days', p: 399, d: 30, tier: 2 },
+  { id: 'q3', n: 'Max · 90 days', p: 799, d: 90, tier: 3 }, { id: 'life', n: 'Ultra · until you are selected', p: 1499, d: 0, tier: 4 }];
+const planOf = id => PLANS.find(p => p.id === id) || OLD_PLANS.find(p => p.id === id);
 const TIERS = ['Free', 'Starter', 'Pro', 'Max', 'Ultra'];
 // [key, name, what it gives, lowest tier]
 const FEATURES = [
@@ -3682,11 +3696,10 @@ const FEATURES = [
   ['analysis', 'Progress analysis', 'Accuracy by subject and topic, your weak spots, your trend', 2],
   ['advert', 'My advert\'s test', 'Set the exact MCQs, time, negative marking and subjects from your own advert', 3],
   ['grand', '20 Grand Tests', 'Fixed full papers, the same for every student — compare honestly', 3],
-  ['all', 'Every course', 'Switch between all 13 test patterns (police, teachers, FPSC, CSS...)', 3],
-  ['life', 'Until you are selected', 'Pay once; keep it for every test you sit', 4]];
+  ['all', 'Every course', 'Switch between all 13 test patterns (police, teachers, FPSC, CSS...)', 3]];
 const FEAT = Object.fromEntries(FEATURES.map(f => [f[0], f]));
 const FREE_DAILY = 30;
-const PLAN_TIER = Object.fromEntries(PLANS.map(p => [p.id, p.tier]));
+const PLAN_TIER = Object.fromEntries(PLANS.concat(OLD_PLANS).map(p => [p.id, p.tier]));
 const TRIAL_H = () => { const o = (CFG.site || {}).trialHours, h = o != null ? o : PAY().trialHours; return h != null ? Math.max(0, Math.min(+h || 0, 72)) : 1; };
 function trialLeft() { if (!S.trial) return 0; return Math.max(0, Math.min(S.trial.until, S.trial.at + TRIAL_H() * 3600e3) - Date.now()); }
 function payActive() { const p = S.pay; if (!p || !p.tid) return false; if ((CFG.blockTids || []).includes(p.tid) || p.off) return false; return p.until === 0 || p.until > Date.now(); }
@@ -3699,36 +3712,40 @@ const lockTag = k => has(k) ? '' : '<span class="lock">🔒 ' + tierName(FEAT[k]
 function leftText(ms) { const h = Math.floor(ms / 3600e3), m = Math.ceil((ms % 3600e3) / 60e3); return h ? h + ' h ' + m + ' min' : m + ' min'; }
 
 function planSheet(k) {
-  const f = FEAT[k], t = f ? f[3] : 2, p = PLANS.find(x => x.tier >= t) || PLANS[1];
-  modal('<h2>🔒 ' + esc(f ? f[1] : 'Premium') + '</h2><p>' + esc(f ? f[2] : '') + '</p><p>It opens with <b>' + tierName(t) + '</b> — from <b>Rs ' + p.p + '</b>' + (p.d ? ' for ' + p.d + ' days' : '') + '.</p>' +
-    '<button class="btn gold big" data-act="choosePlan" data-arg="' + p.id + '">See the passes</button><button class="btn ghost big" data-act="close">Not now</button>');
+  const f = FEAT[k], t = f ? f[3] : 2, m = PLANS[0];
+  const old = payActive() && tierNow() < t;          // an older, smaller pass
+  modal('<h2>🔒 ' + esc(f ? f[1] : 'Premium') + '</h2><p>' + esc(f ? f[2] : '') + '</p><p>' + (old ? 'Your pass doesn\'t include this — every pass today opens everything.' : 'Every pass opens everything.') + '</p>' +
+    '<p><b>From Rs ' + fmt(m.p) + ' a month, about Rs ' + Math.round(m.p / m.d) + ' a day.</b></p>' +
+    '<button class="btn gold big" data-act="choosePlan" data-arg="a3">See the passes</button><button class="btn ghost big" data-act="close">Not now</button>');
 }
 function limitSheet() {
   track('limit');
-  modal('<h2>That\'s today\'s ' + FREE_DAILY + ' free questions</h2><p>Come back tomorrow for more — or open unlimited practice, full mock tests in your job\'s pattern and the Mistake Vault from <b>Rs ' + PLANS[0].p + ' a week</b>.</p>' +
-    '<button class="btn gold big" data-act="choosePlan" data-arg="m1">See the passes</button><button class="btn ghost big" data-act="close">Tomorrow</button>');
+  modal('<h2>That\'s today\'s ' + FREE_DAILY + ' free questions</h2><p>Come back tomorrow for more — or open unlimited practice, full mock tests in your job\'s pattern and the Mistake Vault from <b>Rs ' + fmt(PLANS[0].p) + ' a month</b>.</p>' +
+    '<button class="btn gold big" data-act="choosePlan" data-arg="a3">See the passes</button><button class="btn ghost big" data-act="close">Tomorrow</button>');
 }
 ACT.choosePlan = id => { closeModal(); S.payPlan = id || S.payPlan; save(); go('passes'); };
 ACT.plan = id => { S.payPlan = id; save(); render(); };
-const selPlan = () => PLANS.find(p => p.id === S.payPlan) || PLANS.find(p => p.id === 'q3');
+const selPlan = () => PLANS.find(p => p.id === S.payPlan) || PLANS.find(p => p.id === 'a3');
 
 V.passes = () => {
   const sel = selPlan(), P = PAY(), t = tierNow();
-  const cards = PLANS.map(p => '<div class="plan' + (p.id === sel.id ? ' on' : '') + '" data-act="plan" data-arg="' + p.id + '"><div class="row sp"><b>' + esc(p.n) + '</b>' +
-    (p.tag ? '<span class="pill' + (p.tag === 'Recommended' ? ' gold' : '') + '">' + p.tag + '</span>' : '') + '</div><div class="row sp"><span class="p">Rs ' + fmt(p.p) + '</span><small class="mute">' +
-    (p.d ? 'Rs ' + (p.p / p.d).toFixed(p.p / p.d < 10 ? 1 : 0) + ' a day' : 'one payment') + '</small></div></div>').join('');
-  const table = '<table class="t"><tr><th>Feature</th>' + TIERS.slice(1).map(x => '<th>' + x + '</th>').join('') + '</tr>' + FEATURES.filter(f => f[3] > 0).map(f =>
-    '<tr><td>' + esc(f[1]) + '</td>' + [1, 2, 3, 4].map(k => '<td>' + (k >= f[3] ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>') + '</td>').join('') + '</tr>').join('') + '</table>';
+  const save = p => p.d && p.id !== PLANS[0].id ? Math.max(0, PLANS[0].p * Math.round(p.d / 30) - p.p) : 0;
+  const cards = '<div class="pc6">' + PLANS.map(p => '<div class="plan pc' + (p.id === sel.id ? ' on' : '') + '" data-act="plan" data-arg="' + p.id + '">' + (p.tag ? '<span class="pill' + (p.tag === 'Recommended' ? ' gold' : '') + '">' + esc(p.tag) + '</span>' : '') +
+    '<small class="k">' + esc(p.n) + '</small><span class="p">Rs ' + fmt(p.p) + '</span><small class="mute">about Rs ' + Math.round(p.p / p.d) + ' a day</small>' +
+    (save(p) ? '<small class="sv">You save Rs ' + fmt(save(p)) + '</small>' : '') + '</div>').join('') + '</div>';
+  const table = '<ul class="ticks6">' + FEATURES.filter(f => f[3] > 0).map(f => '<li><span class="tick">✓</span> <span><b>' + esc(f[1]) + '</b><br><small class="mute">' + esc(f[2]) + '</small></span></li>').join('') + '</ul>';
+  const trust = '<div class="card"><ul class="ticks6 sm">' + ['A person checks every payment — nothing opens until it is confirmed', 'Your progress stays when a pass ends', 'Buy again before it ends and the days add up']
+    .map(x => '<li><span class="tick">✓</span> <span>' + esc(x) + '</span></li>').join('') + '</ul></div>';
   const wait = S.payWait ? '<div class="card"><h3>⏳ Waiting for approval</h3><p class="mute">Your payment (ID …' + esc(String(S.payWait.tid).slice(-4)) + ') is being checked. It opens by itself, usually within a few hours.</p><button class="btn big" data-act="waitCheck">Check now</button></div>' : '';
   const iban = P.iban ? '<div class="card"><h3>1. Send Rs ' + fmt(sel.p) + '</h3><p class="mute">From any bank app — Easypaisa, JazzCash, SadaPay, NayaPay or your bank: Send money → Bank account / IBAN (Raast).</p>' +
     '<div class="row sp" style="border:1px dashed var(--gold);border-radius:12px;padding:10px"><span class="mono"><b>' + esc(String(P.iban).replace(/(.{4})/g, '$1 ').trim()) + '</b><br><small class="mute">' + esc(P.ibanBank || '') + '</small></span><button class="btn sm" data-act="copyIban">Copy</button></div></div>' : '<div class="card"><p>Payments open very soon.</p></div>';
   return { title: 'Passes', html:
     (t ? '<div class="card"><b>You have ' + tierName(t) + '</b>' + (payActive() ? (S.pay.until ? ' until ' + new Date(S.pay.until).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ' for good') : ' (free trial: ' + leftText(trialLeft()) + ' left)') + '</div>' : '') + wait +
-    '<div class="card"><h2>Choose your pass</h2><p class="mute">Cheaper than one month at an academy — and it follows your own job\'s test pattern.</p>' + cards + '</div>' + passProof() + iban + familyBtn() +
+    '<div class="card"><small class="k">CHOOSE YOUR PASS</small><h2>Every pass opens everything</h2><p class="mute">Every test pattern, mock test and tool in the app — the only choice is how long. Longer costs less per day.</p>' + cards + '</div>' +
+    '<div class="card"><h3>Every pass includes</h3>' + table + '</div>' + trust + passProof() + iban + familyBtn() +
     '<div class="card"><h3>2. Type the Transaction ID</h3><input id="pay_tid" class="inp mono" inputmode="numeric" placeholder="e.g. 41234567890" maxlength="20">' +
     '<label class="row" style="margin-top:10px"><input type="checkbox" id="pay_oath"> <span class="small">I confirm I have actually paid Rs ' + fmt(sel.p) + '.</span></label>' +
     '<button class="btn gold big" data-act="unlock">Send for approval — ' + esc(sel.n) + '</button><small class="mute">Every Transaction ID is checked against our account before anything opens. Fake or reused IDs are refused.</small></div>' +
-    '<div class="card"><h3>What each pass opens</h3>' + table + '</div>' +
     '<div class="card"><h3>Paid on another phone?</h3><p class="mute">Restore your pass with its Transaction ID.</p><button class="btn big" data-go="backup">Restore my pass</button></div>' };
 };
 ACT.copyIban = () => { const v = PAY().iban || ''; try { navigator.clipboard.writeText(v).then(() => toast('IBAN copied')); } catch (e) { prompt('Copy the IBAN', v); } };
@@ -3758,7 +3775,7 @@ function waitCheck(force) {
   apiCall('/pass/check?tid=' + encodeURIComponent(w.tid) + '&dev=' + encodeURIComponent(S.dev)).then(o => {
     if (!o || !S.payWait || S.payWait.tid !== w.tid) return;
     if (o.pass === 'active') {
-      const plan = PLANS.find(p => p.id === w.plan) || PLANS[0], base = payActive() && S.pay.until ? S.pay.until : Date.now();
+      const plan = planOf(w.plan) || PLANS[0], base = payActive() && S.pay.until ? S.pay.until : Date.now();
       S.pay = { plan: plan.id, tid: w.tid, at: Date.now(), until: plan.d ? base + plan.d * 864e5 : 0 }; S.payWait = null; saveNow(); render(); celebrate();
       modal('<h2>🎉 Approved: ' + esc(plan.n) + '</h2><p>Everything in ' + tierName(plan.tier) + ' is open. Make every day count.</p><button class="btn pri big" data-act="close">Start</button>');
     } else if (o.pass === 'declined' || o.pass === 'blocked') {
@@ -3801,7 +3818,7 @@ ACT.passRestore = () => {
   toast('Checking…');
   apiCall('/pass/check?tid=' + encodeURIComponent(tid) + '&dev=' + encodeURIComponent(S.dev)).then(o => {
     document.querySelectorAll('.toast').forEach(x => x.remove());
-    const pid = String((o && o.plan) || ''), plan = PLANS.find(p => APP.key + '_' + p.id === pid);
+    const pid = String((o && o.plan) || ''), plan = PLANS.concat(OLD_PLANS).find(p => APP.key + '_' + p.id === pid);
     if (o && o.pass === 'active' && !('plan' in o)) return modal('<h2>Almost ready</h2><p>Restoring passes is being switched on. Try again later today — your pass is safe.</p><button class="btn big" data-act="close">OK</button>');
     if (!o || o.pass !== 'active' || !plan) return modal('<h2>' + (o && o.pass === 'pending' ? 'Still waiting' : 'Not found') + '</h2><p>' + (o && o.pass === 'pending' ? 'This payment is still waiting for approval — it opens by itself once it is checked.' : 'We could not find an approved Road to Sarkari Naukri pass with this Transaction ID. Check the number on your receipt.') + '</p><button class="btn big" data-act="close">OK</button>');
     return apiCall('/pass/claim', { tid, plan: pid, rs: plan.p, dev: S.dev, name: S.name || '', course: APP.key }).then(r => {
@@ -4750,7 +4767,7 @@ function targetHtml(j) {
     '<div class="cta3"><button class="btn ' + (daily ? '' : 'pri') + '" data-act="daily">⚡ ' + (daily ? 'Quiz done · ' + S.daily[today()] + '/10' : 'Daily quiz') + '</button>' +
     '<button class="btn" data-act="smart">📝 Practise</button><button class="btn gold" data-act="' + (days != null && days <= 30 ? 'startMock' : 'quickTest') + '">⏱️ ' + (days != null && days <= 30 ? 'Mock' : 'Quick test') + '</button></div></div>' +
     subjectsHtml(c) +
-    (!tierNow() ? '<div class="card upsell tap" data-go="passes"><b>★ Unlimited practice and full mock tests for ' + esc(shortName(j.id)) + '</b><small class="mute">From Rs ' + PLANS[0].p + ' a week — cheaper than one academy class.</small></div>' : '');
+    (!tierNow() ? '<div class="card upsell tap" data-go="passes"><b>★ Unlimited practice and full mock tests for ' + esc(shortName(j.id)) + '</b><small class="mute">From Rs ' + fmt(PLANS[0].p) + ' a month — every pass opens everything.</small></div>' : '');
 }
 function subjectsHtml(c) {
   const rows = c.split.filter(([s]) => SUBJ[s] && topicsOf(s).length).slice(0, 6).map(([s, n]) => { const st = subjStat(s), p = st.n ? pct(st.c, st.n) : 0;
@@ -5554,6 +5571,21 @@ const UR_TEXT = {
   'A man': 'مرد', 'A woman': 'خاتون', 'On typical requirements — every advert has its own exact limits. # more are one step away.': 'عام شرائط کے مطابق — ہر اشتہار کی اپنی اصل حدیں ہوتی ہیں۔ # مزید صرف ایک قدم دور ہیں۔',
   'One step away': 'صرف ایک قدم دور', 'women only': 'صرف خواتین', 'Women': 'خواتین', 'Men and women': 'مرد اور خواتین', 'Each province': 'ہر صوبہ', 'All Pakistan': 'پورا پاکستان',
   /* passes */
+  'Every MCQ with explanations, no daily limit': 'ہر MCQ وضاحت کے ساتھ، روزانہ کی کوئی حد نہیں', '# questions on any topic, timed': 'کسی بھی موضوع پر # سوال، وقت کے ساتھ',
+  'Every wrong answer saved and re-tested': 'ہر غلط جواب محفوظ اور دوبارہ ٹیسٹ', 'Spaced-repetition cards for facts that are tested every year': 'ہر سال پوچھے جانے والے حقائق کے لیے وقفے سے دہرائے جانے والے کارڈ',
+  "Your job's test pattern: same number of MCQs, time and negative marking": 'آپ کی نوکری کا ٹیسٹ پیٹرن: اتنے ہی MCQs، وقت اور منفی مارکنگ',
+  'Timed tests in any single subject': 'کسی بھی ایک مضمون میں وقت کے ساتھ ٹیسٹ', 'Accuracy by subject and topic, your weak spots, your trend': 'مضمون اور موضوع کے حساب سے درستگی، آپ کی کمزوریاں، آپ کا رجحان',
+  'Set the exact MCQs, time, negative marking and subjects from your own advert': 'اپنے اشتہار کے مطابق اصل MCQs، وقت، منفی مارکنگ اور مضامین رکھیں',
+  'Fixed full papers, the same for every student — compare honestly': 'مقررہ مکمل پیپر، ہر طالب علم کے لیے ایک جیسے — ایمانداری سے موازنہ کریں',
+  'Switch between all # test patterns (police, teachers, FPSC, CSS...)': 'تمام # ٹیسٹ پیٹرنز میں سے کوئی بھی چنیں (پولیس، اساتذہ، FPSC، CSS...)',
+  'CHOOSE YOUR PASS': 'اپنا پاس چنیں', 'Every pass opens everything': 'ہر پاس میں سب کچھ کھلتا ہے',
+  'Every test pattern, mock test and tool in the app — the only choice is how long. Longer costs less per day.': 'ایپ کا ہر ٹیسٹ پیٹرن، موک ٹیسٹ اور ٹول — آپ صرف مدت چنتے ہیں۔ لمبی مدت روزانہ سستی پڑتی ہے۔',
+  '# month': '# مہینہ', '# months': '# مہینے', 'about Rs # a day': 'تقریباً # روپے روزانہ', 'You save Rs #': 'آپ # روپے بچاتے ہیں', 'Every pass includes': 'ہر پاس میں شامل ہے',
+  'A person checks every payment — nothing opens until it is confirmed': 'ہر ادائیگی ایک انسان چیک کرتا ہے — تصدیق سے پہلے کچھ نہیں کھلتا',
+  'Your progress stays when a pass ends': 'پاس ختم ہونے پر بھی آپ کی پیش رفت محفوظ رہتی ہے', 'Buy again before it ends and the days add up': 'ختم ہونے سے پہلے دوبارہ لیں تو دن جمع ہو جاتے ہیں',
+  "Your pass doesn't include this — every pass today opens everything.": 'آپ کے پاس میں یہ شامل نہیں — آج ہر پاس میں سب کچھ کھلتا ہے۔',
+  'Every pass opens everything.': 'ہر پاس میں سب کچھ کھلتا ہے۔', 'From Rs # a month, about Rs # a day.': 'صرف # روپے ماہانہ سے، تقریباً # روپے روزانہ۔',
+  'Rs # a month': 'ماہانہ # روپے', 'From Rs # a month — every pass opens everything.': 'صرف # روپے ماہانہ سے — ہر پاس میں سب کچھ کھلتا ہے۔',
   'Choose your pass': 'اپنا پاس چنیں', "Cheaper than one month at an academy — and it follows your own job's test pattern.": 'اکیڈمی کے ایک مہینے سے سستا — اور یہ آپ کی اپنی نوکری کے ٹیسٹ پیٹرن پر چلتا ہے۔',
   'Starter · # days': 'اسٹارٹر · # دن', 'Pro · # days': 'پرو · # دن', 'Max · # days': 'میکس · # دن', 'Ultra · until you are selected': 'الٹرا · منتخب ہونے تک',
   'Try it': 'آزمائیں', 'Rs # a day': 'روزانہ # روپے', Recommended: 'تجویز کردہ', 'Best value': 'بہترین قیمت', 'one payment': 'ایک ہی ادائیگی', 'Rs # a week': 'ہفتے کے # روپے',

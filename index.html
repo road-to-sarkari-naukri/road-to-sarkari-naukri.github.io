@@ -3472,7 +3472,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.4.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.4.2',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -3795,8 +3795,14 @@ function waitCheck(force) {
     } else if (o.pass === 'declined' || o.pass === 'blocked') {
       S.payWait = null; S.payHist = S.payHist.filter(h => h.tid !== w.tid); saveNow(); render();
       modal('<h2>Not approved</h2><p>This payment could not be confirmed. If you really paid, send a screenshot of the receipt through Settings → Contact.</p><button class="btn big" data-act="close">OK</button>');
-    }
+    } else if (o.pass === 'unknown') reclaimSK(w);
   }).catch(() => { });
+}
+// The server has never heard of this Transaction ID: the claim was lost (no internet, or the live settings had not
+// arrived when the button was tapped). Send it again - the claim is safe to repeat.
+function reclaimSK(w) {
+  const plan = planOf(w.plan) || {};
+  apiCall('/pass/claim', { tid: w.tid, plan: APP.key + '_' + w.plan, rs: plan.p || 0, dev: S.dev, name: S.name || '', course: APP.key }).catch(() => { });
 }
 ACT.waitCheck = () => { toast('Checking…'); waitCheck(true); };
 // the hourly look: a pass the owner later declined or blocked is switched off on this phone

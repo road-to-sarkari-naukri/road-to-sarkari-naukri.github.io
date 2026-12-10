@@ -396,6 +396,9 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
 .plan.pc small{font-size:11px}.plan.pc .sv{color:var(--good);font-weight:800;margin-top:3px}
 .ticks6{list-style:none;padding:0;margin:6px 0 0}.ticks6 li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}.ticks6 li:first-child{border-top:0}
 .ticks6.sm li{padding:4px 0;border:0}
+/* 10 Dec: the year pass */
+.plan.pc.yr{border-color:var(--gold)}.plan.pc .off{background:var(--good);color:#04140b;font-weight:900;font-size:11px;border-radius:6px;padding:2px 6px;margin-bottom:4px}
+.plan.pc .pm{font-weight:800;color:var(--gold)}.yrn{margin:12px 0 0;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;font-size:13px;line-height:1.5}
 @media (max-width:360px){.plan.pc .p{font-size:16px}}
 /* 3.3: your next step */
 .nx7{border:1px solid rgba(217,170,60,.55);background:linear-gradient(160deg,rgba(217,170,60,.12),transparent 60%),var(--card)}
@@ -3469,7 +3472,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.3.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.4.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -3681,11 +3684,13 @@ function splitFor(c) {
    (Raast / bank transfer from any app), types the Transaction ID, and the pass opens once the owner approves it (or
    the studio approves it from his phone's payment notification). The backend keeps 2 phones per pass.
    Plans reach the backend as "srk_<id>". Nothing is ever unlocked by the phone alone. */
-// Dec 2026 (the owner): every pass opens everything; the only choice is how long. Rs 999 / 1,999 / 3,499.
-const PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4, tag: 'Recommended' },
-  { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4, tag: 'Best value' }];
+// Dec 2026 (the owner): every pass opens everything; the only choice is how long.
+// 10 Dec: 1 month Rs 999, 6 months Rs 3,499, 1 year Rs 4,999 (shown as % off paying monthly; opens selected).
+const PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4 },
+  { id: 'y1', n: '1 year', p: 4999, d: 365, tier: 4, tag: 'Best value', year: true }];
+const DEF_PLAN = 'y1';
 // passes sold before keep the tier they were sold with
-const OLD_PLANS = [{ id: 'w1', n: 'Starter · 7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: 'Pro · 30 days', p: 399, d: 30, tier: 2 },
+const OLD_PLANS = [{ id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4 }, { id: 'w1', n: 'Starter · 7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: 'Pro · 30 days', p: 399, d: 30, tier: 2 },
   { id: 'q3', n: 'Max · 90 days', p: 799, d: 90, tier: 3 }, { id: 'life', n: 'Ultra · until you are selected', p: 1499, d: 0, tier: 4 }];
 const planOf = id => PLANS.find(p => p.id === id) || OLD_PLANS.find(p => p.id === id);
 const TIERS = ['Free', 'Starter', 'Pro', 'Max', 'Ultra'];
@@ -3721,23 +3726,27 @@ function planSheet(k) {
   const old = payActive() && tierNow() < t;          // an older, smaller pass
   modal('<h2>🔒 ' + esc(f ? f[1] : 'Premium') + '</h2><p>' + esc(f ? f[2] : '') + '</p><p>' + (old ? 'Your pass doesn\'t include this — every pass today opens everything.' : 'Every pass opens everything.') + '</p>' +
     '<p><b>From Rs ' + fmt(m.p) + ' a month, about Rs ' + Math.round(m.p / m.d) + ' a day.</b></p>' +
-    '<button class="btn gold big" data-act="choosePlan" data-arg="a3">See the passes</button><button class="btn ghost big" data-act="close">Not now</button>');
+    '<button class="btn gold big" data-act="choosePlan" data-arg="' + DEF_PLAN + '">See the passes</button><button class="btn ghost big" data-act="close">Not now</button>');
 }
 function limitSheet() {
   track('limit');
   modal('<h2>That\'s today\'s ' + FREE_DAILY + ' free questions</h2><p>Come back tomorrow for more — or open unlimited practice, full mock tests in your job\'s pattern and the Mistake Vault from <b>Rs ' + fmt(PLANS[0].p) + ' a month</b>.</p>' +
-    '<button class="btn gold big" data-act="choosePlan" data-arg="a3">See the passes</button><button class="btn ghost big" data-act="close">Tomorrow</button>');
+    '<button class="btn gold big" data-act="choosePlan" data-arg="' + DEF_PLAN + '">See the passes</button><button class="btn ghost big" data-act="close">Tomorrow</button>');
 }
 ACT.choosePlan = id => { closeModal(); S.payPlan = id || S.payPlan; save(); go('passes'); };
 ACT.plan = id => { S.payPlan = id; save(); render(); };
-const selPlan = () => PLANS.find(p => p.id === S.payPlan) || PLANS.find(p => p.id === 'a3');
+const selPlan = () => PLANS.find(p => p.id === S.payPlan) || PLANS.find(p => p.id === DEF_PLAN);
 
 V.passes = () => {
   const sel = selPlan(), P = PAY(), t = tierNow();
   const save = p => p.d && p.id !== PLANS[0].id ? Math.max(0, PLANS[0].p * Math.round(p.d / 30) - p.p) : 0;
-  const cards = '<div class="pc6">' + PLANS.map(p => '<div class="plan pc' + (p.id === sel.id ? ' on' : '') + '" data-act="plan" data-arg="' + p.id + '">' + (p.tag ? '<span class="pill' + (p.tag === 'Recommended' ? ' gold' : '') + '">' + esc(p.tag) + '</span>' : '') +
-    '<small class="k">' + esc(p.n) + '</small><span class="p">Rs ' + fmt(p.p) + '</span><small class="mute">about Rs ' + Math.round(p.p / p.d) + ' a day</small>' +
-    (save(p) ? '<small class="sv">You save Rs ' + fmt(save(p)) + '</small>' : '') + '</div>').join('') + '</div>';
+  const off = p => { const full = PLANS[0].p * Math.round(p.d / 30); return full ? Math.round((full - p.p) / full * 100) : 0; };
+  const yr = PLANS.find(p => p.year);
+  const cards = '<div class="pc6">' + PLANS.map(p => '<div class="plan pc' + (p.id === sel.id ? ' on' : '') + (p.year ? ' yr' : '') + '" data-act="plan" data-arg="' + p.id + '">' + (p.tag ? '<span class="pill gold">' + esc(p.tag) + '</span>' : '') +
+    (p.year ? '<span class="off">' + off(p) + '% OFF</span>' : '') +
+    '<small class="k">' + esc(p.n) + '</small><span class="p">Rs ' + fmt(p.p) + '</span>' + (p.year ? '<small class="pm">only Rs ' + fmt(Math.round(p.p / 12)) + ' a month</small>' : '') + '<small class="mute">about Rs ' + Math.round(p.p / p.d) + ' a day</small>' +
+    (save(p) ? '<small class="sv">You save Rs ' + fmt(save(p)) + '</small>' : '') + '</div>').join('') + '</div>' +
+    (yr ? '<p class="yrn">🎯 The 1-year pass covers a full year of adverts, tests and interviews — ' + off(yr) + '% less than paying Rs ' + fmt(PLANS[0].p) + ' every month (Rs ' + fmt(PLANS[0].p * 12) + ' a year).</p>' : '');
   const table = '<ul class="ticks6">' + FEATURES.filter(f => f[3] > 0).map(f => '<li><span class="tick">✓</span> <span><b>' + esc(f[1]) + '</b><br><small class="mute">' + esc(f[2]) + '</small></span></li>').join('') + '</ul>';
   const trust = '<div class="card"><ul class="ticks6 sm">' + ['A person checks every payment — nothing opens until it is confirmed', 'Your progress stays when a pass ends', 'Buy again before it ends and the days add up']
     .map(x => '<li><span class="tick">✓</span> <span>' + esc(x) + '</span></li>').join('') + '</ul></div>';
@@ -5649,7 +5658,8 @@ const UR_TEXT = {
   'Rs # a month': 'ماہانہ # روپے', 'From Rs # a month — every pass opens everything.': 'صرف # روپے ماہانہ سے — ہر پاس میں سب کچھ کھلتا ہے۔',
   'Choose your pass': 'اپنا پاس چنیں', "Cheaper than one month at an academy — and it follows your own job's test pattern.": 'اکیڈمی کے ایک مہینے سے سستا — اور یہ آپ کی اپنی نوکری کے ٹیسٹ پیٹرن پر چلتا ہے۔',
   'Starter · # days': 'اسٹارٹر · # دن', 'Pro · # days': 'پرو · # دن', 'Max · # days': 'میکس · # دن', 'Ultra · until you are selected': 'الٹرا · منتخب ہونے تک',
-  'Try it': 'آزمائیں', 'Rs # a day': 'روزانہ # روپے', Recommended: 'تجویز کردہ', 'Best value': 'بہترین قیمت', 'one payment': 'ایک ہی ادائیگی', 'Rs # a week': 'ہفتے کے # روپے',
+  'Try it': 'آزمائیں', 'Rs # a day': 'روزانہ # روپے', Recommended: 'تجویز کردہ', '#% OFF': '#% رعایت', 'only Rs # a month': 'صرف # روپے ماہانہ', '# year': '# سال',
+  '🎯 The #-year pass covers a full year of adverts, tests and interviews — #% less than paying Rs # every month (Rs # a year).': '🎯 ایک سال کا پاس پورے سال کے اشتہارات، ٹیسٹ اور انٹرویوز کے لیے کافی ہے — ہر مہینے #3 روپے دینے (سال کے #4 روپے) سے #2% کم۔', 'Best value': 'بہترین قیمت', 'one payment': 'ایک ہی ادائیگی', 'Rs # a week': 'ہفتے کے # روپے',
   '#. Send Rs #': '#. # روپے بھیجیں', 'From any bank app — Easypaisa, JazzCash, SadaPay, NayaPay or your bank: Send money → Bank account / IBAN (Raast).': 'کسی بھی بینک ایپ سے — ایزی پیسہ، جاز کیش، سادا پے، نیا پے یا اپنا بینک: Send money ← Bank account / IBAN (راست)۔',
   '👨‍👩‍👦 Ask family to pay — send them the details': '👨‍👩‍👦 گھر والوں سے ادائیگی کروائیں — انہیں تفصیل بھیجیں', '#. Type the Transaction ID': '#. ٹرانزیکشن آئی ڈی لکھیں',
   'I confirm I have actually paid Rs #.': 'میں تصدیق کرتا ہوں کہ میں نے واقعی # روپے ادا کیے ہیں۔', 'Every Transaction ID is checked against our account before anything opens. Fake or reused IDs are refused.':

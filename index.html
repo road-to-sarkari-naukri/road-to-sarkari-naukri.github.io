@@ -3472,7 +3472,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.4.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.4.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -3685,12 +3685,12 @@ function splitFor(c) {
    the studio approves it from his phone's payment notification). The backend keeps 2 phones per pass.
    Plans reach the backend as "srk_<id>". Nothing is ever unlocked by the phone alone. */
 // Dec 2026 (the owner): every pass opens everything; the only choice is how long.
-// 10 Dec: 1 month Rs 999, 6 months Rs 3,499, 1 year Rs 4,999 (shown as % off paying monthly; opens selected).
-const PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4 },
+// 10 Dec: 1 month Rs 1,499 (id b1; a1 at Rs 999 is an old pass), 6 months Rs 3,499, 1 year Rs 4,999 (shown as % off paying monthly; opens selected).
+const PLANS = [{ id: 'b1', n: '1 month', p: 1499, d: 30, tier: 4 }, { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4 },
   { id: 'y1', n: '1 year', p: 4999, d: 365, tier: 4, tag: 'Best value', year: true }];
 const DEF_PLAN = 'y1';
 // passes sold before keep the tier they were sold with
-const OLD_PLANS = [{ id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4 }, { id: 'w1', n: 'Starter · 7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: 'Pro · 30 days', p: 399, d: 30, tier: 2 },
+const OLD_PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4 }, { id: 'w1', n: 'Starter · 7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: 'Pro · 30 days', p: 399, d: 30, tier: 2 },
   { id: 'q3', n: 'Max · 90 days', p: 799, d: 90, tier: 3 }, { id: 'life', n: 'Ultra · until you are selected', p: 1499, d: 0, tier: 4 }];
 const planOf = id => PLANS.find(p => p.id === id) || OLD_PLANS.find(p => p.id === id);
 const TIERS = ['Free', 'Starter', 'Pro', 'Max', 'Ultra'];

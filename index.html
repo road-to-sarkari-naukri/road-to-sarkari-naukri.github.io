@@ -405,6 +405,17 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
 .nx7 .k7{letter-spacing:.1em;font-weight:800;color:var(--warn);font-size:.74rem}
 .nx7 .pill7{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(217,170,60,.15);white-space:nowrap}
 .nx7 .h2{margin:6px 0 2px}.nx7 .btn{margin-top:10px}
+/* 3.5 Road to CSS corner: night navy and gold, in both themes */
+.css9{background:linear-gradient(150deg,#0c1a33 0%,#142a4f 60%,#1d3560 100%);border:1px solid #2c4675;color:#eef3ff;position:relative;overflow:hidden}
+.css9::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(242,197,92,.28),transparent 70%);pointer-events:none}
+.css9 .h2{color:#fff}.css9 .small,.css9 p{color:#c9d6f0}
+.css9 .k9{color:#f2c55c;font-weight:800;letter-spacing:.8px;font-size:12px}
+.css9 .pill9{background:rgba(242,197,92,.16);color:#f5d27a;border:1px solid rgba(242,197,92,.45);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.css9 .btn.gold{margin-top:10px;width:100%}
+.stats9{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin-top:12px}
+.stats9 div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px;text-align:center}
+.stats9 b{display:block;color:#f5d27a;font-size:19px}.stats9 small{color:#c9d6f0;font-size:11px}
+.css9b{margin:0 0 12px}.css9b .btn{width:100%}
 </style>
 </head>
 <body>
@@ -3472,7 +3483,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.4.2',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.5.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -5357,6 +5368,76 @@ window.addEventListener('load', () => setTimeout(frzCheck7, 300));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) frzCheck7(); });
 
 ;
+/* src/app/css.js */
+/* 3.5 (10 Dec 2026) - the owner: "make Road to CSS prominent inside Sarkari Naukri". A CSS corner with its own look:
+   a card near the top of Home, ?go=css straight into it (for the bio and posts), and its own home: countdown to the
+   student's own MPT date, today's CSS 20, the full 200-MCQ MPT mock, the real CSS papers, a drill per MPT subject,
+   the CSS subjects (Economics, IR, Political Science), the written-exam guide, the 12 groups and the viva.
+   No invented dates: the countdown is the date the student sets. */
+const CSS9 = () => COURSES.css;
+const cssPapers9 = () => (typeof PAPERS !== 'undefined' ? PAPERS : []).filter(p => /^CSS/.test(p.exam));
+const cssReal9 = () => cssPapers9().reduce((a, p) => a + p.qs.length, 0);
+const cssDate9 = () => S.cssDate || (S.course === 'css' ? S.examDate : '') || '';
+const cssMocks9 = () => (S.tests || []).filter(t => t.kind === 'mock' && (t.course === 'css' || /^CSS MPT/.test(t.title || '')));
+function cssBest9() { const m = cssMocks9().map(t => t.pct).filter(x => x != null); return m.length ? Math.max(...m) : null; }
+function cssDays9() { const d = cssDate9(); if (!d) return null; const n = Math.ceil((new Date(d + 'T09:00:00+05:00') - Date.now()) / 864e5); return n >= 0 ? n : null; }
+
+function cssCard9() {
+  const real = cssReal9(), days = cssDays9();
+  return '<div class="card css9 tap" data-go="css"><div class="row sp"><small class="k9">🏛️ ROAD TO CSS</small>' +
+    (days != null ? '<span class="pill9">' + days + ' days to MPT</span>' : '<span class="pill9">NEW</span>') + '</div>' +
+    '<div class="h2">Become a CSS officer</div><p class="small">The full CSS MPT pattern, ' + (real ? real + ' real CSS questions, ' : '') +
+    'the written exam, the 12 groups and the viva - in one place.</p><button class="btn gold big" data-go="css">Open Road to CSS →</button></div>';
+}
+
+V.css = () => {
+  const c = CSS9(), real = cssReal9(), days = cssDays9(), best = cssBest9(), done = S.papers || {};
+  const subj = c.split.filter(([s]) => SUBJ[s]).map(([s, n]) => [s, n]);
+  if (SUBJ.css && topicsOf('css').length) subj.push(['css', 0]);
+  const drill = subj.map(([s, n]) => '<div class="item tap" data-go="subject" data-arg="' + s + '"><span class="ic">' + (SUBJ_ICON[s] || '•') +
+    '</span><div class="grow"><b>' + esc(SUBJ[s].n) + '</b><small class="mute">' + (n ? n + ' MCQs in the MPT' : 'For the written papers') + '</small></div><span class="chev">›</span></div>').join('');
+  const papers = cssPapers9().sort((a, b) => a.n.localeCompare(b.n)).map(p => '<div class="item"><span class="ic">📜</span><div class="grow"><b>' + esc(p.exam + ' · ' + p.n) + '</b><small class="mute">' +
+    plural(p.qs.length, 'question') + (done[p.id] != null ? ' · best ' + done[p.id] + '%' : '') + '</small></div>' +
+    '<button class="btn sm" data-act="paperGo" data-arg="p|' + esc(p.id) + '">Practise</button><button class="btn sm gold" data-act="paperGo" data-arg="t|' + esc(p.id) + '">Timed</button></div>').join('');
+  return { title: 'Road to CSS', html:
+    '<div class="card css9 hero9"><small class="k9">🏛️ ROAD TO CSS</small><div class="h2">From the MPT to your first posting</div>' +
+    '<div class="stats9"><div><b>' + c.split.reduce((a, [, n]) => a + n, 0) + '</b><small>MPT MCQs</small></div><div><b>' + c.min + '</b><small>minutes</small></div><div><b>' + c.pass + '%</b><small>to qualify</small></div>' +
+    (real ? '<div><b>' + real + '</b><small>real CSS MCQs</small></div>' : '') + '</div></div>' +
+    '<div class="card"><div class="row sp"><div><small class="mute">YOUR MPT DATE</small><div class="h2">' + (days != null ? days + ' days left' : 'Not set') + '</div></div>' +
+    '<button class="btn sm" data-act="cssDate9">' + (cssDate9() ? 'Change' : 'Set the date') + '</button></div>' +
+    '<p class="small mute" style="margin:6px 0 0"><span>Use the date on your FPSC admission certificate.</span> ' + (best != null ? '<b>Your best MPT mock: ' + best + '%</b> <span>' + (best >= c.pass ? 'Above' : 'Below') + ' the ' + c.pass + '% line</span>' : '<span>Take one full mock to see where you stand.</span>') + '</p></div>' +
+    '<div class="grid2 css9b"><button class="btn gold big" data-act="css20">⚡ Today\'s CSS 20</button><button class="btn pri big" data-act="mockCourse" data-arg="css">⏱️ Full MPT mock' + lockTag('mock') + '</button></div>' +
+    (papers ? '<div class="sect">Real CSS papers</div><div class="card" style="padding:4px 14px">' + papers + '</div>' : '') +
+    '<div class="sect">Drill each MPT subject</div><div class="card" style="padding:4px 14px">' + drill + '</div>' +
+    '<div class="sect">The rest of the road</div><div class="card" style="padding:4px 14px">' +
+    '<div class="item tap" data-go="guide"><span class="ic">🧭</span><div class="grow"><b>CSS: the complete road</b><small class="mute">Written exam, pass marks, optionals, how to prepare</small></div><span class="chev">›</span></div>' +
+    '<div class="item tap" data-go="node" data-arg="css"><span class="ic">🎖️</span><div class="grow"><b>The 12 groups</b><small class="mute">PAS, Police, Foreign Service, Customs, IRS and more</small></div><span class="chev">›</span></div>' +
+    '<div class="item tap" data-go="interview"><span class="ic">🎙️</span><div class="grow"><b>Viva preparation</b><small class="mute">What the panel asks and listens for</small></div><span class="chev">›</span></div>' +
+    '<div class="item tap" data-act="cssTarget9"><span class="ic">🎯</span><div class="grow"><b>Make CSS my target</b><small class="mute">Home, the daily quiz and mocks follow the CSS pattern</small></div><span class="chev">›</span></div></div>' +
+    '<p class="small mute" style="padding:0 6px">Patterns can change: always check the latest FPSC notice.</p>' };
+};
+ACT.css20 = () => { const R = seeded('css20|' + today()); startQuiz({ title: 'Today\'s CSS 20', items: paper(scale(splitFor(CSS9()), 20), R), mode: 'practice', kind: 'practice' }); track('css20'); };
+ACT.cssDate9 = () => modal('<h2>When is your CSS MPT?</h2><p class="mute">The countdown follows it. Change it any time.</p><label class="f">MPT date<input type="date" class="inp" id="w_css9" value="' + esc(cssDate9()) + '"></label><button class="btn pri big" data-act="cssDateSave9">Save</button>');
+ACT.cssDateSave9 = () => { const d = ($id('w_css9') || {}).value; if (d) { S.cssDate = d; if (S.course === 'css') S.examDate = d; save(); } closeModal(); render(); };
+ACT.cssTarget9 = () => { S.course = 'css'; if (!S.job || (JOB[S.job] || {}).course !== 'css') S.job = 'pas'; if (S.cssDate && !S.examDate) S.examDate = S.cssDate; save(); track('css_target'); toast('CSS is your target now'); render(); };
+
+// Home: the CSS card right after "Your next step" (or after the hero)
+{ const _home9 = V.home; V.home = p => {
+  const r = _home9(p); if (!r || !r.html) return r;
+  const i = r.html.indexOf('class="card nx7"');
+  if (i >= 0) {
+    let depth = 0, j = r.html.lastIndexOf('<div', i);
+    const rx = /<div\b|<\/div>/g; rx.lastIndex = j;
+    for (let m; (m = rx.exec(r.html));) { depth += m[0] === '</div>' ? -1 : 1; if (!depth) { j = m.index + 6; break; } }
+    r.html = r.html.slice(0, j) + cssCard9() + r.html.slice(j);
+  } else r.html = r.html.replace('<!--/hero-->', '<!--/hero-->' + cssCard9());
+  return r;
+}; V.welcome = V.home; }
+DEEP_GO.push('css');
+// the Jobs tab and search lead here too
+{ const _ex9 = V.explore; V.explore = p => { const r = _ex9(p); if (r && r.html) r.html = cssCard9() + r.html; return r; }; }
+
+;
 /* src/app/ur.js */
 /* Urdu names (3.1). Job, category, test and stage names in Urdu, keyed by id so a new English wording never breaks
    them. Acronyms (FPSC, PPSC, BPS-11, MCQs) stay in English letters, the way the adverts print them. */
@@ -5807,6 +5888,33 @@ const UR_RX = [
   'One more test': 'ایک اور ٹیسٹ',
   'A streak freeze kept your streak alive. Answer a question today to keep it going.': 'اسٹریک فریز نے آپ کا سلسلہ بچا لیا۔ اسے جاری رکھنے کے لیے آج ایک سوال حل کریں۔',
   'You earned a streak freeze. It saves your streak if you miss one day.': 'آپ نے ایک اسٹریک فریز حاصل کر لیا۔ اگر ایک دن رہ جائے تو یہ آپ کا سلسلہ بچا لیتا ہے۔',
+}; Object.keys(add).forEach(k => { if (!(k in UR_TEXT)) UR_TEXT[k] = add[k]; }); })();
+/* 3.5: the Road to CSS corner (css.js). */
+(() => { const add = {
+  '🏛️ ROAD TO CSS': '🏛️ روڈ ٹو سی ایس ایس', 'NEW': 'نیا', '# days to MPT': 'ایم پی ٹی میں # دن',
+  'Become a CSS officer': 'سی ایس ایس افسر بنیں',
+  'The full CSS MPT pattern, # real CSS questions, the written exam, the # groups and the viva - in one place.': 'سی ایس ایس ایم پی ٹی کا پورا پیٹرن، #1 اصل سی ایس ایس سوال، تحریری امتحان، #2 گروپ اور انٹرویو - سب ایک جگہ۔',
+  'The full CSS MPT pattern, the written exam, the # groups and the viva - in one place.': 'سی ایس ایس ایم پی ٹی کا پورا پیٹرن، تحریری امتحان، # گروپ اور انٹرویو - سب ایک جگہ۔',
+  'Your best MPT mock: #%': 'آپ کا بہترین ایم پی ٹی موک: #%', 'Above the #% line': '#% کی حد سے اوپر', 'Below the #% line': '#% کی حد سے نیچے',
+  'Patterns can change: always check the latest FPSC notice.': 'پیٹرن بدل سکتا ہے: ہمیشہ ایف پی ایس سی کا تازہ نوٹس دیکھیں۔',
+  'Open Road to CSS →': 'روڈ ٹو سی ایس ایس کھولیں ←', 'Road to CSS': 'روڈ ٹو سی ایس ایس',
+  'From the MPT to your first posting': 'ایم پی ٹی سے پہلی پوسٹنگ تک',
+  'MPT MCQs': 'ایم پی ٹی سوال', 'minutes': 'منٹ', 'to qualify': 'پاس ہونے کے لیے', 'real CSS MCQs': 'اصل سی ایس ایس سوال',
+  'YOUR MPT DATE': 'آپ کی ایم پی ٹی کی تاریخ', '# days left': '# دن باقی', 'Not set': 'ابھی نہیں ڈالی',
+  'Change': 'بدلیں', 'Set the date': 'تاریخ ڈالیں',
+  'Use the date on your FPSC admission certificate.': 'اپنے ایف پی ایس سی ایڈمٹ کارڈ والی تاریخ ڈالیں۔',
+  'Take one full mock to see where you stand.': 'ایک مکمل موک دیں تاکہ پتا چلے آپ کہاں کھڑے ہیں۔',
+  '⚡ Today\'s CSS 20': '⚡ آج کے سی ایس ایس 20', '⏱️ Full MPT mock': '⏱️ مکمل ایم پی ٹی موک',
+  'Real CSS papers': 'اصل سی ایس ایس پیپر', 'Drill each MPT subject': 'ایم پی ٹی کا ہر مضمون',
+  '# MCQs in the MPT': 'ایم پی ٹی میں # سوال', 'For the written papers': 'تحریری پیپرز کے لیے',
+  'The rest of the road': 'باقی راستہ', 'CSS: the complete road': 'سی ایس ایس: پورا راستہ',
+  'Written exam, pass marks, optionals, how to prepare': 'تحریری امتحان، پاسنگ نمبر، اختیاری مضامین، تیاری کیسے کریں',
+  'The 12 groups': '12 گروپ', 'PAS, Police, Foreign Service, Customs, IRS and more': 'پی اے ایس، پولیس، فارن سروس، کسٹمز، آئی آر ایس اور مزید',
+  'Viva preparation': 'انٹرویو کی تیاری', 'What the panel asks and listens for': 'پینل کیا پوچھتا ہے اور کیا سننا چاہتا ہے',
+  'Make CSS my target': 'سی ایس ایس کو اپنا ہدف بنائیں',
+  'Home, the daily quiz and mocks follow the CSS pattern': 'ہوم، روزانہ کوئز اور موک سی ایس ایس کے پیٹرن پر ہوں گے',
+  'When is your CSS MPT?': 'آپ کا سی ایس ایس ایم پی ٹی کب ہے؟', 'The countdown follows it. Change it any time.': 'الٹی گنتی اسی کے مطابق چلے گی۔ جب چاہیں بدلیں۔',
+  'MPT date': 'ایم پی ٹی کی تاریخ', 'CSS is your target now': 'اب سی ایس ایس آپ کا ہدف ہے',
 }; Object.keys(add).forEach(k => { if (!(k in UR_TEXT)) UR_TEXT[k] = add[k]; }); })();
 
 ;

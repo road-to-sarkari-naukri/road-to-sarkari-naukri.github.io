@@ -586,6 +586,159 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
     if (document.readyState === 'complete') setTimeout(wait, 600); else window.addEventListener('load', function () { setTimeout(wait, 600); });
   }
 })();
+</script><script>/* The students' board + official adverts - one file shared by Road to Kakul, Road to MBBS and Road to Sarkari Naukri
+   (copy it to the other two repos when it changes). Configured by window.BOARD9 = { app, api(), pack, me(), setName(n),
+   tiers?, label? }. me() = { dev, name, tier, inst, n, ok } with n/ok = today's answered/correct.
+   - Each app's Home puts <div id="b9"></div> where the card goes; this file fills it (MutationObserver), so it needs
+     no hook into the app's own render.
+   - Today's numbers go to the backend with /hello (on open, every 10 min, and when the page is hidden). The board
+     itself (GET /board) is worked out once a night: yesterday's champions, the last 7 days, all time.
+   - Adverts come from the live pack (adverts.<app>, published by the studio from the official sites). Each shows
+     whether it is open (days left from its last date) or closed; closed ones fade, then go after 10 days. */
+(function () {
+  const C = () => window.BOARD9 || null;
+  const PKT = 5 * 3600e3, DAY = 864e5;
+  const pkDay = (t, back) => new Date((t || Date.now()) + PKT - (back || 0) * DAY).toISOString().slice(0, 10);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const num = n => Number(n || 0).toLocaleString('en-US');
+  const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  let B = null, P = null, tab = 'day', open = false, bAt = 0, pAt = 0;
+
+  const css = `.b9{margin:14px 0;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#0d1b2e,#14223a 60%,#1d1730);color:#eef3fb;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
+.b9 *{box-sizing:border-box}.b9 .h{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.b9 .h b{font-size:16px;letter-spacing:.3px}.b9 .live{font-size:11px;color:#ff6b6b;font-weight:700;white-space:nowrap}
+.b9 .live:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4f;margin-right:5px;animation:b9p 1.2s infinite}
+@keyframes b9p{50%{opacity:.25}}.b9 .race{margin:0 16px 10px;padding:10px 12px;border-radius:12px;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.35);font-size:13px;line-height:1.45}
+.b9 .race b{color:#ffd166}.b9 .tabs{display:flex;gap:6px;padding:0 16px 10px}.b9 .tabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#cdd6e6;font:inherit;font-size:12px;font-weight:700}
+.b9 .tabs button.on{background:#f5b70a;color:#1a1406;border-color:#f5b70a}.b9 ol{list-style:none;margin:0;padding:0 10px 6px}
+.b9 li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid rgba(255,255,255,.07)}.b9 li .r{width:26px;text-align:center;font-weight:800;color:#9fb0c9}
+.b9 li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.b9 li .s{text-align:right;font-size:12px;color:#9fb0c9;white-space:nowrap}.b9 li .s b{color:#fff;font-size:14px}
+.b9 li.me{background:rgba(245,183,10,.12);border-radius:10px}.b9 .t{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;background:linear-gradient(90deg,#f5b70a,#ffdd6e);color:#241a00;vertical-align:middle}
+.b9 .t.f{background:rgba(255,255,255,.12);color:#9fb0c9}.b9 .me9{margin:4px 16px 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;line-height:1.45}
+.b9 .row{display:flex;gap:8px;padding:0 16px 14px}.b9 .row button{flex:1;padding:10px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:13px}
+.b9 .go{background:#f5b70a;color:#1a1406}.b9 .gh{background:rgba(255,255,255,.1);color:#eef3fb}.b9 .ft{padding:0 16px 12px;font-size:11px;color:#8496b0}
+.a9{margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.06)}
+.a9 .h{padding:12px 14px 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;gap:8px}.a9 .h small{font-weight:600;opacity:.65;font-size:11px}
+.a9 .it{display:flex;gap:12px;padding:10px 14px;border-top:1px solid rgba(127,127,127,.18);color:inherit;text-decoration:none}
+.a9 .it img{width:72px;height:96px;object-fit:cover;border-radius:8px;flex:none;background:#ccc}.a9 .it div{flex:1;min-width:0;font-size:13px;line-height:1.4}
+.a9 .it b{display:block;font-size:14px}.a9 .st{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800}
+.a9 .op{background:#16a34a;color:#fff}.a9 .ur{background:#e5484d;color:#fff;animation:b9p 1.4s infinite}.a9 .cl{background:#888;color:#fff}.a9 .it.x{opacity:.5}
+.a9 .ft{padding:6px 14px 12px;font-size:11px;opacity:.65}`;
+
+  function style() { if (document.getElementById('b9css')) return; const s = document.createElement('style'); s.id = 'b9css'; s.textContent = css; document.head.appendChild(s); }
+  const api = () => { const c = C(); const a = c && (typeof c.api === 'function' ? c.api() : c.api); return a ? String(a).replace(/\/+$/, '') : ''; };
+
+  /* today's numbers go out with /hello */
+  let sentAt = 0, sentN = -1;
+  function send(beacon) {
+    const c = C(), a = api(); if (!c || !a) return;
+    let m; try { m = c.me() || {}; } catch (e) { return; }
+    if (!m.dev || !(m.n > 0) || m.n === sentN) return;
+    const body = JSON.stringify({ app: c.app, dev: m.dev, tier: m.tier || 0, inst: m.inst ? 1 : 0, n: m.n, ok: m.ok || 0, name: m.name || '' });
+    sentN = m.n; sentAt = Date.now();
+    if (beacon && navigator.sendBeacon) { try { navigator.sendBeacon(a + '/hello', body); return; } catch (e) { } }
+    fetch(a + '/hello', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => { sentN = -1; });
+  }
+
+  function load() {
+    const c = C(), a = api(); if (!c) return;
+    const kb = 'b9_board_' + c.app, kp = 'b9_ads_' + c.app;
+    if (!B) B = ls.get(kb); if (!P) P = ls.get(kp);
+    if (a && Date.now() - bAt > 20 * 60e3 && (!B || B.updated !== pkDay() || Date.now() - bAt > 3600e3)) {
+      bAt = Date.now();
+      let dev = ''; try { dev = (c.me() || {}).dev || ''; } catch (e) { }
+      fetch(a + '/board?app=' + c.app + '&dev=' + encodeURIComponent(dev)).then(r => r.json()).then(o => { if (o && o.ok) { B = o; ls.set(kb, o); fill(); } }).catch(() => { });
+    }
+    if (c.pack && Date.now() - pAt > 30 * 60e3) {
+      pAt = Date.now();
+      fetch(c.pack + '?t=' + Math.floor(Date.now() / 600e3), { cache: 'no-store' }).then(r => r.json()).then(p => {
+        P = { items: ((p && p.adverts) || {})[c.app] || [], at: (p && p.adverts_at) || '' }; ls.set(kp, P); fill();
+      }).catch(() => { });
+    }
+  }
+
+  const TIERS = ['', 'PRO', 'PRO', 'PRO', 'PREMIUM'];
+  const badge = t => { const c = C(); const n = ((c && c.tiers) || TIERS)[t || 0]; return n ? '<span class="t">' + esc(n) + '</span>' : ''; };
+  function left() { const t = Date.now() + PKT, end = Math.ceil(t / DAY) * DAY, m = Math.max(1, Math.round((end - t) / 60e3)); return (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm'; }
+
+  function boardHtml() {
+    const c = C(); let me = {}; try { me = c.me() || {}; } catch (e) { }
+    const top = (B && B.top) || {}, list = top[tab] || [], M = (B && B.me && B.me[tab]) || {};
+    const tot = (B && B.totals) || {}, d = tot.day || {}, w = tot.week || {};
+    const lab = { day: "Yesterday's best", week: 'This week', all: 'All time' };
+    const nToday = me.n || 0, tenth = (top.day || [])[Math.min(9, (top.day || []).length - 1)];
+    let race = '';
+    if (tenth && tenth.n) {
+      const need = Math.max(0, tenth.n - nToday + 1);
+      race = need > 0 ? 'Yesterday\'s <b>#' + Math.min(10, top.day.length) + '</b> answered <b>' + num(tenth.n) + '</b>. You have <b>' + num(nToday) + '</b> today — <b>' + num(need) + ' more</b> to enter tomorrow\'s top ' + Math.min(10, top.day.length) + '.'
+        : '🔥 You are on pace for tomorrow\'s top 10 with <b>' + num(nToday) + '</b> answers. Keep going.';
+    } else race = 'The first board is being made. Answer questions today — <b>tomorrow your name can be on top</b>.';
+    race += ' Today\'s race closes in <b>' + left() + '</b>.';
+    const rows = list.slice(0, open ? 20 : 5).map((x, i) => '<li' + (M.rank === i + 1 ? ' class="me"' : '') + '><span class="r">' + (['🥇', '🥈', '🥉'][i] || i + 1) + '</span><span class="n">' + esc(x.name) + badge(x.tier) +
+      '</span><span class="s"><b>' + num(x.ok) + '</b> correct<br>' + num(x.n) + ' done · ' + x.acc + '%' + (tab !== 'day' && x.days ? ' · ' + x.days + 'd' : '') + '</span></li>').join('');
+    const mine = M.rank ? 'You are <b>#' + M.rank + '</b> of ' + num(M.of) + ' (' + lab[tab].toLowerCase() + ') — ahead of <b>' + M.ahead + '%</b> of students.'
+      : (M.of ? num(M.of) + ' students are on this board. You are not on it yet — answer today and you will be tomorrow.' : '');
+    const defName = !me.name || /^(student|aspirant)$/i.test(me.name);
+    return '<div class="h"><b>🏆 Students\' board</b><span class="live">' + num(d.phones || 0) + ' studied yesterday</span></div>' +
+      '<div class="race">' + race + '</div>' +
+      '<div class="tabs">' + ['day', 'week', 'all'].map(k => '<button data-b9t="' + k + '"' + (k === tab ? ' class="on"' : '') + '>' + lab[k] + '</button>').join('') + '</div>' +
+      (rows ? '<ol>' + rows + '</ol>' : '<div class="me9">No one is on this board yet. Be the first.</div>') +
+      (mine ? '<div class="me9">' + mine + (w.phones ? '<br>This week: ' + num(w.phones) + ' students, ' + num(w.answers) + ' answers, ' + num(w.pro || 0) + ' with a pass.' : '') + '</div>' : '') +
+      '<div class="row">' + (list.length > 5 ? '<button class="gh" data-b9="more">' + (open ? 'Show less' : 'See top 20') + '</button>' : '') +
+      '<button class="' + (defName ? 'go' : 'gh') + '" data-b9="name">' + (defName ? 'Put my name on the board' : 'My name: ' + esc(me.name)) + '</button></div>' +
+      '<div class="ft">Updated every night at 12. Ranked by correct answers. Today you: ' + num(nToday) + ' answered, ' + num(me.ok || 0) + ' correct.</div>';
+  }
+
+  function adsHtml() {
+    const items = (P && P.items) || []; if (!items.length) return '';
+    const today = pkDay(), dd = s => Math.round((Date.parse(s) - Date.parse(today)) / DAY);
+    const fmt = s => { try { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return s; } };
+    const shown = items.map(x => Object.assign({}, x, { d: x.last ? dd(x.last) : null })).filter(x => x.d == null || x.d >= -10)
+      .sort((a, b) => (a.d == null ? 999 : a.d < 0 ? 1000 - a.d : a.d) - (b.d == null ? 999 : b.d < 0 ? 1000 - b.d : b.d));
+    if (!shown.length) return '';
+    const open = shown.filter(x => x.d == null || x.d >= 0).length;
+    return '<div class="h"><span>📢 Official adverts' + (open ? ' · ' + open + ' open' : '') + '</span><small>' + (P.at ? 'checked ' + esc(fmt(String(P.at).slice(0, 10))) : '') + '</small></div>' +
+      shown.slice(0, 6).map(x => {
+        const st = x.d == null ? '<span class="st op">Open · check the last date</span>' : x.d < 0 ? '<span class="st cl">Closed on ' + esc(fmt(x.last)) + '</span>'
+          : x.d <= 7 ? '<span class="st ur">⏳ ' + (x.d === 0 ? 'Last day today' : x.d + ' day' + (x.d > 1 ? 's' : '') + ' left') + '</span>' : '<span class="st op">Open · ' + x.d + ' days left</span>';
+        return '<a class="it' + (x.d != null && x.d < 0 ? ' x' : '') + '" href="' + esc(x.img || x.url || '#') + '" target="_blank" rel="noopener">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') +
+          '<div><b>' + esc(x.t) + '</b>' + esc([x.org, x.posts].filter(Boolean).join(' · ')) + (x.last ? '<br>Last date: ' + esc(fmt(x.last)) : '') + '<br>' + st + '</div></a>';
+      }).join('') + '<div class="ft">Pictures of the official adverts, from the official websites. Always apply on the official site.</div>';
+  }
+
+  function fill() {
+    const el = document.getElementById('b9'); if (!el || !C()) return;
+    style();
+    const a = adsHtml();
+    el.innerHTML = (a ? '<div class="a9">' + a + '</div>' : '') + '<div class="b9">' + boardHtml() + '</div>';
+    el.dataset.f = '1';
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('[data-b9t],[data-b9]'); if (!t || !t.closest('#b9')) return;
+    e.preventDefault(); e.stopPropagation();
+    if (t.dataset.b9t) { tab = t.dataset.b9t; fill(); return; }
+    if (t.dataset.b9 === 'more') { open = !open; fill(); return; }
+    if (t.dataset.b9 === 'name') {
+      const c = C(); let me = {}; try { me = c.me() || {}; } catch (e2) { }
+      const n = window.prompt('Your name on the students\' board (first name is enough):', /^(student|aspirant)$/i.test(me.name || '') ? '' : me.name || '');
+      if (n == null) return;
+      const v = n.replace(/[<>&"'`\\/@]/g, '').replace(/\d{5,}/g, '').trim().slice(0, 20);
+      if (v && c.setName) { c.setName(v); sentN = -1; send(); fill(); }
+    }
+  }, true);
+
+  function watch() {
+    const el = document.getElementById('b9');
+    if (el && !el.dataset.f) { fill(); load(); }
+  }
+  new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => { send(); load(); watch(); }, 4000);
+  setInterval(() => { send(); const el = document.getElementById('b9'); if (el && !document.hidden) { load(); fill(); } }, 10 * 60e3);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) send(true); else setTimeout(() => { load(); watch(); }, 1500); });
+  window.board9Fill = fill;
+})();
 </script>
 <script>"use strict";
 /* src/data/subjects.js */
@@ -6383,7 +6536,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.6.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.7.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -8461,6 +8614,21 @@ V.cssres = () => {
   return r;
 }; }
 DEEP_GO.push('cssnotes', 'cssopt', 'cssres');
+
+;
+/* src/app/board9.js */
+/* the students' board + official adverts on Home (src/web/board.js, shared with Road to Kakul and Road to MBBS) */
+window.BOARD9 = {
+  app: APP.key, pack: APP.packUrl, api: () => (apiOn() ? CFG.api : ''),
+  me: () => { const d = S.days[today()] || {}; return { dev: S.dev, name: S.name || '', tier: payActive() ? tierNow() : 0, inst: isInstalled() ? 1 : 0, n: d.q || 0, ok: d.c || 0 }; },
+  setName: n => { S.name = n; saveNow(); }
+};
+{ const _home9 = V.home; V.home = p => {
+  const r = _home9(p); if (!r || !r.html) return r;
+  const k = r.html.indexOf('<div id="live"');
+  r.html = k >= 0 ? r.html.slice(0, k) + '<div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="b9"></div>';
+  return r;
+}; }
 
 ;
 /* src/app/ur.js */

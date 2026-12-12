@@ -429,7 +429,7 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
 </head>
 <body>
 <div id="app"><div style="display:grid;place-items:center;height:80vh;color:#0b6b43;font:600 16px system-ui">Road to Sarkari Naukri…</div></div>
-<noscript>Please turn on JavaScript to use Road to Sarkari Naukri.</noscript>
+<noscript>Please turn on JavaScript to use Road to Sarkari Naukri. Guides without the app: <a href="jobs/">government jobs</a> · <a href="tests/">test patterns</a> · <a href="notes/">notes</a></noscript>
 <script>window.GATE = { name: 'Road to Sarkari Naukri', accent: '#f2c55c', icon: 'icon.svg', sw: true,
   idle: function () { return window.srkIdle ? window.srkIdle() : true; }, save: function () { if (window.srkSave) window.srkSave(); },
   installWhen: function () { return (window.srkAnswered ? window.srkAnswered() >= 5 : false) || (window.srkPaid && window.srkPaid()); } };</script>
@@ -6536,7 +6536,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.7.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.8.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

@@ -591,8 +591,12 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
    tiers?, label? }. me() = { dev, name, tier, inst, n, ok } with n/ok = today's answered/correct.
    - Each app's Home puts <div id="b9"></div> where the card goes; this file fills it (MutationObserver), so it needs
      no hook into the app's own render.
-   - Today's numbers go to the backend with /hello (on open, every 10 min, and when the page is hidden). The board
-     itself (GET /board) is worked out once a night: yesterday's champions, the last 7 days, all time.
+   - Live (v2, backend 12.74): today's numbers go to the backend with /hello a few seconds after they change (at most
+     every 15 s, and when the page is hidden), and the board (GET /board) is fetched every 20 s while it is on screen
+     (every minute after 10 quiet minutes). The backend adds today's answers within ~15 s; the student's own row moves
+     at once on their phone. Tabs: Today (live), This week (rolling, today included), All time. An older backend (no
+     `live`) still works: the first tab is then yesterday's best, as before.
+   - Colours come from the app's own theme (--card, --fg/--ink, --mute, --line, --ac, --gold), light or dark.
    - Adverts come from the live pack (adverts.<app>, published by the studio from the official sites). Each shows
      whether it is open (days left from its last date) or closed; closed ones fade, then go after 10 days. */
 (function () {
@@ -603,52 +607,61 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
   const num = n => Number(n || 0).toLocaleString('en-US');
   const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  let B = null, P = null, tab = 'day', open = false, bAt = 0, pAt = 0;
+  let B = null, P = null, tab = 'today', open = false, bAt = 0, pAt = 0;
 
-  const css = `.b9{margin:14px 0;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#0d1b2e,#14223a 60%,#1d1730);color:#eef3fb;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
+  const css = `.b9{--b9fg:var(--fg,var(--ink,#1b2420));--b9mu:var(--mute,#6b7a72);--b9ln:var(--line,rgba(127,127,127,.18));--b9ac:var(--ac,#2a9d5c);--b9ac2:var(--ac2,var(--ac,#2a9d5c));--b9tint:var(--acx,var(--acs,rgba(127,127,127,.12)));--b9gold:var(--gold,#c99a2e);--b9ok:var(--green,var(--good,var(--ac,#2a9d5c)));
+margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,#fff);color:var(--b9fg);border:1px solid var(--b9ln);box-shadow:var(--sh,0 4px 14px rgba(0,0,0,.08));font-size:14px}
 .b9 *{box-sizing:border-box}.b9 .h{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.b9 .h b{font-size:16px;letter-spacing:.3px}.b9 .live{font-size:11px;color:#ff6b6b;font-weight:700;white-space:nowrap}
-.b9 .live:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4d4f;margin-right:5px;animation:b9p 1.2s infinite}
-@keyframes b9p{50%{opacity:.25}}.b9 .race{margin:0 16px 10px;padding:10px 12px;border-radius:12px;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.35);font-size:13px;line-height:1.45}
-.b9 .race b{color:#ffd166}.b9 .tabs{display:flex;gap:6px;padding:0 16px 10px}.b9 .tabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#cdd6e6;font:inherit;font-size:12px;font-weight:700}
-.b9 .tabs button.on{background:#f5b70a;color:#1a1406;border-color:#f5b70a}.b9 ol{list-style:none;margin:0;padding:0 10px 6px}
-.b9 li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid rgba(255,255,255,.07)}.b9 li .r{width:26px;text-align:center;font-weight:800;color:#9fb0c9}
-.b9 li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.b9 li .s{text-align:right;font-size:12px;color:#9fb0c9;white-space:nowrap}.b9 li .s b{color:#fff;font-size:14px}
-.b9 li.me{background:rgba(245,183,10,.12);border-radius:10px}.b9 .t{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;background:linear-gradient(90deg,#f5b70a,#ffdd6e);color:#241a00;vertical-align:middle}
-.b9 .t.f{background:rgba(255,255,255,.12);color:#9fb0c9}.b9 .me9{margin:4px 16px 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;line-height:1.45}
-.b9 .row{display:flex;gap:8px;padding:0 16px 14px}.b9 .row button{flex:1;padding:10px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:13px}
-.b9 .go{background:#f5b70a;color:#1a1406}.b9 .gh{background:rgba(255,255,255,.1);color:#eef3fb}.b9 .ft{padding:0 16px 12px;font-size:11px;color:#8496b0}
-.a9{margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.06)}
-.a9 .h{padding:12px 14px 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;gap:8px}.a9 .h small{font-weight:600;opacity:.65;font-size:11px}
-.a9 .it{display:flex;gap:12px;padding:10px 14px;border-top:1px solid rgba(127,127,127,.18);color:inherit;text-decoration:none}
-.a9 .it img{width:72px;height:96px;object-fit:cover;border-radius:8px;flex:none;background:#ccc}.a9 .it div{flex:1;min-width:0;font-size:13px;line-height:1.4}
+.b9 .h b{font-size:16px;letter-spacing:.2px}.b9 .live{font-size:11px;color:var(--b9mu);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.b9 .live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b9ok);box-shadow:0 0 0 0 var(--b9ok);animation:b9p 1.6s infinite}.b9 .live.off i{animation:none;background:var(--b9mu)}
+@keyframes b9p{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+.b9 .race{margin:0 16px 10px;padding:10px 12px;border-radius:12px;background:var(--b9tint);border-left:3px solid var(--b9ac);font-size:13px;line-height:1.45}
+.b9 .race b{color:var(--b9ac2)}.b9 .tabs{display:flex;gap:6px;padding:0 16px 10px}.b9 .tabs button{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--b9ln);background:transparent;color:var(--b9mu);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.b9 .tabs button.on{background:var(--b9tint);color:var(--b9ac2);border-color:var(--b9ac)}.b9 .champ{padding:0 16px 8px;font-size:12px;color:var(--b9mu)}.b9 .champ b{color:var(--b9fg)}
+.b9 ol{list-style:none;margin:0;padding:0 10px 6px}
+.b9 li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid var(--b9ln);transition:background .4s}.b9 li .r{width:26px;text-align:center;font-weight:800;color:var(--b9mu)}
+.b9 li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.b9 li .s{text-align:right;font-size:12px;color:var(--b9mu);white-space:nowrap}.b9 li .s b{color:var(--b9fg);font-size:14px}
+.b9 li.me{background:var(--b9tint);border-radius:10px;border-top-color:transparent}.b9 li.up{animation:b9u 1.2s}@keyframes b9u{0%{background:var(--b9tint)}100%{background:transparent}}
+.b9 .t{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800;background:var(--b9gold);color:#1a1406;vertical-align:middle}
+.b9 .me9{margin:4px 16px 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--b9ln);font-size:13px;line-height:1.45}
+.b9 .row{display:flex;gap:8px;padding:0 16px 14px}.b9 .row button{flex:1;padding:10px;border-radius:12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.b9 .go{background:var(--b9ac);color:#fff;border:0}.b9 .gh{background:transparent;color:var(--b9fg);border:1px solid var(--b9ln)}.b9 .ft{padding:0 16px 12px;font-size:11px;color:var(--b9mu)}
+.a9{margin:14px 0;border-radius:var(--r,18px);overflow:hidden;border:1px solid var(--line,rgba(127,127,127,.25));background:var(--card,rgba(127,127,127,.06));color:var(--fg,var(--ink,inherit))}
+.a9 .h{padding:12px 14px 6px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;gap:8px}.a9 .h small{font-weight:600;color:var(--mute,inherit);font-size:11px}
+.a9 .it{display:flex;gap:12px;padding:10px 14px;border-top:1px solid var(--line,rgba(127,127,127,.18));color:inherit;text-decoration:none}
+.a9 .it img{width:72px;height:96px;object-fit:cover;border-radius:8px;flex:none;background:rgba(127,127,127,.2)}.a9 .it div{flex:1;min-width:0;font-size:13px;line-height:1.4}
 .a9 .it b{display:block;font-size:14px}.a9 .st{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800}
-.a9 .op{background:#16a34a;color:#fff}.a9 .ur{background:#e5484d;color:#fff;animation:b9p 1.4s infinite}.a9 .cl{background:#888;color:#fff}.a9 .it.x{opacity:.5}
-.a9 .ft{padding:6px 14px 12px;font-size:11px;opacity:.65}`;
+.a9 .op{background:var(--green,var(--good,#16a34a));color:#fff}.a9 .ur{background:var(--red,var(--bad,#e5484d));color:#fff;animation:b9p 1.6s infinite}.a9 .cl{background:#888;color:#fff}.a9 .it.x{opacity:.5}
+.a9 .ft{padding:6px 14px 12px;font-size:11px;color:var(--mute,inherit)}`;
 
   function style() { if (document.getElementById('b9css')) return; const s = document.createElement('style'); s.id = 'b9css'; s.textContent = css; document.head.appendChild(s); }
   const api = () => { const c = C(); const a = c && (typeof c.api === 'function' ? c.api() : c.api); return a ? String(a).replace(/\/+$/, '') : ''; };
 
-  /* today's numbers go out with /hello */
-  let sentAt = 0, sentN = -1;
+  /* today's numbers go out with /hello: a few seconds after they change, at most every 15 s */
+  let sentAt = 0, sentN = -1, changedAt = 0;
   function send(beacon) {
     const c = C(), a = api(); if (!c || !a) return;
     let m; try { m = c.me() || {}; } catch (e) { return; }
     if (!m.dev || !(m.n > 0) || m.n === sentN) return;
+    if (!beacon && Date.now() - sentAt < 15e3) return;
     const body = JSON.stringify({ app: c.app, dev: m.dev, tier: m.tier || 0, inst: m.inst ? 1 : 0, n: m.n, ok: m.ok || 0, name: m.name || '' });
     sentN = m.n; sentAt = Date.now();
     if (beacon && navigator.sendBeacon) { try { navigator.sendBeacon(a + '/hello', body); return; } catch (e) { } }
-    fetch(a + '/hello', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => { sentN = -1; });
+    fetch(a + '/hello', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true })
+      .then(() => { if (onScreen()) setTimeout(() => load(true), 16e3); }).catch(() => { sentN = -1; });
   }
+  const onScreen = () => !document.hidden && !!document.getElementById('b9');
 
-  function load() {
+  function load(force) {
     const c = C(), a = api(); if (!c) return;
     const kb = 'b9_board_' + c.app, kp = 'b9_ads_' + c.app;
     if (!B) B = ls.get(kb); if (!P) P = ls.get(kp);
-    if (a && Date.now() - bAt > 20 * 60e3 && (!B || B.updated !== pkDay() || Date.now() - bAt > 3600e3)) {
+    const quiet = Date.now() - changedAt > 10 * 60e3, every = quiet ? 60e3 : 20e3;
+    if (a && (force || Date.now() - bAt > every - 500)) {
       bAt = Date.now();
       let dev = ''; try { dev = (c.me() || {}).dev || ''; } catch (e) { }
-      fetch(a + '/board?app=' + c.app + '&dev=' + encodeURIComponent(dev)).then(r => r.json()).then(o => { if (o && o.ok) { B = o; ls.set(kb, o); fill(); } }).catch(() => { });
+      fetch(a + '/board?app=' + c.app + '&dev=' + encodeURIComponent(dev), { cache: 'no-store' }).then(r => r.json()).then(o => {
+        if (o && o.ok) { B = o; B.got = Date.now(); ls.set(kb, o); fill(); } }).catch(() => { });
     }
     if (c.pack && Date.now() - pAt > 30 * 60e3) {
       pAt = Date.now();
@@ -662,32 +675,65 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
   const badge = t => { const c = C(); const n = ((c && c.tiers) || TIERS)[t || 0]; return n ? '<span class="t">' + esc(n) + '</span>' : ''; };
   function left() { const t = Date.now() + PKT, end = Math.ceil(t / DAY) * DAY, m = Math.max(1, Math.round((end - t) / 60e3)); return (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm'; }
 
+  const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 10 ? 'just now' : s < 60 ? s + ' s ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : 'a while ago'; };
+  // today's list with this phone's own latest numbers in it, so a student sees their row move at once
+  function todayList(me) {
+    const L = ((B && B.top && B.top.today) || []).map(x => Object.assign({}, x)), M = (B && B.me && B.me.today) || {};
+    if (!(me.ok > 0 || me.n > 0)) return { list: L, rank: M.rank || 0, of: M.of || L.length };
+    let i = M.rank ? M.rank - 1 : -1;
+    const row = { name: me.name && !/^(student|aspirant)$/i.test(me.name) ? me.name : (i >= 0 && L[i] ? L[i].name : 'You'), tier: me.tier || 0, mine: 1 };
+    row.n = Math.max(me.n || 0, (i >= 0 && L[i] && L[i].n) || M.n || 0); row.ok = Math.max(me.ok || 0, (i >= 0 && L[i] && L[i].ok) || M.ok || 0);
+    row.acc = row.n ? Math.round(row.ok / row.n * 100) : 0;
+    if (i >= 0 && i < L.length) L.splice(i, 1);
+    let at = L.findIndex(x => x.ok < row.ok || (x.ok === row.ok && x.n < row.n)); if (at < 0) at = L.length;
+    const inTop = at < 20 || L.length < 20, of = Math.max(M.of || 0, L.length + (M.rank ? 0 : 1));
+    let rank = at + 1;
+    if (!inTop) rank = Math.max(at + 1, M.rank || at + 1);
+    if (inTop) L.splice(at, 0, row);
+    return { list: L.slice(0, 20), rank, of };
+  }
+
   function boardHtml() {
     const c = C(); let me = {}; try { me = c.me() || {}; } catch (e) { }
-    const top = (B && B.top) || {}, list = top[tab] || [], M = (B && B.me && B.me[tab]) || {};
-    const tot = (B && B.totals) || {}, d = tot.day || {}, w = tot.week || {};
-    const lab = { day: "Yesterday's best", week: 'This week', all: 'All time' };
-    const nToday = me.n || 0, tenth = (top.day || [])[Math.min(9, (top.day || []).length - 1)];
+    const live = !!(B && B.live && B.top && B.top.today);
+    const keys = live ? ['today', 'week', 'all'] : ['day', 'week', 'all'];
+    if (!keys.includes(tab)) tab = keys[0];
+    const lab = { today: 'Today · live', day: "Yesterday's best", week: 'This week', all: 'All time' };
+    const top = (B && B.top) || {}, tot = (B && B.totals) || {};
+    let list, rank, of;
+    if (tab === 'today') ({ list, rank, of } = todayList(me));
+    else { list = top[tab] || []; const M = (B && B.me && B.me[tab]) || {}; rank = M.rank || 0; of = M.of || 0; }
+    const nToday = me.n || 0, okToday = me.ok || 0;
     let race = '';
-    if (tenth && tenth.n) {
-      const need = Math.max(0, tenth.n - nToday + 1);
-      race = need > 0 ? 'Yesterday\'s <b>#' + Math.min(10, top.day.length) + '</b> answered <b>' + num(tenth.n) + '</b>. You have <b>' + num(nToday) + '</b> today — <b>' + num(need) + ' more</b> to enter tomorrow\'s top ' + Math.min(10, top.day.length) + '.'
-        : '🔥 You are on pace for tomorrow\'s top 10 with <b>' + num(nToday) + '</b> answers. Keep going.';
-    } else race = 'The first board is being made. Answer questions today — <b>tomorrow your name can be on top</b>.';
-    race += ' Today\'s race closes in <b>' + left() + '</b>.';
-    const rows = list.slice(0, open ? 20 : 5).map((x, i) => '<li' + (M.rank === i + 1 ? ' class="me"' : '') + '><span class="r">' + (['🥇', '🥈', '🥉'][i] || i + 1) + '</span><span class="n">' + esc(x.name) + badge(x.tier) +
-      '</span><span class="s"><b>' + num(x.ok) + '</b> correct<br>' + num(x.n) + ' done · ' + x.acc + '%' + (tab !== 'day' && x.days ? ' · ' + x.days + 'd' : '') + '</span></li>').join('');
-    const mine = M.rank ? 'You are <b>#' + M.rank + '</b> of ' + num(M.of) + ' (' + lab[tab].toLowerCase() + ') — ahead of <b>' + M.ahead + '%</b> of students.'
-      : (M.of ? num(M.of) + ' students are on this board. You are not on it yet — answer today and you will be tomorrow.' : '');
+    if (live) {
+      const T = todayList(me), L = T.list;
+      if (T.rank === 1 && okToday > 0) race = '🔥 <b>You lead today</b> with ' + num(okToday) + ' correct. Others can pass you any minute — keep going.';
+      else if (T.rank > 1 && T.rank <= 10 && L[T.rank - 2]) { const need = Math.max(1, L[T.rank - 2].ok - okToday + 1); race = 'You are <b>#' + T.rank + '</b> today. <b>' + num(need) + ' more correct</b> to pass ' + esc(L[T.rank - 2].name) + '.'; }
+      else if (L.length >= 10) { const need = Math.max(1, L[9].ok - okToday + 1); race = '#10 today has <b>' + num(L[9].ok) + '</b> correct. <b>' + num(need) + ' more correct</b> put you in today\'s top 10.'; }
+      else race = 'Only <b>' + num(L.length) + '</b> on today\'s board so far. Answer now — <b>your name shows within seconds</b>.';
+      race += ' Today\'s race ends in <b>' + left() + '</b>.';
+    } else {
+      const tenth = (top.day || [])[Math.min(9, (top.day || []).length - 1)];
+      if (tenth && tenth.ok) { const need = Math.max(0, tenth.ok - okToday + 1); race = need > 0 ? 'Yesterday\'s <b>#' + Math.min(10, top.day.length) + '</b> got <b>' + num(tenth.ok) + '</b> correct. You have <b>' + num(okToday) + '</b> today — <b>' + num(need) + ' more</b> for the top ' + Math.min(10, top.day.length) + '.' : '🔥 You are on pace for the top 10 with <b>' + num(okToday) + '</b> correct today.'; }
+      else race = 'Answer questions today — <b>your name can be on top</b>.';
+    }
+    const rows = list.slice(0, open ? 20 : 5).map((x, i) => '<li class="' + ((x.mine || rank === i + 1) ? 'me' : '') + '"><span class="r">' + (['🥇', '🥈', '🥉'][i] || i + 1) + '</span><span class="n">' + esc(x.name) + badge(x.tier) +
+      '</span><span class="s"><b>' + num(x.ok) + '</b> correct<br>' + num(x.n) + ' done · ' + (x.acc != null ? x.acc : (x.n ? Math.round(x.ok / x.n * 100) : 0)) + '%' + (tab !== 'day' && tab !== 'today' && x.days ? ' · ' + x.days + 'd' : '') + '</span></li>').join('');
+    const word = { today: 'today', day: "yesterday's best", week: 'this week', all: 'all time' }[tab];
+    const mine = rank ? 'You are <b>#' + num(rank) + '</b> of ' + num(of) + ' (' + word + ')' + (of > 1 ? ' — ahead of <b>' + Math.round((of - rank) / (of - 1) * 100) + '%</b> of students.' : '.')
+      : (of ? num(of) + ' students are on this board. ' + (tab === 'today' ? 'Answer one question and you are on it.' : 'Answer today to get on it.') : '');
+    const champ = live && tab === 'today' && top.day && top.day[0] ? '<div class="champ">Yesterday\'s champion: <b>' + esc(top.day[0].name) + '</b> · ' + num(top.day[0].ok) + ' correct</div>' : '';
     const defName = !me.name || /^(student|aspirant)$/i.test(me.name);
-    return '<div class="h"><b>🏆 Students\' board</b><span class="live">' + num(d.phones || 0) + ' studied yesterday</span></div>' +
+    const head = live ? '<span class="live"><i></i>LIVE · ' + num(Math.max((tot.today || {}).phones || 0, list.length)) + ' studying today</span>'
+      : '<span class="live off"><i></i>' + num((tot.day || {}).phones || 0) + ' studied yesterday</span>';
+    return '<div class="h"><b>🏆 Students\' board</b>' + head + '</div>' +
       '<div class="race">' + race + '</div>' +
-      '<div class="tabs">' + ['day', 'week', 'all'].map(k => '<button data-b9t="' + k + '"' + (k === tab ? ' class="on"' : '') + '>' + lab[k] + '</button>').join('') + '</div>' +
+      '<div class="tabs">' + keys.map(k => '<button data-b9t="' + k + '"' + (k === tab ? ' class="on"' : '') + '>' + lab[k] + '</button>').join('') + '</div>' + champ +
       (rows ? '<ol>' + rows + '</ol>' : '<div class="me9">No one is on this board yet. Be the first.</div>') +
-      (mine ? '<div class="me9">' + mine + (w.phones ? '<br>This week: ' + num(w.phones) + ' students, ' + num(w.answers) + ' answers, ' + num(w.pro || 0) + ' with a pass.' : '') + '</div>' : '') +
+      (mine ? '<div class="me9">' + mine + (tab === 'week' && (tot.week || {}).phones ? '<br>This week: ' + num(tot.week.phones) + ' students, ' + num(tot.week.answers) + ' answers, ' + num(tot.week.pro || 0) + ' with a pass.' : '') + '</div>' : '') +
       '<div class="row">' + (list.length > 5 ? '<button class="gh" data-b9="more">' + (open ? 'Show less' : 'See top 20') + '</button>' : '') +
       '<button class="' + (defName ? 'go' : 'gh') + '" data-b9="name">' + (defName ? 'Put my name on the board' : 'My name: ' + esc(me.name)) + '</button></div>' +
-      '<div class="ft">Updated every night at 12. Ranked by correct answers. Today you: ' + num(nToday) + ' answered, ' + num(me.ok || 0) + ' correct.</div>';
+      '<div class="ft">' + (live ? 'Live · updated ' + ago((B && B.got) || Date.now()) + ' · ranked by correct answers.' : 'Ranked by correct answers.') + ' Today you: ' + num(nToday) + ' answered, ' + num(okToday) + ' correct.</div>';
   }
 
   function adsHtml() {
@@ -731,12 +777,21 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
 
   function watch() {
     const el = document.getElementById('b9');
-    if (el && !el.dataset.f) { fill(); load(); }
+    if (el && !el.dataset.f) { fill(); load(true); }
   }
   new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(() => { send(); load(); watch(); }, 4000);
-  setInterval(() => { send(); const el = document.getElementById('b9'); if (el && !document.hidden) { load(); fill(); } }, 10 * 60e3);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) send(true); else setTimeout(() => { load(); watch(); }, 1500); });
+  setTimeout(() => { send(); load(true); watch(); }, 3000);
+  // every 4 s: note a new answer, send it when due, refresh the board when due, and redraw this phone's own row
+  let lastN = -1;
+  setInterval(() => {
+    const c = C(); if (!c || document.hidden) return;
+    let m = {}; try { m = c.me() || {}; } catch (e) { }
+    const changed = (m.n || 0) !== lastN; if (changed) { lastN = m.n || 0; changedAt = Date.now(); }
+    send();
+    if (!onScreen()) return;
+    load(); if (changed) fill(); else { const f = document.querySelector('#b9 .ft'); if (f && B && B.live) fill(); }
+  }, 4000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) send(true); else setTimeout(() => { changedAt = Date.now(); load(true); watch(); }, 800); });
   window.board9Fill = fill;
 })();
 </script>
@@ -6536,7 +6591,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.8.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.9.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

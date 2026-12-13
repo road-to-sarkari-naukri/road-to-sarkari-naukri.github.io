@@ -30,6 +30,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sarkari Naukri">
 <meta property="og:title" content="Road to Sarkari Naukri">
 <meta property="og:description" content="Government jobs preparation — all in one place. 127 jobs: who can apply, the test, pay, and timed mocks.">
 <meta property="og:image" content="https://road-to-sarkari-naukri.github.io/icon-512.png">
@@ -450,7 +454,8 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
   var G = window.GATE || {}, ua = navigator.userAgent || '';
   if (window.RTKNative && window.RTKNative.native) return;                 // the Android app installs nothing
   var name = G.name || document.title, accent = G.accent || '#d9b45f';
-  var android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua) && !window.MSStream;
+  // iPads since iPadOS 13 say "Macintosh": a Mac with a touch screen is an iPad
+  var android = /android/i.test(ua), ios = (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !window.MSStream;
   var inapp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|YouTube|com\.google\.android\.youtube|Line\/|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|; wv\)/i.test(ua);
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   var store = {
@@ -558,11 +563,14 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
   }
   function later(days) { store.set(KEY, String(Date.now() + days * 864e5)); close(); }
   function installScreen() {
-    var steps = ios ? ['Tap <b>Share</b> (the square with an arrow) at the bottom.', 'Choose <b>Add to Home Screen</b>, then <b>Add</b>.']
+    // iPhone/iPad (Dec 2026): Apple allows no install button, only Share → Add to Home Screen. The home-screen app keeps
+    // its own storage, apart from Safari's, so a pass bought in Safari is restored there with its Transaction ID.
+    var steps = ios ? ['Tap <b>Share</b> (the square with an arrow): at the bottom in Safari, at the top on iPad.', 'Scroll down and choose <b>Add to Home Screen</b>, then <b>Add</b>.', 'Open ' + name + ' from your home screen.']
       : ['Tap <b>⋮</b> at the top right of Chrome.', 'Tap <b>Install app</b> (or <b>Add to Home screen</b>).'];
     var d = sheet(icon + '<h2>Install ' + name + '</h2><p>It opens like a real app from your home screen, works without internet and updates itself. Your progress stays on your phone.</p>' +
       '<div class="gp"><span>⚡ Opens instantly</span><span>📶 Works offline</span><span>🔄 Always up to date</span></div>' +
-      (ios ? '<ol>' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>'
+      (ios ? '<ol>' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+        '<p>On iPhone, Safari can clear your progress if you don’t open it for a week. Installed, it stays. Already have a pass? Restore it in the installed app with your Transaction ID.</p>'
         : '<button class="gb" id="gate-ok">Install the app</button><ol id="gate-steps" style="display:none">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>') +
       '<button class="gl" id="gate-later">Continue in the browser</button>');
     var ok = d.querySelector('#gate-ok');
@@ -8247,14 +8255,15 @@ ACT.install = () => {
 };
 ACT.instLater = () => { S.instX = Date.now() + (paidNow() ? 12 : 24) * 3600e3; save(); render(); };
 V.install = () => {
-  const ua = navigator.userAgent || '', ios = /iphone|ipad|ipod/i.test(ua), inapp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|YouTube/i.test(ua);
-  const steps = inapp ? ['Tap <b>⋮</b> (or <b>•••</b>) at the top.', 'Choose <b>Open in Chrome</b> / <b>Open in browser</b>.', 'In Chrome, come back here and tap <b>Install</b>.']
-    : ios ? ['Open this page in <b>Safari</b>.', 'Tap <b>Share</b> (the square with an arrow).', 'Choose <b>Add to Home Screen</b>, then <b>Add</b>.']
+  const ua = navigator.userAgent || '', ios = (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)), inapp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|YouTube/i.test(ua);
+  const steps = inapp && ios ? ['Tap <b>•••</b> (or the share icon) at the top or bottom.', 'Choose <b>Open in Safari</b> / <b>Open in browser</b>.', 'In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.']
+    : inapp ? ['Tap <b>⋮</b> (or <b>•••</b>) at the top.', 'Choose <b>Open in Chrome</b> / <b>Open in browser</b>.', 'In Chrome, come back here and tap <b>Install</b>.']
+    : ios ? ['Open this page in <b>Safari</b>.', 'Tap <b>Share</b> (the square with an arrow): at the bottom in Safari, at the top on iPad.', 'Choose <b>Add to Home Screen</b>, then <b>Add</b>.']
       : ['Tap <b>⋮</b> at the top right of Chrome.', 'Tap <b>Install app</b> (or <b>Add to Home screen</b>).', 'Tap <b>Install</b>. The icon appears on your home screen.'];
   return { title: 'Install the app', html: '<div class="card hero center"><div style="font-size:46px">📲</div><div class="h2">' + esc(APP.name) + ' on your home screen</div><p class="mute" style="margin:6px 0 0">Free. No Play Store needed. About 1 MB.</p></div>' +
     (isInstalled() ? '<div class="verdict ok">✓ You are using the installed app.</div>' : '') +
     '<div class="card"><h3>' + (inapp ? 'First, leave this in-app browser' : ios ? 'On iPhone' : 'On Android (Chrome)') + '</h3><ol class="steps">' + steps.map((x, i) => '<li><span class="sn">' + (i + 1) + '</span><span>' + x + '</span></li>').join('') + '</ol>' +
-    (!ios && !inapp && (window.INSTALL || window.gatePrompt) ? '<button class="btn pri big" data-act="install">Install now</button>' : '') + '</div>' +
+    (!ios && !inapp && (window.INSTALL || window.gatePrompt) ? '<button class="btn pri big" data-act="install">Install now</button>' : '') + (ios ? '<p class="small mute">On iPhone the installed app keeps its own copy, apart from Safari. Already have a pass? In the installed app, tap Restore my pass and type your Transaction ID.</p>' : '') + '</div>' +
     '<div class="card"><h3>Why install</h3><ul class="ul"><li>Opens in one tap, like any app</li><li>Works without internet — practise anywhere</li><li>Your progress and pass stay safe on this phone</li><li>Updates by itself</li></ul></div>' +
     '<p class="small mute">Already installed? Look for the green shield icon on your home screen.</p>' };
 };
@@ -9203,6 +9212,16 @@ const UR_RX = [
   'From FPSC annual reports and press releases as reported in the news; figures can differ a little between reports.': 'ایف پی ایس سی کی سالانہ رپورٹس اور پریس ریلیز سے، جیسا خبروں میں آیا؛ رپورٹوں میں اعداد تھوڑے مختلف ہو سکتے ہیں۔',
   'Of everyone who sat the CSS written exam from CE-# to CE-#, about #% passed it. Those who prepare paper by paper are the few who do.': 'سی ای-#1 سے سی ای-#2 تک سی ایس ایس تحریری امتحان دینے والوں میں سے تقریباً #3% پاس ہوئے۔ جو ہر پیپر کی الگ تیاری کرتے ہیں، وہی ان چند میں ہوتے ہیں۔',
   'Your # marks are complete. Write these codes on your FPSC form:': 'آپ کے # نمبر پورے ہو گئے۔ ایف پی ایس سی فارم پر یہ کوڈ لکھیں:',
+}; Object.keys(add).forEach(k => { if (!(k in UR_TEXT)) UR_TEXT[k] = add[k]; }); })();
+
+// iPhone install (Dec 2026)
+(function () { const add = {
+  'Tap {a} (the square with an arrow): at the bottom in Safari, at the top on iPad.': '{a} پر ٹیپ کریں (تیر والا چوکور): سفاری میں نیچے، آئی پیڈ پر اوپر۔',
+  'Scroll down and choose {a}, then {b}.': 'نیچے اسکرول کریں اور {a} چنیں، پھر {b}۔',
+  'Open Road to Sarkari Naukri from your home screen.': 'روڈ ٹو سرکاری نوکری کو اپنی ہوم اسکرین سے کھولیں۔',
+  'On iPhone, Safari can clear your progress if you don’t open it for a week. Installed, it stays. Already have a pass? Restore it in the installed app with your Transaction ID.': 'آئی فون پر اگر آپ ایک ہفتہ نہ کھولیں تو سفاری آپ کی پیش رفت مٹا سکتا ہے۔ انسٹال کرنے پر یہ محفوظ رہتی ہے۔ پہلے سے پاس ہے؟ انسٹال شدہ ایپ میں اپنی ٹرانزیکشن آئی ڈی سے اسے بحال کریں۔',
+  'In Safari, tap {a}, then {b}.': 'سفاری میں {a} پر ٹیپ کریں، پھر {b}۔',
+  'On iPhone the installed app keeps its own copy, apart from Safari. Already have a pass? In the installed app, tap Restore my pass and type your Transaction ID.': 'آئی فون پر انسٹال شدہ ایپ سفاری سے الگ اپنی کاپی رکھتی ہے۔ پہلے سے پاس ہے؟ انسٹال شدہ ایپ میں "میرا پاس بحال کریں" پر ٹیپ کریں اور اپنی ٹرانزیکشن آئی ڈی لکھیں۔',
 }; Object.keys(add).forEach(k => { if (!(k in UR_TEXT)) UR_TEXT[k] = add[k]; }); })();
 
 ;

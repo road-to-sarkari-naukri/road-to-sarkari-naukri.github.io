@@ -599,10 +599,11 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
    tiers?, label? }. me() = { dev, name, tier, inst, n, ok } with n/ok = today's answered/correct.
    - Each app's Home puts <div id="b9"></div> where the card goes; this file fills it (MutationObserver), so it needs
      no hook into the app's own render.
-   - Live (v2, backend 12.74): today's numbers go to the backend with /hello a few seconds after they change (at most
-     every 15 s, and when the page is hidden), and the board (GET /board) is fetched every 20 s while it is on screen
-     (every minute after 10 quiet minutes). The backend adds today's answers within ~15 s; the student's own row moves
-     at once on their phone. Tabs: Today (live), This week (rolling, today included), All time. An older backend (no
+   - Live (v3, backend 12.75): today's numbers go to the backend with /hello a few seconds after they change (at most
+     every 30 s, and when the page is hidden), and the board (GET /board) is fetched every 30 s while it is on screen
+     (every 2 minutes after 5 quiet minutes). The backend adds today's answers within ~15 s; the student's own row moves
+     at once on their phone. (v3: half the calls of v2 - Cloudflare's free plan counts every call and every row.)
+     Tabs: Today (live), This week (rolling, today included), All time. An older backend (no
      `live`) still works: the first tab is then yesterday's best, as before.
    - Colours come from the app's own theme (--card, --fg/--ink, --mute, --line, --ac, --gold), light or dark.
    - Adverts come from the live pack (adverts.<app>, published by the studio from the official sites). Each shows
@@ -645,18 +646,18 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   function style() { if (document.getElementById('b9css')) return; const s = document.createElement('style'); s.id = 'b9css'; s.textContent = css; document.head.appendChild(s); }
   const api = () => { const c = C(); const a = c && (typeof c.api === 'function' ? c.api() : c.api); return a ? String(a).replace(/\/+$/, '') : ''; };
 
-  /* today's numbers go out with /hello: a few seconds after they change, at most every 15 s */
+  /* today's numbers go out with /hello: a few seconds after they change, at most every 30 s */
   let sentAt = 0, sentN = -1, changedAt = 0;
   function send(beacon) {
     const c = C(), a = api(); if (!c || !a) return;
     let m; try { m = c.me() || {}; } catch (e) { return; }
     if (!m.dev || !(m.n > 0) || m.n === sentN) return;
-    if (!beacon && Date.now() - sentAt < 15e3) return;
+    if (!beacon && Date.now() - sentAt < 30e3) return;
     const body = JSON.stringify({ app: c.app, dev: m.dev, tier: m.tier || 0, inst: m.inst ? 1 : 0, n: m.n, ok: m.ok || 0, name: m.name || '' });
     sentN = m.n; sentAt = Date.now();
     if (beacon && navigator.sendBeacon) { try { navigator.sendBeacon(a + '/hello', body); return; } catch (e) { } }
     fetch(a + '/hello', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true })
-      .then(() => { if (onScreen()) setTimeout(() => load(true), 16e3); }).catch(() => { sentN = -1; });
+      .catch(() => { sentN = -1; });
   }
   const onScreen = () => !document.hidden && !!document.getElementById('b9');
 
@@ -664,7 +665,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     const c = C(), a = api(); if (!c) return;
     const kb = 'b9_board_' + c.app, kp = 'b9_ads_' + c.app;
     if (!B) B = ls.get(kb); if (!P) P = ls.get(kp);
-    const quiet = Date.now() - changedAt > 10 * 60e3, every = quiet ? 60e3 : 20e3;
+    const quiet = Date.now() - changedAt > 5 * 60e3, every = quiet ? 120e3 : 30e3;
     if (a && (force || Date.now() - bAt > every - 500)) {
       bAt = Date.now();
       let dev = ''; try { dev = (c.me() || {}).dev || ''; } catch (e) { }
@@ -6599,7 +6600,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.9.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.9.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

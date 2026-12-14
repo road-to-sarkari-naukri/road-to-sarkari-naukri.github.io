@@ -456,6 +456,8 @@ html,body{font-family:var(--f-ui)}
 [lang=ur],.ur{font-family:SrkUrdu,"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",var(--f-ui),sans-serif}
 header.top .logo{color:var(--pri)}
 .pill.gold{background:var(--pro-bg);color:var(--pro);border:1px solid var(--pro-bd)}
+
+.hx small{color:rgba(255,255,255,.82)}.hx-stats small{opacity:1;color:rgba(255,255,255,.78)}
 /* v7 design system (Dec 2026, shared: keep identical in Road to MBBS and Road to Sarkari Naukri).
    Everything reads the tokens set in each app's tokens7.css: light by default, dark by the phone's setting or the
    student's own choice. Calm surfaces, one strong colour, 4px spacing, motion under 300 ms and none when the phone
@@ -532,7 +534,7 @@ input,select,textarea{font-family:var(--f-ui);color:var(--tx)}
 .chip7.on{background:var(--sel);border-color:var(--pri);color:var(--pri)}
 .tag7{display:inline-block;font:700 10px/14px var(--f-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:1px 5px;margin-left:4px}
 .seg7{display:flex;background:var(--subtle);border-radius:12px;padding:3px;gap:3px}
-.seg7 button{flex:1;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--tx2);font:600 13px/18px var(--f-ui);cursor:pointer}
+.seg7 button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--tx2);font:600 13px/18px var(--f-ui);cursor:pointer}
 .seg7 button.on{background:var(--surface);color:var(--tx);box-shadow:0 1px 2px rgba(var(--tx-rgb),.12)}
 .seg7.sm button{min-height:34px;font-size:12px}
 .fld7{display:block;font:600 13px/18px var(--f-ui);color:var(--tx2);margin-top:10px}
@@ -8222,7 +8224,7 @@ function pickHtml() {
 /* ---------- Home ---------- */
 V.home = () => {
   const j = JOB[S.job];
-  return { noHead: true, html: heroHtml().replace('<!--/hero-->', '') + liveHtml() + '<!--/hero-->' + statusHtml() + installCard() + (j ? targetHtml(j) : '') + savedHtml() + matchHtml(!!j) + popularHtml() + (j ? '' : pickHtml()) + reviewsHtml() + alertsHtml() + catsHtml() + eduProvHtml() + orgsHtml() + toolsHtml() + caHtml() +
+  return { noHead: true, html: heroHtml() + liveHtml() + statusHtml() + installCard() + (j ? targetHtml(j) : '') + savedHtml() + matchHtml(!!j) + popularHtml() + (j ? '' : pickHtml()) + reviewsHtml() + alertsHtml() + catsHtml() + eduProvHtml() + orgsHtml() + toolsHtml() + caHtml() +
     '<p class="small mute center foot">' + esc(APP.disclaimer) + '</p>' };
 };
 V.welcome = V.home;
@@ -9016,7 +9018,15 @@ const IC7 = {
   scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
   map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
   pencil: '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
-  power: '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>'
+  power: '<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>',
+  bank: '<path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+  mic: '<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
+  cake: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/>',
+  news: '<path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>',
+  volume: '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
+  key: '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
+  laptop: '<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>'
 };
 // one inline sprite: <use href="#i7-name"> everywhere, drawn once
 const ic7 = (n, cls) => '<svg class="ic7' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i7-' + (IC7[n] ? n : 'dot') + '"/></svg>';
@@ -9041,8 +9051,12 @@ const EMO7 = {
   '🌿': 'leaf', '🔤': 'lang', '🧩': 'puzzle', '🎁': 'gift', '💰': 'money', '💵': 'money', '💳': 'money', '📧': 'mail', '✉': 'mail', '📨': 'mail', '🔗': 'link', '⚖': 'scale', '🩹': 'plus', '➕': 'plus',
   '🔮': 'spark', '📐': 'calc', '📏': 'calc', '∑': '', '🟢': 'dot', '🔴': 'dot', '🟡': 'dot', '🟠': 'dot', '🔵': 'dot', '⚔': 'target', '🏁': 'flag', '🚩': 'flag', '🎉': 'spark', '🥳': 'spark',
   '👍': 'check', '👉': 'arrow', '➡': 'arrow', '▶': 'play', '⏸': 'pause', '📶': 'wifi', '🏠': 'home', '🏃': 'zap', '💪': 'zap', '🙏': 'heart', '🤝': 'users', '📹': 'play', '🎬': 'play', '🎥': 'play',
-  '🕌': 'book', '🇵🇰': '', '☪': ''
+  '🕌': 'book', '🇵🇰': '', '☪': '',
+  '🏦': 'bank', '🧭': 'compass', '🎤': 'mic', '🎙': 'mic', '🎂': 'cake', '📰': 'news', '🔊': 'volume', '🔑': 'key', '💻': 'laptop', '🌾': 'leaf', '🌱': 'leaf', '🍎': 'leaf',
+  '👩': 'user', '👨': 'user', '👧': 'user', '👦': 'user', '🧑': 'user', '💾': 'download', '💥': 'spark', '🪜': 'trend', '🌍': 'globe', '🔬': 'flask', '➗': 'calc', '📳': 'phone',
+  '🏔': 'map', '⛰': 'map', '🟤': 'dot', '🃏': 'layers', '🫣': 'eye', '🏥': 'steth', '🎒': 'cap', '🧘': 'heart', '♀': '', '♂': ''
 };
+const KEEP7 = ['↔', '↗', '↘', '↙', '↖', '↕', '©', '®', '™'];
 const EMORX7 = /(?:\p{Regional_Indicator}{2}|[\p{Extended_Pictographic}★☆](?:️|‍[\p{Extended_Pictographic}♀♂]️?|[\u{1F3FB}-\u{1F3FF}])*)️?/gu;
 const EMOTEST7 = /[\p{Extended_Pictographic}★☆]|\p{Regional_Indicator}/u;
 function deEmoji7(root) {
@@ -9054,7 +9068,7 @@ function deEmoji7(root) {
   list.forEach(n => {
     if (!n.parentNode || skip(n)) return;
     const html = n.nodeValue.split(EMORX7).length < 2 ? null : n.nodeValue.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
-      .replace(EMORX7, m => { const k = m.replace(/️/g, ''); const ic = EMO7[k] !== undefined ? EMO7[k] : EMO7[[...k][0]]; return ic ? ic7(ic, 'emo7') : '\u0001'; })
+      .replace(EMORX7, m => { const k = m.replace(/️/g, ''); if (KEEP7.includes(k)) return m; const ic = EMO7[k] !== undefined ? EMO7[k] : EMO7[[...k][0]]; return ic ? ic7(ic, 'emo7') : '\u0001'; })
       .replace(/\u0001\s?/g, '');
     if (html == null) return;
     const span = document.createElement('span'); span.className = 'emo7w'; span.innerHTML = html.replace(/^\s+/, m => m);
@@ -9456,10 +9470,10 @@ V.m7res = () => {
   const L = m7get('last', null); if (!L) return V.marathon();
   const avg = L.prev && L.prev.length ? Math.round(L.prev.reduce((a, b) => a + b, 0) / L.prev.length) : null, dl = avg == null ? null : L.pct - avg;
   const head = '<div class="resh7">' + m7ring(L.pct, L.neg ? 'net score' : 'score') + '<div><small class="k7">' + m7e(L.title).toUpperCase() + '</small><div class="big7">' + L.net + '<span>/' + L.n + '</span></div>' +
-    (dl != null ? '<span class="dl7 ' + (dl >= 0 ? 'up' : 'down') + '">' + ic7(dl >= 0 ? 'trend' : 'chart') + ' ' + (dl >= 0 ? '+' : '') + dl + ' vs your last ' + L.prev.length + '</span>' : '<span class="dl7">Your first Marathon. Well done.</span>') + '</div></div>' +
+    (dl != null ? '<span class="dl7 ' + (dl >= 0 ? 'up' : 'down') + '">' + ic7(dl >= 0 ? 'trend' : 'chart') + ' ' + (dl >= 0 ? '+' : '') + dl + ' vs your last ' + L.prev.length + '</span>' : '<span class="dl7">Your first Marathon is done.</span>') + '</div></div>' +
     '<div class="stats7"><div><b>' + L.acc + '%</b><small>accuracy</small></div><div><b>' + L.c + '/' + L.w + '/' + L.b + '</b><small>right / wrong / blank</small></div><div><b>' + L.spq + ' s</b><small>a question</small></div></div>';
   const wrongN = L.items.filter(x => x.p !== x.a).length;
-  const acts = '<div class="acts7"><button class="btn7 pri" data-act="m7retry"' + (wrongN ? '' : ' disabled') + '>' + ic7('redo') + ' Retry my ' + wrongN + ' mistakes</button><div class="row7"><button class="btn7 sec" data-go="m7rev">' + ic7('eye') + ' Review answers</button>' +
+  const acts = '<div class="acts7"><button class="btn7 pri" data-act="m7retry"' + (wrongN ? '' : ' disabled') + '>' + ic7('redo') + ' Retry the ' + wrongN + ' I missed</button><div class="row7"><button class="btn7 sec" data-go="m7rev">' + ic7('eye') + ' Review answers</button>' +
     '<a class="btn7 sec" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('I scored ' + L.net + '/' + L.n + ' (' + L.acc + '% accuracy) in a ' + L.n + '-question ' + MA.short + ' Marathon on ' + MA.name + '. Try one: ' + MA.url) + '">' + ic7('share') + ' Share</a></div></div>';
   const negCard = L.neg && L.w ? '<div class="card7 note7 warn"><b>' + ic7('alert') + ' Guessing cost you ' + (L.w * L.neg) + ' marks</b><p>' + L.w + ' wrong answers × ' + L.neg + '. ' + (L.b ? 'Your ' + L.b + ' blanks cost nothing. ' : '') + 'Without those guesses your score would be ' + L.c + '. Guess only when you can rule out two options.</p></div>' : '';
   const sub = Object.entries(L.subj).map(([s, x]) => { const p = Math.round(x.c * 100 / x.n); return '<div class="sb7"><div class="row7 sp"><span>' + m7e(MA.subjName(s)) + '</span><b>' + x.c + '/' + x.n + '</b></div><div class="bar7l"><i class="' + (p >= 70 ? 'good' : p >= 45 ? 'mid' : 'low') + '" style="transform:scaleX(' + (p / 100).toFixed(3) + ')"></i></div></div>'; }).join('');
@@ -9591,7 +9605,7 @@ V.marathon = p => {
 /* ---------- Progress ---------- */
 V.progress = () => {
   const tq = Object.values(S.stats).reduce((a, x) => a + x.n, 0), tc = Object.values(S.stats).reduce((a, x) => a + x.c, 0), st = streak(), act = Object.keys(S.days || {}).filter(k => (S.days[k] || {}).q).length;
-  const head = '<div class="hh7 pg7"><small class="k7">Your progress</small><h2>' + fmt(tq) + ' MCQs done</h2><div class="stats7"><div><b>' + pct(tc, tq) + '%</b><small>accuracy</small></div>' +
+  const head = '<div class="hh7 pg7"><small class="k7">Your progress</small><h2>' + fmt(tq) + (tq === 1 ? ' MCQ done' : ' MCQs done') + '</h2><div class="stats7"><div><b>' + pct(tc, tq) + '%</b><small>accuracy</small></div>' +
     '<div><b>' + st + '</b><small>day streak</small></div><div><b>' + act + '</b><small>active days</small></div></div></div>';
   const cells = []; for (let k = 83; k >= 0; k--) { const q = (S.days[pkDay(Date.now() - k * 864e5)] || {}).q || 0; cells.push('<i class="' + (q >= 40 ? 'l3' : q >= 15 ? 'l2' : q ? 'l1' : '') + '"></i>'); }
   const heat = '<div class="card"><h3>Last 12 weeks</h3><div class="heat7">' + cells.join('') + '</div></div>';
@@ -9606,8 +9620,8 @@ V.progress = () => {
     (h.length ? m7spark(h.slice().reverse().map(x => x.pct)) + h.map(x => '<div class="hl7"><div><b>' + esc(x.title) + '</b><small>' + new Date(x.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · ' + x.n + ' MCQs</small></div><span>' + x.net + '/' + x.n + '</span></div>').join('')
       : '<small>No Marathon yet. Your scores will show here.</small>') + '</div>';
   const set = '<div class="card"><h3>Look</h3>' + theme7Seg() + '</div><div class="card"><h3>Your data</h3><p class="mute">Everything is saved on this phone. Keep a copy before you change phones.</p><div class="row7" style="flex-wrap:wrap;gap:8px">' +
-    '<button class="btn7 sec sm" data-go="backup">' + ic7('download') + 'Backup &amp; restore</button><button class="btn7 ghost sm" data-act="m7export">' + ic7('download') + 'Marathon history</button>' +
-    '<button class="btn7 ghost sm" data-act="m7import">' + ic7('upload') + 'Import</button></div></div>' +
+    '<button class="btn7 sec sm" data-go="backup">' + ic7('download') + 'Backup &amp; restore</button><button class="btn7 ghost sm" data-act="m7export">' + ic7('download') + 'Save history</button>' +
+    '<button class="btn7 ghost sm" data-act="m7import">' + ic7('upload') + 'Load history</button></div></div>' +
     '<button class="btn7 ghost" style="width:100%" data-tab="me">' + ic7('user') + 'Profile, passes and settings</button>';
   return { title: 'Progress', html: head + heat + hist + subs + weak + set };
 };
@@ -10161,16 +10175,16 @@ const UR_RX = [
   Correct: 'درست', 'Not seen yet': 'ابھی نہیں دیکھے', 'Not started': 'شروع نہیں کیا', 'Number of questions (# to #)': 'سوالوں کی تعداد (# سے #)',
   'Off: a wrong answer costs nothing.': 'آف: غلط جواب پر کوئی کٹوتی نہیں۔', Pause: 'وقفہ', Paused: 'وقفہ', 'Per question': 'فی سوال', 'Practice by topic': 'موضوع وار پریکٹس',
   Prev: 'پچھلا', 'Profile, passes and settings': 'پروفائل، پاس اور سیٹنگز', 'Questions from': 'سوال کہاں سے', 'Quick start': 'فوری آغاز', Resume: 'جاری رکھیں',
-  'Retry my # mistakes': 'اپنی # غلطیاں دوبارہ حل کریں', 'Review answers': 'جوابات کا جائزہ', 'Rule out this option': 'یہ آپشن خارج کریں',
+  'Retry the # I missed': 'رہ جانے والے # سوال دوبارہ حل کریں', 'Review answers': 'جوابات کا جائزہ', 'Rule out this option': 'یہ آپشن خارج کریں',
   'See the answer and the explanation after every question.': 'ہر سوال کے بعد جواب اور وضاحت دیکھیں۔', 'Start #-Q Marathon': '#-سوال میراتھن شروع کریں',
   'Start another Marathon': 'ایک اور میراتھن شروع کریں', 'Submit # of #': '#2 میں سے #1 جمع کرائیں', 'Switch to All questions': 'تمام سوالات پر جائیں',
   'Tests and past papers': 'ٹیسٹ اور پرانے پرچے',
   'The clock keeps running, like the real exam. Your answers are saved, and you can come back from Home until the time is up.': 'گھڑی چلتی رہے گی، اصل امتحان کی طرح۔ آپ کے جوابات محفوظ ہیں، اور وقت ختم ہونے تک آپ ہوم سے واپس آ سکتے ہیں۔',
   'The real pattern, the real clock': 'اصل پیٹرن، اصل وقت', Time: 'وقت', 'Total time': 'کل وقت', 'Wrong #': 'غلط #', 'You left this blank.': 'آپ نے یہ خالی چھوڑا۔',
   'Your answers are saved.': 'آپ کے جوابات محفوظ ہیں۔', 'Your count, your time, your subjects': 'آپ کی تعداد، آپ کا وقت، آپ کے مضامین', 'Your data': 'آپ کا ڈیٹا',
-  'Your first Marathon. Well done.': 'آپ کی پہلی میراتھن۔ شاباش۔', 'Your result': 'آپ کا نتیجہ', 'Your weakest chapters in this test': 'اس ٹیسٹ میں آپ کے کمزور ترین ابواب',
+  'Your first Marathon is done.': 'آپ کی پہلی میراتھن مکمل ہو گئی۔', 'Your result': 'آپ کا نتیجہ', 'Your weakest chapters in this test': 'اس ٹیسٹ میں آپ کے کمزور ترین ابواب',
   'a question': 'فی سوال', 'active days': 'فعال دن', 'right / wrong / blank': 'درست / غلط / خالی', score: 'اسکور', 'net score': 'خالص اسکور', '# percent': '# فیصد', '# s': '# سیکنڈ',
-  '# of # right': '#2 میں سے #1 درست', '#% of #': '#2 میں سے #1%', '# MCQs done': '# MCQs حل کیے', '# min a Q': 'فی سوال # منٹ',
+  '# of # right': '#2 میں سے #1 درست', '#% of #': '#2 میں سے #1%', '# MCQs done': '# MCQs حل کیے', '# MCQ done': '# MCQ حل کیا', 'Save history': 'تاریخ محفوظ کریں', 'Load history': 'تاریخ واپس لائیں', '# min a Q': 'فی سوال # منٹ',
   '# for each wrong answer. Blanks cost nothing.': 'ہر غلط جواب پر #۔ خالی چھوڑنے پر کچھ نہیں کٹتا۔', 'day streak': 'دن مسلسل', accuracy: 'درستی',
   'No Marathon yet. Your scores will show here.': 'ابھی کوئی میراتھن نہیں۔ آپ کے اسکور یہاں نظر آئیں گے۔', 'By subject': 'مضمون وار', 'Backup & restore': 'بیک اپ اور بحالی',
   'Marathon history ': 'میراتھن کی تاریخ', 'CONTINUE YOUR MARATHON': 'اپنی میراتھن جاری رکھیں', 'TIME IS UP': 'وقت ختم', Continue: 'جاری رکھیں', Delete: 'حذف کریں', 'See my score': 'میرا اسکور دیکھیں'

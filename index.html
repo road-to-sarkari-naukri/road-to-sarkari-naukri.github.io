@@ -610,6 +610,7 @@ html[lang=ur] .hx-search span,html[lang=ur] .live small{line-height:1.9}
      whether it is open (days left from its last date) or closed; closed ones fade, then go after 10 days. */
 (function () {
   const C = () => window.BOARD9 || null;
+  const SITES = { rtk: 'https://roadtokakul.github.io/', mbbs: 'https://road-to-mbbs.github.io/', srk: 'https://road-to-sarkari-naukri.github.io/' };
   const PKT = 5 * 3600e3, DAY = 864e5;
   const pkDay = (t, back) => new Date((t || Date.now()) + PKT - (back || 0) * DAY).toISOString().slice(0, 10);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -746,7 +747,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   }
 
   function adsHtml() {
-    const items = (P && P.items) || []; if (!items.length) return '';
+    const items = (P && P.items) || [], c = C() || {}; if (!items.length) return '';
     const today = pkDay(), dd = s => Math.round((Date.parse(s) - Date.parse(today)) / DAY);
     const fmt = s => { try { return new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return s; } };
     const shown = items.map(x => Object.assign({}, x, { d: x.last ? dd(x.last) : null })).filter(x => x.d == null || x.d >= -10)
@@ -757,9 +758,12 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       shown.slice(0, 6).map(x => {
         const st = x.d == null ? '<span class="st op">Open · check the last date</span>' : x.d < 0 ? '<span class="st cl">Closed on ' + esc(fmt(x.last)) + '</span>'
           : x.d <= 7 ? '<span class="st ur">⏳ ' + (x.d === 0 ? 'Last day today' : x.d + ' day' + (x.d > 1 ? 's' : '') + ' left') + '</span>' : '<span class="st op">Open · ' + x.d + ' days left</span>';
-        return '<a class="it' + (x.d != null && x.d < 0 ? ' x' : '') + '" href="' + esc(x.img || x.url || '#') + '" target="_blank" rel="noopener">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') +
+        // Dec 2026: each advert opens its own page on the app's site (what it says, a free 10-question quiz)
+        const page = SITES[c.app] ? SITES[c.app] + 'notice.html?id=' + encodeURIComponent(x.id) : (x.img || x.url || '#');
+        const here = page.indexOf(location.origin + '/') === 0;
+        return '<a class="it' + (x.d != null && x.d < 0 ? ' x' : '') + '" href="' + esc(page) + '"' + (here ? '' : ' target="_blank" rel="noopener"') + '>' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : '') +
           '<div><b>' + esc(x.t) + '</b>' + esc([x.org, x.posts].filter(Boolean).join(' · ')) + (x.last ? '<br>Last date: ' + esc(fmt(x.last)) : '') + '<br>' + st + '</div></a>';
-      }).join('') + '<div class="ft">Pictures of the official adverts, from the official websites. Always apply on the official site.</div>';
+      }).join('') + '<div class="ft">Adverts from the official websites. Tap one for what it says and a free 10-question quiz. Always apply on the official site.</div>';
   }
 
   function fill() {
@@ -6600,7 +6604,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.9.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '3.10.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

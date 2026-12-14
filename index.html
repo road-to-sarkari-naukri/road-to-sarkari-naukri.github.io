@@ -458,6 +458,8 @@ header.top .logo{color:var(--pri)}
 .pill.gold{background:var(--pro-bg);color:var(--pro);border:1px solid var(--pro-bd)}
 
 .hx small{color:rgba(255,255,255,.82)}.hx-stats small{opacity:1;color:rgba(255,255,255,.78)}
+.card.css9{background:linear-gradient(150deg,#0c1a33 0%,#142a4f 60%,#1d3560 100%)!important;border-color:#2c4675!important;color:#eef3ff}
+.card.css9 .h2{color:#fff}.card.css9 p,.card.css9 .small{color:#c9d6f0}
 /* v7 design system (Dec 2026, shared: keep identical in Road to MBBS and Road to Sarkari Naukri).
    Everything reads the tokens set in each app's tokens7.css: light by default, dark by the phone's setting or the
    student's own choice. Calm surfaces, one strong colour, 4px spacing, motion under 300 ms and none when the phone
@@ -6836,7 +6838,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.0.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.0.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

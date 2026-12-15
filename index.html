@@ -25,7 +25,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Road to Sarkari Naukri — government jobs preparation</title>
-<meta name="description" content="Find the government jobs you can apply for in Pakistan and prepare for them: police, teachers, jail warder, customs, courts, FIA, patwari, FPSC, PPSC, KPPSC, SPSC, CSS and more. Test patterns, 8,700+ MCQs, timed mocks with negative marking.">
+<meta name="description" content="Find the government jobs you can apply for in Pakistan and prepare for them: police, teachers, jail warder, customs, courts, FIA, patwari, FPSC, PPSC, KPPSC, SPSC, CSS and more. Test patterns, 10,200+ MCQs, timed mocks with negative marking.">
 <meta name="theme-color" content="#1B3A5C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -1166,37 +1166,43 @@ const SUBJECTS = [
     ['pk_geo', 'Geography of Pakistan'], ['pk_econ', 'Economy & Resources'], ['pk_cult', 'Culture & National Symbols']] },
   { id: 'isl', n: 'Islamiat', u: 'اسلامیات', c: '#1fa59a', topics: [
     ['is_quran', 'The Holy Quran'], ['is_seerah', 'Seerah of the Holy Prophet ﷺ'], ['is_hist', 'Islamic History'],
-    ['is_pillars', 'Pillars & Basic Fiqh'], ['is_prophets', 'Prophets & Books']] },
+    ['is_pillars', 'Pillars & Basic Fiqh'], ['is_prophets', 'Prophets & Books'], ['is_fiqh', 'Fiqh, Tafsir & Islamic Ethics']] },
   { id: 'sci', n: 'Everyday Science', u: 'جنرل سائنس', c: '#f0a43a', topics: [
     ['sc_body', 'Human Body & Health'], ['sc_phy', 'Physics Around Us'], ['sc_chem', 'Chemistry Around Us'],
-    ['sc_space', 'Earth & Space'], ['sc_inv', 'Scientists & Inventions'], ['sc_units', 'Units & Measurement']] },
+    ['sc_space', 'Earth & Space'], ['sc_inv', 'Scientists & Inventions'], ['sc_units', 'Units & Measurement'], ['sc_bio', 'Biology']] },
   { id: 'eng', n: 'English', u: 'انگریزی', c: '#a77bf3', topics: [
     ['en_syn', 'Synonyms'], ['en_ant', 'Antonyms'], ['en_idiom', 'Idioms & Phrases'], ['en_owd', 'One-Word Substitution'],
-    ['en_gram', 'Grammar & Usage'], ['en_spell', 'Spelling']] },
+    ['en_gram', 'Grammar & Usage'], ['en_spell', 'Spelling'], ['en_rc', 'Reading Comprehension'], ['en_lit', 'English Literature'], ['en_ling', 'Linguistics & Teaching English']] },
   { id: 'urdu', n: 'Urdu', u: 'اردو', c: '#e0618f', topics: [
     ['ur_adab', 'اردو ادب: کتب و مصنفین'], ['ur_shair', 'شعرا اور تخلص'], ['ur_lugh', 'الفاظ و معانی'], ['ur_qawaid', 'اردو قواعد']] },
   { id: 'math', n: 'Mathematics', u: 'ریاضی', c: '#f26b5b', topics: [
     ['mt_arith', 'Percentages, Ratio & Averages'], ['mt_profit', 'Profit, Loss & Interest'], ['mt_tsd', 'Time, Speed & Work'],
-    ['mt_num', 'Numbers, LCM & HCF'], ['mt_geo', 'Geometry & Mensuration'], ['mt_alg', 'Basic Algebra']] },
+    ['mt_num', 'Numbers, LCM & HCF'], ['mt_geo', 'Geometry & Mensuration'], ['mt_alg', 'Basic Algebra'], ['mt_fsc', 'FSc Maths: Algebra & Matrices'], ['mt_calc', 'FSc Maths: Trigonometry, Calculus & Conics']] },
   { id: 'rsn', n: 'Reasoning', u: 'ذہنی آزمائش', c: '#8d9bb0', topics: [
     ['rs_series', 'Number & Letter Series'], ['rs_code', 'Coding–Decoding'], ['rs_odd', 'Odd One Out & Analogies'],
-    ['rs_dir', 'Directions & Relations'], ['rs_cal', 'Calendar & Clock']] },
+    ['rs_dir', 'Directions & Relations'], ['rs_cal', 'Calendar & Clock'], ['rs_logic', 'Seating, Grouping & Logic']] },
   { id: 'ca', n: 'Current Affairs', u: 'حالاتِ حاضرہ', c: '#e0670f', topics: [
     ['ca_pk', 'Pakistan 2025–26'], ['ca_world', 'World 2024–26'], ['ca_sport', 'Sports, Science & Awards 2026']] },
   { id: 'css', n: 'CSS Subjects', u: 'سی ایس ایس مضامین', c: '#8a6cf0', topics: [
     ['cs_eco', 'Economics'], ['cs_ir', 'International Relations'], ['cs_pol', 'Political Science']] },
   { id: 'comp', n: 'Computer', u: 'کمپیوٹر', c: '#3cc0d8', topics: [
     ['cp_basic', 'Hardware & Basics'], ['cp_office', 'MS Office & Shortcuts'], ['cp_net', 'Internet & Networks'],
-    ['cp_abbr', 'Computer Abbreviations']] },
+    ['cp_abbr', 'Computer Abbreviations'], ['cp_prog', 'Programming & Algorithms'], ['cp_sys', 'Databases, OS & Architecture']] },
   // professional parts (first wave)
   { id: 'law', n: 'Police & Law', u: 'قانون و پولیس', c: '#c9a227', pro: true, topics: [
     ['lw_ppc', 'Pakistan Penal Code'], ['lw_crpc', 'Criminal Procedure Code'], ['lw_qso', 'Qanun-e-Shahadat'],
-    ['lw_cons', 'Constitution: Key Articles'], ['lw_police', 'Policing Basics']] },
+    ['lw_cons', 'Constitution: Key Articles'], ['lw_police', 'Policing Basics'], ['lw_spec', 'Special Criminal Laws']] },
   { id: 'edu', n: 'Teaching & Pedagogy', u: 'تدریس', c: '#6cbf3c', pro: true, topics: [
     ['ed_theory', 'Learning Theories & Thinkers'], ['ed_method', 'Methods & Lesson Planning'], ['ed_assess', 'Assessment & Evaluation'],
     ['ed_child', 'Child Development & Classroom']] },
   { id: 'rev', n: 'Land Revenue', u: 'مال / ریونیو', c: '#b07a4f', pro: true, topics: [
-    ['rv_terms', 'Revenue Records & Terms'], ['rv_meas', 'Land Measurement'], ['rv_law', 'Revenue Officials & Law']] }
+    ['rv_terms', 'Revenue Records & Terms'], ['rv_meas', 'Land Measurement'], ['rv_law', 'Revenue Officials & Law'], ['rv_faraid', 'Inheritance (Faraid) Shares']] },
+  // 4.5: two more professional parts (their questions come in bank/extra.json)
+  { id: 'bank', n: 'Banking & Finance', u: 'بینکاری و مالیات', c: '#2e8b7a', pro: true, topics: [
+    ['bk_sbp', 'State Bank & Banking Law'], ['bk_isl', 'Islamic Banking'], ['bk_ops', 'Cheques, Trade & Compliance'],
+    ['bk_acc', 'Accounting & Statements'], ['bk_quant', 'Banking Maths & Data']] },
+  { id: 'fia', n: 'FIA, ASF & Aviation', u: 'ایف آئی اے، اے ایس ایف و ہوابازی', c: '#5b6fd6', pro: true, topics: [
+    ['fa_fia', 'FIA Act & Allied Laws'], ['fa_asf', 'ASF & Aviation Security'], ['fa_caa', 'Civil Aviation Basics']] }
 ];
 
 ;
@@ -6948,7 +6954,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.4.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.5.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -8225,7 +8231,7 @@ function heroHtml() {
     '<h2 class="hx-h">' + hi + (S.name ? ', ' + esc(S.name.split(' ')[0]) : '') + '.<span>' + (JOB[S.job] ? 'Your road to ' + esc(shortName(S.job)) + ' starts here.' : 'Which government job is right for you?') + '</span></h2>' +
     '<div class="hx-search tap" data-go="search" role="button">' + SEARCH_IC + '<span>Search ' + JOBS.length + ' jobs — police, teacher, patwari, FIA…</span></div>' +
     '<div class="hx-stats"><div><b>' + JOBS.length + '</b><small>jobs</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div>' +
-    '<div><b>8,700+</b><small>MCQs</small></div><div><b>' + SECTORS.length + '</b><small>categories</small></div></div></section><!--/hero-->';
+    '<div><b>10,200+</b><small>MCQs</small></div><div><b>' + SECTORS.length + '</b><small>categories</small></div></div></section><!--/hero-->';
 }
 function statusHtml() {
   return (trialLeft() && !payActive() ? '<div class="card glow">🎁 <b>Free trial:</b> everything is open for ' + leftText(trialLeft()) + '. <a class="tap" data-act="startMock">Take a full mock now →</a></div>' : '') +
@@ -9793,9 +9799,9 @@ function w8landing() {
   return '<section class="w8stage"><div class="w8top"><span class="w8logo">' + LOGO + '</span><b>Road to Sarkari Naukri</b>' + langBtn() + '</div>' +
     '<p class="w8eye">FPSC · PPSC · KPPSC · SPSC · Police · CSS</p>' +
     '<h1 class="w8h">Your government job starts with <em>one test.</em> Walk in ready.</h1>' +
-    '<p class="w8sub">Find the jobs you qualify for, then practise the real test pattern: ' + fmt(np) + ' real past-paper MCQs, full mock papers on the real clock, and 8,700+ MCQs with explanations.</p>' +
+    '<p class="w8sub">Find the jobs you qualify for, then practise the real test pattern: ' + fmt(np) + ' real past-paper MCQs, full mock papers on the real clock, and 10,200+ MCQs with explanations.</p>' +
     cta('Find my job and start free') + w8demo() +
-    '<div class="w8stats"><div><b>' + JOBS.length + '</b><small>jobs explained</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div><div><b>' + fmt(np) + '</b><small>real past-paper MCQs</small></div><div><b>8,700+</b><small>MCQs with answers</small></div></div>' +
+    '<div class="w8stats"><div><b>' + JOBS.length + '</b><small>jobs explained</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div><div><b>' + fmt(np) + '</b><small>real past-paper MCQs</small></div><div><b>10,200+</b><small>MCQs with answers</small></div></div>' +
     '</section><!--/hero-->' +
     '<section class="w8sec"><p class="w8eye d">Why students switch</p><h2 class="w8h2">Everything between you and the job letter, in one app.</h2><div class="w8grid">' +
       feat('target', 'Jobs you qualify for', 'By your education, age and province, with the pay scale.') +
@@ -9827,7 +9833,7 @@ function w8landing() {
 /* 4.4 (Dec 2026): more written questions in bank/extra.json, fetched once per build after the page opens, so the page
    stays small. They join topic practice; seeded papers (daily quiz, grand tests) leave them out so every phone gets the
    same paper whether or not the file has arrived. */
-const MORE_V = '8e73f116bb';
+const MORE_V = 'dc1ad9e81f';
 let extraIn = 0;
 function loadExtra8() {
   if (!MORE_V || extraIn) return;
@@ -9897,7 +9903,7 @@ const UR_EDU = { matric: ['میٹرک', 'میٹرک (10 سال)'], inter: ['ان
   master: ['ماسٹرز / BS', 'ماسٹرز / BS (16 سال)'], prof: ['پروفیشنل ڈگری', 'پروفیشنل ڈگری (MBBS، BDS، LLB، BE، DVM، Pharm-D…)'] };
 const UR_PROV = { pb: 'پنجاب', sd: 'سندھ', kp: 'خیبر پختونخوا', bl: 'بلوچستان', ict: 'اسلام آباد', gb: 'گلگت بلتستان', ajk: 'آزاد کشمیر' };
 const UR_SUBJ = { gk: 'جنرل نالج', pak: 'مطالعہ پاکستان', isl: 'اسلامیات', sci: 'روزمرہ سائنس', eng: 'انگریزی', urdu: 'اردو', math: 'ریاضی', rsn: 'ریزننگ',
-  ca: 'حالاتِ حاضرہ', css: 'سی ایس ایس کے مضامین', comp: 'کمپیوٹر', law: 'پولیس اور قانون', edu: 'تدریس اور پیڈاگوجی', rev: 'لینڈ ریونیو' };
+  ca: 'حالاتِ حاضرہ', css: 'سی ایس ایس کے مضامین', comp: 'کمپیوٹر', law: 'پولیس اور قانون', edu: 'تدریس اور پیڈاگوجی', rev: 'لینڈ ریونیو' , bank: 'بینکاری و مالیات', fia: 'ایف آئی اے، اے ایس ایف و ہوابازی' };
 const UR_COURSE = {
   general: ['جنرل اسکریننگ ٹیسٹ', 'جنرل', 'پبلک سروس کمیشن اور ٹیسٹنگ سروسز کا عام ایک پرچے والا MCQ ٹیسٹ، جو بہت سی پوسٹوں کے لیے ہوتا ہے۔'],
   css: ['سی ایس ایس — MCQ پر مبنی ابتدائی ٹیسٹ (MPT)', 'CSS MPT', 'FPSC کا MPT: 200 منٹ میں 200 MCQs، غلط جواب پر کوئی کٹوتی نہیں، پاس ہونے کے لیے 33% (66 نمبر)۔ انگریزی 50، جنرل ایبلٹی 60 (ریاضی اور ریزننگ)، جنرل نالج 50، اسلامیات 20، اردو 20۔'],
@@ -10454,7 +10460,12 @@ const UR_TOPIC = {
   cp_basic: 'ہارڈ ویئر اور بنیادی باتیں', cp_office: 'ایم ایس آفس اور شارٹ کٹس', cp_net: 'انٹرنیٹ اور نیٹ ورکس', cp_abbr: 'کمپیوٹر کے مخففات',
   lw_ppc: 'تعزیراتِ پاکستان (PPC)', lw_crpc: 'ضابطہ فوجداری (CrPC)', lw_qso: 'قانونِ شہادت', lw_cons: 'آئین: اہم آرٹیکلز', lw_police: 'پولیسنگ کی بنیادی باتیں',
   ed_theory: 'سیکھنے کے نظریات اور مفکرین', ed_method: 'تدریسی طریقے اور سبق کی منصوبہ بندی', ed_assess: 'جانچ اور تشخیص', ed_child: 'بچوں کی نشوونما اور کلاس روم',
-  rv_terms: 'ریونیو ریکارڈ اور اصطلاحات', rv_meas: 'زمین کی پیمائش', rv_law: 'ریونیو افسران اور قانون' };
+  rv_terms: 'ریونیو ریکارڈ اور اصطلاحات', rv_meas: 'زمین کی پیمائش', rv_law: 'ریونیو افسران اور قانون',
+  sc_bio: 'حیاتیات', en_rc: 'فہمِ عبارت (Comprehension)', en_lit: 'انگریزی ادب', en_ling: 'لسانیات اور انگریزی کی تدریس', is_fiqh: 'فقہ، تفسیر اور اسلامی اخلاقیات',
+  mt_fsc: 'ایف ایس سی ریاضی: الجبرا اور میٹرکس', mt_calc: 'ایف ایس سی ریاضی: مثلثیات، کیلکولس اور مخروطات', rs_logic: 'ترتیب، گروہ بندی اور منطق',
+  cp_prog: 'پروگرامنگ اور الگورتھم', cp_sys: 'ڈیٹا بیس، آپریٹنگ سسٹم اور آرکیٹیکچر', lw_spec: 'خصوصی فوجداری قوانین', rv_faraid: 'وراثت (فرائض) کے حصے',
+  bk_sbp: 'اسٹیٹ بینک اور بینکاری قانون', bk_isl: 'اسلامی بینکاری', bk_ops: 'چیک، تجارت اور کمپلائنس', bk_acc: 'اکاؤنٹنگ اور مالی گوشوارے', bk_quant: 'بینکاری ریاضی اور ڈیٹا',
+  fa_fia: 'ایف آئی اے ایکٹ اور متعلقہ قوانین', fa_asf: 'اے ایس ایف اور ہوابازی کی سیکیورٹی', fa_caa: 'سول ایوی ایشن کی بنیادی باتیں' };
 
 const UR_TEXT_JOBS = {
   /* who recruits */

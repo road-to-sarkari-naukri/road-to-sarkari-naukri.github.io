@@ -6843,7 +6843,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.1.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.2.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -7069,12 +7069,13 @@ const planOf = id => PLANS.find(p => p.id === id) || OLD_PLANS.find(p => p.id ==
 const TIERS = ['Free', 'Pro', 'Pro', 'Pro', 'Pro'];
 // [key, name, what it gives, lowest tier]
 const FEATURES = [
-  ['free', 'Daily practice & job guides', '30 practice MCQs a day, the daily quiz, all 100 job guides and test patterns', 0],
+  ['free', 'A free taste & job guides', '15 practice MCQs a day, the daily quiz, the first notes of each subject, all 100 job guides and test patterns', 0],
   ['practice', 'Unlimited practice', 'Every MCQ with explanations, no daily limit', 1],
   ['topic', 'Topic tests', '20 questions on any topic, timed', 1],
+  ['notes', 'Short notes for every topic', 'The points tests repeat, topic by topic, read or listen', 1],
   ['papers', 'Real past papers', 'Every real FPSC, PPSC, KPPSC, SPSC, BPSC, ETEA and NTS question, practised or timed', 1],
   ['vault', 'Mistake Vault and drills', 'Every wrong answer saved and re-tested, in the Vault or a Marathon', 1],
-  ['marathon', 'Long Marathons', 'Marathons of 50 to 200 MCQs, up to a full paper', 1],
+  ['marathon', 'Long Marathons', 'Marathons longer than 10 MCQs, up to a full paper', 1],
   ['cards', 'Unlimited flashcards', 'Spaced-repetition cards for facts that are tested every year', 1],
   ['mock', 'Full mock tests', 'Your job\'s test pattern: same number of MCQs, time and negative marking', 2],
   ['subject', 'Subject tests', 'Timed tests in any single subject', 2],
@@ -7083,7 +7084,7 @@ const FEATURES = [
   ['grand', '20 Grand Tests', 'Fixed full papers, the same for every student — compare honestly', 3],
   ['all', 'Every course', 'Switch between all 13 test patterns (police, teachers, FPSC, CSS...)', 3]];
 const FEAT = Object.fromEntries(FEATURES.map(f => [f[0], f]));
-const FREE_DAILY = 30;
+const FREE_DAILY = 15;        // 15 Dec (the owner): the free tier is a taste
 const PLAN_TIER = Object.fromEntries(PLANS.concat(OLD_PLANS).map(p => [p.id, p.tier]));
 const TRIAL_H = () => { const o = (CFG.site || {}).trialHours, h = o != null ? o : PAY().trialHours; return h != null ? Math.max(0, Math.min(+h || 0, 72)) : 1; };
 function trialLeft() { if (!S.trial) return 0; return Math.max(0, Math.min(S.trial.until, S.trial.at + TRIAL_H() * 3600e3) - Date.now()); }
@@ -7541,7 +7542,7 @@ function dueCards() { const now = Date.now(); return BANK.cards.filter(c => { co
 function cardDay() { if (!S.cardDay || S.cardDay.d !== today()) S.cardDay = { d: today(), n: 0 }; return S.cardDay; }
 let CD = null;
 V.cards = () => {
-  if (!CD) { const due = dueCards(), lim = has('cards') ? 60 : 20, fresh = BANK.cards.filter(c => !S.cards[c.id]).filter(c => courseOf().split.some(([s]) => (TOPIC[c.t] || {}).s === s));
+  if (!CD) { const due = dueCards(), lim = has('cards') ? 60 : 10, fresh = BANK.cards.filter(c => !S.cards[c.id]).filter(c => courseOf().split.some(([s]) => (TOPIC[c.t] || {}).s === s));
     CD = { list: shuffle(due).concat(shuffle(fresh).slice(0, Math.max(0, lim - cardDay().n))).slice(0, 30), i: 0, flip: false }; }
   const c = CD.list[CD.i];
   if (!c) { CD = null; return { title: 'Flashcards', html: '<div class="card empty">🎉 Done for now. Cards you found hard come back sooner.<br><br><button class="btn pri" data-tab="practice">Back to practice</button></div>' }; }
@@ -7804,9 +7805,12 @@ ACT.roadGo = a => { const [k, v] = String(a).split(':'); if (k === 'go') go(v); 
 
 ;
 /* src/app/learn.js */
-/* Notes: the points tests repeat, for every topic — read, listen, then practise that topic. Free for everyone. */
+/* Notes: the points tests repeat, for every topic — read, listen, then practise that topic. Since 15 Dec the first topic
+   of each subject is free as a taste; the rest open with any pass (feature notes). */
+const notesFree = id => { const t = TOPIC[id]; return !!t && SUBJ[t.s].topics.map(([x]) => x).find(x => NOTES[x]) === id; };
 V.notes = p => {
   const t = TOPIC[p.arg]; if (!t) return V.practice();
+  if (!has('notes') && !notesFree(t.id)) { need('notes'); return V.subject({ arg: t.s }); }
   const s = SUBJ[t.s], pts = NOTES[t.id] || [], ts = s.topics.map(([id]) => id), i = ts.indexOf(t.id), next = ts[i + 1];
   S.notesSeen = S.notesSeen || {}; if (!S.notesSeen[t.id]) { S.notesSeen[t.id] = Date.now(); save(); }
   return { title: 'Notes', html: '<div class="crumbs"><a data-tab="practice">Practice</a> › <a data-go="subject" data-arg="' + s.id + '">' + esc(s.n) + '</a></div>' +
@@ -9099,11 +9103,11 @@ function deEmoji7(root) {
 
 ;
 /* src/app/ma7.js */
-/* v7 (Dec 2026): what Marathon needs from Road to Sarkari Naukri. Free: 30 practice questions a day. Since 15 Dec
-   (the owner approved) real past papers, mistake drills and Marathons of 50+ MCQs need a pass; MARA_GATES is the one
+/* v7 (Dec 2026): what Marathon needs from Road to Sarkari Naukri. Free: 15 practice questions a day. Since 15 Dec
+   (the owner approved) real past papers, mistake drills and Marathons of more than 10 MCQs need a pass; MARA_GATES is the one
    place to change that (big: [count, feature]). Presets follow the
    test patterns in src/data/courses.js (FPSC cuts 0.25 a wrong answer; PPSC differs by post, so it starts with none). */
-const MARA_GATES = { daily: true, past: 'papers', mist: 'vault', big: [50, 'marathon'] };
+const MARA_GATES = { daily: true, past: 'papers', mist: 'vault', big: [11, 'marathon'] };
 const srkSubjOk7 = s => SUBJ[s] && topicsOf(s).length;
 const srkSplit7 = c => (c.split || []).filter(([s]) => srkSubjOk7(s));
 const MA = {
@@ -10210,6 +10214,8 @@ const UR_RX = [
   'No Marathon yet. Your scores will show here.': 'ابھی کوئی میراتھن نہیں۔ آپ کے اسکور یہاں نظر آئیں گے۔', 'By subject': 'مضمون وار', 'Backup & restore': 'بیک اپ اور بحالی',
     '# real MCQs': '# اصل MCQs', '# · Pro': '# · پرو', 'Open with any pass.': 'کسی بھی پاس سے کھلتا ہے۔',
   '#-Q Marathons need Pro': '#-سوال کی میراتھن کے لیے پرو چاہیے', 'Free: up to # questions a Marathon.': 'مفت: ایک میراتھن میں # سوال تک۔',
+  'Short notes for every topic': 'ہر موضوع کے مختصر نوٹس', 'The points tests repeat, topic by topic, read or listen': 'وہ نکات جو ٹیسٹ میں بار بار آتے ہیں، موضوع وار، پڑھیں یا سنیں',
+  'Marathons longer than # MCQs, up to a full paper': '# سے زیادہ MCQs کی میراتھن، پورے پرچے تک',
   'Mistake Vault and drills': 'غلطیوں کا خزانہ اور مشقیں', 'Long Marathons': 'لمبی میراتھن', 'Marathons of # to # MCQs, up to a full paper': '#1 سے #2 MCQs کی میراتھن، پورے پرچے تک',
   'Every real FPSC, PPSC, KPPSC, SPSC, BPSC, ETEA and NTS question, practised or timed': 'FPSC، PPSC، KPPSC، SPSC، BPSC، ETEA اور NTS کا ہر اصل سوال، پریکٹس یا وقت کے ساتھ',
   'Every wrong answer saved and re-tested, in the Vault or a Marathon': 'ہر غلط جواب محفوظ اور دوبارہ ٹیسٹ، خزانے میں یا میراتھن میں',

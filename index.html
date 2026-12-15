@@ -664,6 +664,111 @@ input,select,textarea{font-family:var(--f-ui);color:var(--tx)}
 main.enter,main{animation:in7 .2s ease both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media (max-width:360px){.src7{grid-template-columns:1fr}.hh7 h2{font-size:23px;line-height:29px}.stats7 b{font-size:14px}}
+/* v8 (15 Dec 2026): the premium layer, shared by Road to Sarkari Naukri and Road to MBBS (each sets its own stage colours
+   in the first rule). A dark stage with one accent and a soft glow, large confident headings, tactile buttons,
+   calm cards. Pure CSS, no images: fast on 2-4 GB Android phones. Motion is off under prefers-reduced-motion. */
+:root{--st-bg:#0A1424;--st-bg2:#13243C;--st-line:rgba(255,255,255,.10);--st-tx:#F3F6FB;--st-tx2:#AEBBCE;--st-acc:#F5B942;--st-acc-rgb:245,185,66;--st-acc-lip:#B07A12;--st-on-acc:#1C1404;--st-gold:#FFE2A0}
+/* ---------- tactile button (Duolingo's pressed edge, Brilliant's single accent) ---------- */
+.b8{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:14px;cursor:pointer;
+  font:700 16.5px/22px var(--f-ui);letter-spacing:.1px;background:var(--st-acc);color:var(--st-on-acc);box-shadow:0 4px 0 var(--st-acc-lip),0 10px 28px rgba(var(--st-acc-rgb),.28);
+  transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent}
+.b8 .ic7{width:20px;height:20px}
+.b8:active{transform:translateY(4px);box-shadow:0 0 0 var(--st-acc-lip),0 4px 14px rgba(var(--st-acc-rgb),.2)}
+/* ---------- the landing ---------- */
+.w8{margin:-10px -14px 0;padding-bottom:calc(24px + env(safe-area-inset-bottom));font-family:var(--f-ui);color:var(--tx)}
+.w8stage{position:relative;overflow:hidden;color:var(--st-tx);background:radial-gradient(120% 60% at 85% -5%,rgba(var(--st-acc-rgb),.30),transparent 60%),radial-gradient(90% 50% at -10% 30%,rgba(var(--st-acc-rgb),.10),transparent 65%),linear-gradient(180deg,var(--st-bg2),var(--st-bg));
+  padding:calc(16px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px}
+.w8stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.w8stage>*{position:relative}
+.w8top{display:flex;align-items:center;gap:10px;font:700 15px/20px var(--f-ui)}
+.w8logo{width:34px;height:34px;flex:none;display:block}.w8logo svg{width:100%;height:100%}
+.w8top b{flex:1}
+.w8tag{font:700 11px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--st-acc);border:1px solid rgba(var(--st-acc-rgb),.45);background:rgba(var(--st-acc-rgb),.10);border-radius:99px;padding:7px 10px}
+.w8eye{margin:28px 0 10px;font:700 12px/16px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--st-acc)}
+.w8eye.d{margin:0 0 8px;color:var(--pri)}
+.w8h{margin:0 0 14px;font:700 35px/40px var(--f-disp);letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.w8h em{font-style:normal;color:var(--st-acc);background:linear-gradient(90deg,var(--st-acc),var(--st-gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.w8sub{margin:0 0 22px;font:400 16px/25px var(--f-ui);color:var(--st-tx2)}
+.w8sub b{color:var(--st-tx);font-weight:600}
+.w8terms{display:block;margin:12px 0 0;font:500 13px/18px var(--f-ui);color:var(--st-tx2);text-align:center}
+.w8terms .ic7{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:5px;color:var(--st-acc)}
+/* try one real question */
+.w8try{margin:24px 0 0;padding:16px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid var(--st-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.w8k{display:flex;align-items:center;gap:6px;font:700 11.5px/16px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--st-gold)}
+.w8k .ic7{width:15px;height:15px}
+.w8q{display:block;margin:10px 0 12px;font:600 16px/23px var(--f-ui);color:#fff}
+.w8opts{display:grid;gap:8px}
+.w8o{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--st-tx);font:500 14.5px/20px var(--f-ui);text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.w8o:active{transform:scale(.985)}
+.w8o i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 12px/1 var(--f-num);font-style:normal;background:rgba(255,255,255,.08);color:var(--st-tx2)}
+.w8o.ok{border-color:#34D399;background:rgba(52,211,153,.16)}.w8o.ok i{background:#34D399;color:#04261A}
+.w8o.bad{border-color:#FB7185;background:rgba(251,113,133,.14)}.w8o.bad i{background:#FB7185;color:#3A0A12}
+.w8o.dim{opacity:.55}.w8o:disabled{cursor:default}
+.w8res{display:block;margin:12px 0 0;font:400 13.5px/20px var(--f-ui);color:var(--st-tx2)}
+.w8res .ic7{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.w8res.ok .ic7,.w8res.ok b{color:#34D399}.w8res.bad .ic7,.w8res.bad b{color:#FB7185}
+.w8sk{height:18px;border-radius:8px;margin:12px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06));background-size:200% 100%;animation:w8sh 1.2s linear infinite}
+.w8sk.s{height:44px}
+@keyframes w8sh{to{background-position:-200% 0}}
+.w8stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:22px 0 0;border-radius:16px;overflow:hidden;background:var(--st-line);border:1px solid var(--st-line)}
+.w8stats div{background:var(--st-bg);padding:14px 14px 12px}
+.w8stats b{display:block;font:700 22px/28px var(--f-num);color:#fff;letter-spacing:-.01em}
+.w8stats small{display:block;font:500 12px/16px var(--f-ui);color:var(--st-tx2);margin-top:2px}
+/* sections on the page */
+.w8sec{padding:30px 20px 0}
+.w8h2{margin:0 0 16px;font:700 25px/31px var(--f-disp);letter-spacing:-.015em;color:var(--tx);text-wrap:balance}
+.w8grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w8f{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--bd);box-shadow:var(--sh-card)}
+.w8f b{font:650 15px/20px var(--f-ui);color:var(--tx)}
+.w8f small{font:400 12.5px/17px var(--f-ui);color:var(--tx2)}
+.w8fi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri);margin-bottom:4px}
+.w8fi .ic7{width:20px;height:20px}
+.w8pro{position:absolute;top:12px;right:12px;font:700 10px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--pro);background:var(--pro-bg);border:1px solid var(--pro-bd);border-radius:99px;padding:4px 7px}
+.w8steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.w8steps li{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--bd)}
+.w8steps i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--f-num);font-style:normal;background:var(--pri);color:var(--on-pri)}
+.w8steps b{display:block;font:650 15.5px/21px var(--f-ui);color:var(--tx)}
+.w8steps small{display:block;font:400 13.5px/19px var(--f-ui);color:var(--tx2);margin-top:2px}
+.w8sec .card.wq{margin:0;border-radius:18px!important}
+.w8end{margin:30px 16px 0;padding:24px 18px 18px;border-radius:24px;color:var(--st-tx);background:radial-gradient(100% 80% at 100% 0%,rgba(var(--st-acc-rgb),.28),transparent 60%),var(--st-bg)}
+.w8end .w8h2{color:#fff;margin-bottom:18px}
+.w8price{margin:14px 0 0;font:500 13.5px/20px var(--f-ui);color:var(--st-tx2);text-align:center}
+.w8end .fine{margin:16px 0 0;color:var(--st-tx2);opacity:.8;font-size:11.5px;line-height:16px;text-align:center}
+/* entrance: three short steps */
+@media (prefers-reduced-motion:no-preference){
+  .w8top,.w8eye,.w8h,.w8sub{animation:w8up .5s cubic-bezier(.2,.8,.2,1) both}
+  .w8eye{animation-delay:.05s}.w8h{animation-delay:.1s}.w8sub{animation-delay:.16s}
+  .w8stage>.b8,.w8stage>.w8terms{animation:w8up .5s .22s cubic-bezier(.2,.8,.2,1) both}
+  .w8try,.w8stats{animation:w8up .55s .3s cubic-bezier(.2,.8,.2,1) both}
+  .w8stage .b8{animation:w8up .5s .22s cubic-bezier(.2,.8,.2,1) both,w8glow 2.8s 1.2s ease-in-out infinite}
+}
+@keyframes w8up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes w8glow{50%{box-shadow:0 4px 0 var(--st-acc-lip),0 12px 36px rgba(var(--st-acc-rgb),.45)}}
+@media (prefers-reduced-motion:reduce){.w8sk{animation:none}}
+@media (max-width:360px){.w8h{font-size:30px;line-height:35px}.w8stage{padding-left:16px;padding-right:16px}.w8sec{padding-left:16px;padding-right:16px}.w8stats b{font-size:19px}}
+/* ---------- the everyday Home: the same stage for the top card ---------- */
+.hh7{color:var(--st-tx);border:0!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important;background:radial-gradient(110% 80% at 100% 0%,rgba(var(--st-acc-rgb),.28),transparent 60%),linear-gradient(180deg,var(--st-bg2),var(--st-bg))!important}
+.hh7 .k7{color:var(--st-acc)!important}
+.hh7 h2{color:#fff!important;letter-spacing:-.015em}
+.hh7 p,.hh7 small{color:var(--st-tx2)}
+.hh7 .hstat7 b,.hh7 .stats7 b{color:#fff}
+.hh7 .bar7l{background:rgba(255,255,255,.12)}
+.hh7 .bar7l i{background:linear-gradient(90deg,var(--st-acc),var(--st-gold))}
+.hh7 .btn7.ghost{color:var(--st-acc);border-color:rgba(var(--st-acc-rgb),.45)}
+.gt7{border-radius:18px;transition:transform .12s ease}
+.gt7:active{transform:scale(.98)}
+.gt7.feat{background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.22),transparent 55%),var(--pri)}
+/* ---------- Sarkari: the landing sits inside the Home, and the everyday hero takes the same stage ---------- */
+:not(.w8)>.w8stage{margin:-14px -16px 0}
+:not(.w8)>.w8sec{padding:28px 0 0}
+:not(.w8)>.w8end{margin:28px 0 8px}
+.w8after{height:22px}
+.w8top .lang,.w8top button{flex:none}
+.w8h{font-family:var(--f-disp);font-weight:700}
+.hx{background:radial-gradient(120% 70% at 90% -10%,rgba(var(--st-acc-rgb),.22),transparent 60%),linear-gradient(180deg,var(--st-bg2),var(--st-bg))!important;box-shadow:0 12px 32px rgba(10,20,36,.25)!important}
+.hx-h span{font-family:var(--f-disp);letter-spacing:-.015em}
+.hx-stats b{color:#fff}
+.hx-pass{border-color:rgba(var(--st-acc-rgb),.5)!important;color:var(--st-gold)!important;background:rgba(var(--st-acc-rgb),.10)!important}
 </style>
 </head>
 <body>
@@ -6843,7 +6948,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.2.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.3.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9652,6 +9757,72 @@ V.progress = () => {
 };
 
 ;
+/* src/app/v8.js */
+/* v8 (15 Dec 2026): the premium front door for a first visit. A blend of the best learning sites (research note:
+   project files research/premium-design-direction.md): a dark stage with one accent (Brilliant, MasterClass), an
+   outcome headline that names the tests (Magoosh), one real past-paper MCQ to try before anything else (Brilliant),
+   only real counts, offer terms right under the button, tactile buttons (Duolingo). An independent study app: no
+   state green, no crescent, no emblems. Prices and Pro gating are unchanged: the price line reads PLANS. */
+
+let W8 = { pick: null };
+const w8past = () => BANK.qs.filter(q => q.src && TOPIC[q.t] && !HIDE[q.id]);
+// one real past-paper question, short enough for a 360px phone; the same on every phone
+const w8q = (() => { let c; return () => {
+  if (c !== undefined) return c;
+  const q = w8past().filter(x => x.q.length >= 30 && x.q.length <= 105 && !/all of|none of|both|except|_{2,}/i.test(x.q)).map(x => present(x, seeded('w8' + x.id)))
+    .find(x => x.o.every(o => String(o).length <= 32 && !/all of|none of|both/i.test(o)));
+  return (c = q || null);
+}; })();
+const w8demo = () => {
+  const q = w8q(); if (!q) return '';
+  const done = W8.pick != null;
+  return '<div class="w8try"><small class="w8k">' + ic7('spark') + 'Try one · ' + esc(q.src) + '</small><b class="w8q notr">' + esc(q.q) + '</b>' +
+    '<div class="w8opts">' + q.o.map((o, i) => '<button class="w8o' + (done ? (i === q.a ? ' ok' : i === W8.pick ? ' bad' : ' dim') : '') + '"' + (done ? ' disabled' : ' data-act="w8ans" data-arg="' + i + '"') + '><i>' + 'ABCD'[i] + '</i><span class="notr">' + esc(o) + '</span></button>').join('') + '</div>' +
+    (done ? '<p class="w8res ' + (W8.pick === q.a ? 'ok' : 'bad') + '">' + (W8.pick === q.a ? ic7('check') + '<b>Correct.</b>' : ic7('x') + '<b>The answer is ' + 'ABCD'[q.a] + '.</b>') +
+      ' <span>This is one of ' + fmt(w8past().length) + ' real past-paper MCQs inside.</span></p>' : '') + '</div>';
+};
+ACT.w8ans = a => { W8.pick = +a; track('w8_try'); render(); };
+const w8new = () => !S.job && !Object.keys(S.seen || {}).length && !(S.tests || []).length;
+
+function w8landing() {
+  const month = PLANS.find(x => x.d <= 31), year = PLANS.find(x => x.year), np = w8past().length;
+  const trial = TRIAL_H() ? 'Pick your job and everything opens for your first ' + (TRIAL_H() === 1 ? 'hour' : TRIAL_H() + ' hours') + '. No card, no sign-up.' : 'Free to start. No card, no sign-up.';
+  const cta = t => '<button class="b8 big" data-go="pickjob">' + t + ic7('arrow') + '</button><p class="w8terms">' + ic7('shield') + '<span>' + esc(trial) + '</span></p>';
+  const feat = (icon, h, s, pro) => '<div class="w8f">' + (pro ? '<span class="w8pro">Pro</span>' : '') + '<span class="w8fi">' + ic7(icon) + '</span><b>' + h + '</b><small>' + s + '</small></div>';
+  const step = (n, h, s) => '<li><i>' + n + '</i><div><b>' + h + '</b><small>' + s + '</small></div></li>';
+  return '<section class="w8stage"><div class="w8top"><span class="w8logo">' + LOGO + '</span><b>Road to Sarkari Naukri</b>' + langBtn() + '</div>' +
+    '<p class="w8eye">FPSC · PPSC · KPPSC · SPSC · Police · CSS</p>' +
+    '<h1 class="w8h">Your government job starts with <em>one test.</em> Walk in ready.</h1>' +
+    '<p class="w8sub">Find the jobs you qualify for, then practise the real test pattern: ' + fmt(np) + ' real past-paper MCQs, full mock papers on the real clock, and 4,500+ MCQs with explanations.</p>' +
+    cta('Find my job and start free') + w8demo() +
+    '<div class="w8stats"><div><b>' + JOBS.length + '</b><small>jobs explained</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div><div><b>' + fmt(np) + '</b><small>real past-paper MCQs</small></div><div><b>4,500+</b><small>MCQs with answers</small></div></div>' +
+    '</section><!--/hero-->' +
+    '<section class="w8sec"><p class="w8eye d">Why students switch</p><h2 class="w8h2">Everything between you and the job letter, in one app.</h2><div class="w8grid">' +
+      feat('target', 'Jobs you qualify for', 'By your education, age and province, with the pay scale.') +
+      feat('hall', 'Your exact test', 'The commission’s real pattern, subjects and clock.') +
+      feat('file', 'Real past papers', 'FPSC, PPSC, KPPSC, SPSC, BPSC, CSS and more.', 1) +
+      feat('timer', 'Marathon', 'Pick your subjects, your count and your time.') +
+      feat('chart', 'Readiness score', 'See how close you are, subject by subject.') +
+      feat('book', 'Short notes', 'The points tests repeat, topic by topic.', 1) +
+    '</div></section>' +
+    '<section class="w8sec"><p class="w8eye d">How it works</p><h2 class="w8h2">Three steps to selection.</h2><ol class="w8steps">' +
+      step(1, 'Pick your job', 'See who can apply, the test, the pay and the stages.') +
+      step(2, 'Practise the real pattern', 'A daily plan for your exact test, with explanations.') +
+      step(3, 'Sit full mock papers', 'On the real clock, until test day feels familiar.') +
+    '</ol></section>' +
+    '<section class="w8end"><h2 class="w8h2">The next merit list could have your name on it.</h2>' + cta('Find my job and start free') +
+      (month ? '<p class="w8price">One Pro pass opens everything: Rs ' + fmt(month.p) + ' for a month' + (year ? ', or Rs ' + fmt(year.p) + ' for a full year' : '') + '. The daily practice stays free.</p>' : '') + '</section>' +
+    '<div class="w8after"></div>';
+}
+{ const _home8 = V.home; V.home = p => {
+  const r = _home8(p); if (!r || !r.html || !w8new()) return r;
+  const a = r.html.indexOf('<section class="hx"'), b = r.html.indexOf('<!--/hero-->');
+  if (a < 0 || b < 0) return r;
+  r.html = r.html.slice(0, a) + w8landing() + r.html.slice(b + '<!--/hero-->'.length);
+  return r;
+}; V.welcome = V.home; }
+
+;
 /* src/app/ur.js */
 /* Urdu names (3.1). Job, category, test and stage names in Urdu, keyed by id so a new English wording never breaks
    them. Acronyms (FPSC, PPSC, BPS-11, MCQs) stay in English letters, the way the adverts print them. */
@@ -9760,6 +9931,30 @@ const UR_TEXT = {
   '# min': '# منٹ', '# h # min': '# گھنٹے # منٹ', '# days': '# دن', '# day': '# دن', '# weeks': '# ہفتے', '# hours': '# گھنٹے', '# hour': '# گھنٹہ',
   '# jobs': '# نوکریاں', '# job': '# نوکری', '# MCQs': '# MCQs', '# questions': '# سوال', '# question': '# سوال', '# stages': '# مراحل', '# stage': '# مرحلہ',
   '# post': '# پوسٹ', '# posts': '# پوسٹیں', '# reviews': '# ریویوز', '# review': '# ریویو', '# stars': '# ستارے', '# star': '# ستارہ', 'Rs #': '# روپے',
+  /* v8: the front door for a first visit */
+  'Try one': 'ایک حل کریں', 'Correct.': 'درست۔', 'The answer is A.': 'درست جواب A ہے۔', 'The answer is B.': 'درست جواب B ہے۔', 'The answer is C.': 'درست جواب C ہے۔', 'The answer is D.': 'درست جواب D ہے۔',
+  'This is one of # real past-paper MCQs inside.': 'یہ اندر موجود # اصل پچھلے پرچوں کے MCQs میں سے ایک ہے۔',
+  'Your government job starts with {a} Walk in ready.': 'آپ کی سرکاری نوکری {a} سے شروع ہوتی ہے۔ پوری تیاری کے ساتھ جائیں۔', 'one test.': 'ایک ٹیسٹ',
+  'Find the jobs you qualify for, then practise the real test pattern: # real past-paper MCQs, full mock papers on the real clock, and #+ MCQs with explanations.':
+    'وہ نوکریاں ڈھونڈیں جن کے آپ اہل ہیں، پھر اصل ٹیسٹ پیٹرن پر پریکٹس کریں: # اصل پچھلے پرچوں کے MCQs، اصل وقت کے ساتھ پورے ماک پرچے، اور وضاحت کے ساتھ #+ MCQs۔',
+  'Find my job and start free': 'اپنی نوکری ڈھونڈیں اور مفت شروع کریں',
+  'Pick your job and everything opens for your first hour. No card, no sign-up.': 'اپنی نوکری چنیں، پہلے ایک گھنٹے کے لیے سب کچھ کھل جائے گا۔ نہ کارڈ، نہ سائن اپ۔',
+  'Pick your job and everything opens for your first # hours. No card, no sign-up.': 'اپنی نوکری چنیں، پہلے # گھنٹوں کے لیے سب کچھ کھل جائے گا۔ نہ کارڈ، نہ سائن اپ۔',
+  'Free to start. No card, no sign-up.': 'شروع کرنا مفت ہے۔ نہ کارڈ، نہ سائن اپ۔',
+  'jobs explained': 'نوکریوں کی مکمل معلومات', 'real past-paper MCQs': 'اصل پچھلے پرچوں کے MCQs', 'MCQs with answers': 'جوابات کے ساتھ MCQs',
+  'Why students switch': 'طلبہ یہ ایپ کیوں چنتے ہیں', 'Everything between you and the job letter, in one app.': 'نوکری کے لیٹر تک کا پورا راستہ، ایک ہی ایپ میں۔',
+  'Jobs you qualify for': 'وہ نوکریاں جن کے آپ اہل ہیں', 'By your education, age and province, with the pay scale.': 'آپ کی تعلیم، عمر اور صوبے کے حساب سے، تنخواہ کے اسکیل کے ساتھ۔',
+  'Your exact test': 'آپ کا اصل ٹیسٹ', 'The commission’s real pattern, subjects and clock.': 'کمیشن کا اصل پیٹرن، مضامین اور وقت۔',
+  'Real past papers': 'اصل پچھلے پرچے', 'FPSC, PPSC, KPPSC, SPSC, BPSC, CSS and more.': 'FPSC، PPSC، KPPSC، SPSC، BPSC، CSS اور مزید۔',
+  'Pick your subjects, your count and your time.': 'اپنے مضامین، سوالوں کی تعداد اور وقت خود چنیں۔',
+  'Readiness score': 'تیاری کا اسکور', 'See how close you are, subject by subject.': 'دیکھیں آپ کتنے قریب ہیں، ہر مضمون میں۔',
+  'Short notes': 'مختصر نوٹس', 'The points tests repeat, topic by topic.': 'وہ نکات جو ٹیسٹوں میں بار بار آتے ہیں، ہر ٹاپک کے حساب سے۔',
+  'How it works': 'یہ کیسے کام کرتی ہے', 'Three steps to selection.': 'سلیکشن کے تین قدم۔',
+  'Pick your job': 'اپنی نوکری چنیں', 'See who can apply, the test, the pay and the stages.': 'دیکھیں کون درخواست دے سکتا ہے، ٹیسٹ، تنخواہ اور مراحل۔',
+  'Practise the real pattern': 'اصل پیٹرن پر پریکٹس کریں', 'A daily plan for your exact test, with explanations.': 'آپ کے اصل ٹیسٹ کے لیے روزانہ کا پلان، وضاحت کے ساتھ۔',
+  'Sit full mock papers': 'پورے ماک پرچے حل کریں', 'On the real clock, until test day feels familiar.': 'اصل وقت کے ساتھ، یہاں تک کہ ٹیسٹ کا دن جانا پہچانا لگے۔',
+  'The next merit list could have your name on it.': 'اگلی میرٹ لسٹ میں آپ کا نام ہو سکتا ہے۔',
+  'One Pro pass opens everything: Rs # for a month, or Rs # for a full year. The daily practice stays free.': 'ایک پرو پاس سب کچھ کھول دیتا ہے: ایک مہینے کے # روپے، یا پورے سال کے # روپے۔ روزانہ پریکٹس مفت رہتی ہے۔',
   /* the hero */
   'Find it · prepare for it · get selected': 'ڈھونڈیں · تیاری کریں · منتخب ہوں',
   'Good morning': 'صبح بخیر', 'Good afternoon': 'سہ پہر بخیر', 'Good evening': 'شام بخیر',

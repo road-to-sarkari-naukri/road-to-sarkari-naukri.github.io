@@ -460,6 +460,7 @@ header.top .logo{color:var(--pri)}
 .hx small{color:rgba(255,255,255,.82)}.hx-stats small{opacity:1;color:rgba(255,255,255,.78)}
 .card.css9{background:linear-gradient(150deg,#0c1a33 0%,#142a4f 60%,#1d3560 100%)!important;border-color:#2c4675!important;color:#eef3ff}
 .card.css9 .h2{color:#fff}.card.css9 p,.card.css9 .small{color:#c9d6f0}
+.pc6{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 /* v7 design system (Dec 2026, shared: keep identical in Road to MBBS and Road to Sarkari Naukri).
    Everything reads the tokens set in each app's tokens7.css: light by default, dark by the phone's setting or the
    student's own choice. Calm surfaces, one strong colour, 4px spacing, motion under 300 ms and none when the phone
@@ -6838,7 +6839,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.0.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.1.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -7051,12 +7052,13 @@ function splitFor(c) {
    the studio approves it from his phone's payment notification). The backend keeps 2 phones per pass.
    Plans reach the backend as "srk_<id>". Nothing is ever unlocked by the phone alone. */
 // Dec 2026 (the owner): every pass opens everything; the only choice is how long.
-// 10 Dec: 1 month Rs 1,499 (id b1; a1 at Rs 999 is an old pass), 6 months Rs 3,499, 1 year Rs 4,999 (shown as % off paying monthly; opens selected).
-const PLANS = [{ id: 'b1', n: '1 month', p: 1499, d: 30, tier: 4 }, { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4 },
-  { id: 'y1', n: '1 year', p: 4999, d: 365, tier: 4, tag: 'Best value', year: true }];
+// 10 Dec: 1 month Rs 1,499 (id b1), 6 months Rs 3,499, 1 year Rs 4,999 (shown as % off paying monthly; opens selected).
+// 15 Dec (the owner approved): 1 month back to Rs 999 (a1) and the 3-month pass Rs 1,999 (a3) is back; b1 is an old pass.
+const PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4 },
+  { id: 'a6', n: '6 months', p: 3499, d: 183, tier: 4 }, { id: 'y1', n: '1 year', p: 4999, d: 365, tier: 4, tag: 'Best value', year: true }];
 const DEF_PLAN = 'y1';
 // passes sold before keep the tier they were sold with
-const OLD_PLANS = [{ id: 'a1', n: '1 month', p: 999, d: 30, tier: 4 }, { id: 'a3', n: '3 months', p: 1999, d: 90, tier: 4 }, { id: 'w1', n: '7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: '30 days', p: 399, d: 30, tier: 2 },
+const OLD_PLANS = [{ id: 'b1', n: '1 month', p: 1499, d: 30, tier: 4 }, { id: 'w1', n: '7 days', p: 99, d: 7, tier: 1 }, { id: 'm1', n: '30 days', p: 399, d: 30, tier: 2 },
   { id: 'q3', n: '90 days', p: 799, d: 90, tier: 3 }, { id: 'life', n: 'Until you are selected', p: 1499, d: 0, tier: 4 }];
 const planOf = id => PLANS.find(p => p.id === id) || OLD_PLANS.find(p => p.id === id);
 // v7 (Dec 2026): one paid label everywhere; old passes keep their tier number
@@ -7066,7 +7068,9 @@ const FEATURES = [
   ['free', 'Daily practice & job guides', '30 practice MCQs a day, the daily quiz, all 100 job guides and test patterns', 0],
   ['practice', 'Unlimited practice', 'Every MCQ with explanations, no daily limit', 1],
   ['topic', 'Topic tests', '20 questions on any topic, timed', 1],
-  ['vault', 'Mistake Vault', 'Every wrong answer saved and re-tested', 1],
+  ['papers', 'Real past papers', 'Every real FPSC, PPSC, KPPSC, SPSC, BPSC, ETEA and NTS question, practised or timed', 1],
+  ['vault', 'Mistake Vault and drills', 'Every wrong answer saved and re-tested, in the Vault or a Marathon', 1],
+  ['marathon', 'Long Marathons', 'Marathons of 50 to 200 MCQs, up to a full paper', 1],
   ['cards', 'Unlimited flashcards', 'Spaced-repetition cards for facts that are tested every year', 1],
   ['mock', 'Full mock tests', 'Your job\'s test pattern: same number of MCQs, time and negative marking', 2],
   ['subject', 'Subject tests', 'Timed tests in any single subject', 2],
@@ -7828,8 +7832,8 @@ V.practice = p => {
 
 ;
 /* src/app/papers.js */
-/* Real past papers: every bank question that carries `src` (added with QP) is grouped by its paper. Free for
-   everyone, in the paper's own order: practise (answers at once) or sit it timed (1 minute a question). */
+/* Real past papers: every bank question that carries `src` (added with QP) is grouped by its paper. Pro since
+   15 Dec 2026 (feature `papers`; the owner's call), in the paper's own order: practise (answers at once) or sit it timed (1 minute a question). */
 const PAPERS = (() => {
   const m = {};
   BANK.qs.forEach(q => { if (q.src && !HIDE[q.id]) (m[q.src] = m[q.src] || []).push(q); });
@@ -7852,12 +7856,13 @@ V.papers = () => {
   return { title: 'Real papers', html:
     '<div class="card hero"><small class="mute">📜 REAL QUESTIONS</small><div class="h2">Past papers</div>' +
     '<p class="small" style="margin:8px 0 0">' + fmt(papersTotal()) + ' questions from real FPSC, PPSC, KPPSC, SPSC, BPSC, ETEA and NTS tests. Every answer was checked again by hand, ' +
-    'and wrong answers on preparation sites were corrected or left out. Free for everyone.</p></div>' +
+    'and wrong answers on preparation sites were corrected or left out.' + (has('papers') ? '' : ' <b>Open with any pass.</b>') + '</p></div>' +
     EXAMS.map(e => '<div class="sect notr">' + esc(e) + '</div><div class="card" style="padding:4px 14px">' + PAPERS.filter(p => p.exam === e).sort((a, b) => a.n.localeCompare(b.n)).map(row).join('') + '</div>').join('') +
     '<p class="small mute" style="padding:0 6px">Candidates and preparation sites reported these questions after each test. "Reported questions" come from PPSC tests without a known date. ' +
     'Spotted a mistake? Tap ⚑ Report on the question.</p>' };
 };
 ACT.paperGo = a => {
+  if (need('papers')) return;
   const [mode, id] = [a.slice(0, 1), a.slice(2)], p = paperBy(id); if (!p) return;
   const items = p.qs.map(q => Object.assign(present(q), { s: (TOPIC[q.t] || {}).s }));
   startQuiz({ items, title: p.exam + (p.n === 'Mixed subjects' ? '' : ' · ' + p.n), kind: 'paper', paper: p.id, mode: mode === 't' ? 'exam' : 'practice', min: mode === 't' ? p.qs.length : 0 });
@@ -8208,7 +8213,7 @@ function toolsHtml() {
     t('🎯', 'Job Finder', fits ? fits.length + ' fit you' : 'What can I apply for?', 'data-go="finder"') +
     t('🎂', 'Age check', 'Age on the last date', 'data-go="agecheck"') +
     t('💰', 'Pay scales', 'BPS 2026', 'data-go="pay"') +
-    (typeof PAPERS !== 'undefined' && PAPERS.length ? t('📜', 'Real papers', papersTotal() + ' · free', 'data-go="papers"') : '') +
+    (typeof PAPERS !== 'undefined' && PAPERS.length ? t('📜', 'Real papers', papersTotal() + (has('papers') ? ' real MCQs' : ' · Pro'), 'data-go="papers"') : '') +
     t('⚡', 'Daily quiz', S.daily[today()] != null ? 'Done today' : '10 MCQs · free', 'data-act="daily"') +
     t('🎤', 'Interview', 'What panels ask', 'data-go="interview"') +
     t('📰', 'Current affairs', '2024–26 MCQs', 'data-go="subject" data-arg="ca"') +
@@ -9090,10 +9095,11 @@ function deEmoji7(root) {
 
 ;
 /* src/app/ma7.js */
-/* v7 (Dec 2026): what Marathon needs from Road to Sarkari Naukri. Free stays as it is today: 30 practice questions a
-   day without a pass, and nothing else is locked; MARA_GATES is the one place to change that. Presets follow the
+/* v7 (Dec 2026): what Marathon needs from Road to Sarkari Naukri. Free: 30 practice questions a day. Since 15 Dec
+   (the owner approved) real past papers, mistake drills and Marathons of 50+ MCQs need a pass; MARA_GATES is the one
+   place to change that (big: [count, feature]). Presets follow the
    test patterns in src/data/courses.js (FPSC cuts 0.25 a wrong answer; PPSC differs by post, so it starts with none). */
-const MARA_GATES = { daily: true, past: null };
+const MARA_GATES = { daily: true, past: 'papers', mist: 'vault', big: [50, 'marathon'] };
 const srkSubjOk7 = s => SUBJ[s] && topicsOf(s).length;
 const srkSplit7 = c => (c.split || []).filter(([s]) => srkSubjOk7(s));
 const MA = {
@@ -9106,7 +9112,7 @@ const MA = {
   gen: t => generated(t, Math.random),
   past: () => BANK.qs.filter(q => q.src && TOPIC[q.t] && !HIDE[q.id] && !S.hidden[q.id]),
   pastLoad: cb => cb && cb(),
-  canPast: () => true,
+  canPast: () => !MARA_GATES.past || has(MARA_GATES.past),
   can: k => !k || has(k),
   present: q => Object.assign(present(q), { s: (TOPIC[q.t] || {}).s }),
   seen: id => !!S.seen[id],
@@ -9229,6 +9235,9 @@ function m7source(c) {
 const m7count = c => c.count === 'custom' ? Math.max(5, Math.min(200, +c.custom || 30)) : +c.count;
 function m7avail(c) { const s = m7source(c); return s.gen.length ? Infinity : s.list.length; }
 function m7limit() { return MA.pro() || !MA.gates.daily ? Infinity : MA.freeLeft(); }
+// optional gates (an app sets them in MARA_GATES): mist = mistake drills, big = [count, feature] for long Marathons
+const m7mistOk = () => !MA.gates.mist || MA.can(MA.gates.mist);
+const m7bigLocked = n => !!(MA.gates.big && n >= MA.gates.big[0] && !MA.pro() && !MA.can(MA.gates.big[1]));
 function m7draw(c, n) {
   const src = m7source(c);
   const split = c.split && c.source === 'all' ? c.split : null;
@@ -9269,7 +9278,7 @@ V.marathon = () => {
     (c.timing === 'total' ? '<div class="chips7 sm">' + [10, 20, 30, 45, 60, 90, 100, 120, 180, 200].map(v => '<button class="chip7' + (c.min == v ? ' on' : '') + '" data-act="m7set" data-arg="min:' + v + '">' + v + ' min</button>').join('') + '<button class="chip7" data-act="m7set" data-arg="min:' + n + '">1 min a Q</button></div>' : '') +
     (c.timing === 'perq' ? '<div class="chips7 sm">' + [30, 45, 60, 90].map(v => '<button class="chip7' + (c.perQ == v ? ' on' : '') + '" data-act="m7set" data-arg="perQ:' + v + '">' + v + ' s</button>').join('') + '</div>' : '');
   const src = '<div class="src7">' + [['all', 'All questions', 'layers'], ['past', 'Real past papers', 'file'], ['mist', 'My mistakes', 'redo'], ['unseen', 'Not seen yet', 'eye']].map(([k, l, ic]) =>
-    '<button class="sc7' + (c.source === k ? ' on' : '') + '" data-act="m7set" data-arg="source:' + k + '">' + ic7(ic) + '<span><b>' + l + '</b><small>' + (k === 'past' && !pastOk ? ic7('lock', 'lk7') + ' Pro' : srcN(k) + ' available') + '</small></span></button>').join('') + '</div>';
+    '<button class="sc7' + (c.source === k ? ' on' : '') + '" data-act="m7set" data-arg="source:' + k + '">' + ic7(ic) + '<span><b>' + l + '</b><small>' + ((k === 'past' && !pastOk) || (k === 'mist' && !m7mistOk()) ? ic7('lock', 'lk7') + ' Pro' : srcN(k) + ' available') + '</small></span></button>').join('') + '</div>';
   const subj = '<div class="chips7">' + subs.map(s => '<button class="chip7' + (!c.subj.length || c.subj.includes(s.id) ? ' on' : '') + '" data-act="m7subj" data-arg="' + s.id + '">' + m7e(s.n) + (s.few ? ' <span class="tag7">few Qs</span>' : '') + '</button>').join('') + '</div>' +
     '<details class="ch7"' + (c.ch.length ? ' open' : '') + '><summary>' + ic7('list') + ' Chapters' + (c.ch.length ? ' · ' + c.ch.length + ' picked' : ' · all') + '</summary>' +
     subs.filter(s => !c.subj.length || c.subj.includes(s.id)).map(s => '<div class="chg7"><small class="k7">' + m7e(s.n) + '</small><div class="chips7 sm">' + s.topics.map(([t, tn]) => '<button class="chip7' + (c.ch.includes(t) ? ' on' : '') + '" data-act="m7ch" data-arg="' + t + '">' + m7e(tn) + '</button>').join('') + '</div></div>').join('') + '</details>';
@@ -9277,6 +9286,7 @@ V.marathon = () => {
     '<div class="tgl7row"><span><b>Negative marking</b><small>' + (c.neg ? '−' + c.neg + ' for each wrong answer. Blanks cost nothing.' : 'Off: a wrong answer costs nothing.') + '</small></span>' + m7seg('neg', c.neg, [[0, 'Off'], [0.25, '−0.25']]) + '</div>';
   let cta, note = '';
   if (!avail) { cta = '<button class="btn7 pri" disabled>No questions here yet</button>'; note = '<button class="btn7 ghost sm" data-act="m7set" data-arg="source:all">Switch to All questions</button>'; }
+  else if (m7bigLocked(n)) { cta = '<button class="btn7 pri" data-act="m7big">' + ic7('lock') + ' ' + n + '-Q Marathons need Pro</button>'; note = '<small class="hint7">Free: up to ' + (MA.gates.big[0] - 1) + ' questions a Marathon.</small>'; }
   else if (lim <= 0) { cta = '<button class="btn7 pri" data-act="m7limit">' + ic7('lock') + ' Free questions done for today</button>'; }
   else { cta = '<button class="btn7 pri" data-act="m7start">' + (can < n ? 'Start ' + can + '-Q Marathon' : 'Start ' + n + '-Q Marathon') + '</button>';
     if (can < n) note = '<small class="hint7">' + (avail < n ? (avail === 1 ? 'Only 1 question matches. ' : 'Only ' + m7n(avail) + ' questions match. ') : '') + (lim < n && lim < avail ? 'Free today: ' + lim + ' questions left.' : '') + '</small>'; }
@@ -9291,7 +9301,8 @@ V.marathon = () => {
 function m7saveCfg() { m7put('cfg', M7.cfg); }
 ACT.m7set = a => {
   const [k, v] = String(a).split(':'), c = M7.cfg;
-  if (k === 'source' && v === 'past' && !MA.canPast()) { MA.needPro('past'); return; }
+  if (k === 'source' && v === 'past' && !MA.canPast()) { MA.needPro(MA.gates.past || 'past'); return; }
+  if (k === 'source' && v === 'mist' && !m7mistOk()) { MA.needPro(MA.gates.mist); return; }
   if (k === 'source' && v === 'past') MA.pastLoad(() => render());
   c[k] = ['count', 'min', 'perQ', 'neg'].includes(k) && v !== 'custom' ? +v : v;
   if (k === 'count' && v !== 'custom' && c.timing === 'total') c.min = Math.round(+v * MA.secPerQ / 60);
@@ -9309,9 +9320,12 @@ ACT.m7preset = id => {
   M7.cfg = c; m7saveCfg(); render();
 };
 ACT.m7limit = () => MA.needPro('daily');
+ACT.m7big = () => MA.needPro(MA.gates.big[1]);
 ACT.m7start = () => {
   const c = M7.cfg, n = Math.min(m7count(c), m7avail(c), m7limit());
   if (n <= 0) return;
+  if (m7bigLocked(m7count(c))) return ACT.m7big();
+  if (c.source === 'mist' && !m7mistOk()) return MA.needPro(MA.gates.mist);
   if (c.source === 'past' && !MA.past().length) { toast('Loading the real papers…'); MA.pastLoad(() => ACT.m7start()); return; }
   const items = m7draw(c, n); if (!items.length) { toast('No questions here yet'); return; }
   const p = MA.presets.find(x => x.id === c.preset);
@@ -9475,7 +9489,7 @@ V.m7res = () => {
     (dl != null ? '<span class="dl7 ' + (dl >= 0 ? 'up' : 'down') + '">' + ic7(dl >= 0 ? 'trend' : 'chart') + ' ' + (dl >= 0 ? '+' : '') + dl + ' vs your last ' + L.prev.length + '</span>' : '<span class="dl7">Your first Marathon is done.</span>') + '</div></div>' +
     '<div class="stats7"><div><b>' + L.acc + '%</b><small>accuracy</small></div><div><b>' + L.c + '/' + L.w + '/' + L.b + '</b><small>right / wrong / blank</small></div><div><b>' + L.spq + ' s</b><small>a question</small></div></div>';
   const wrongN = L.items.filter(x => x.p !== x.a).length;
-  const acts = '<div class="acts7"><button class="btn7 pri" data-act="m7retry"' + (wrongN ? '' : ' disabled') + '>' + ic7('redo') + ' Retry the ' + wrongN + ' I missed</button><div class="row7"><button class="btn7 sec" data-go="m7rev">' + ic7('eye') + ' Review answers</button>' +
+  const acts = '<div class="acts7"><button class="btn7 pri" data-act="m7retry"' + (wrongN ? '' : ' disabled') + '>' + ic7(m7mistOk() ? 'redo' : 'lock') + ' Retry the ' + wrongN + ' I missed</button><div class="row7"><button class="btn7 sec" data-go="m7rev">' + ic7('eye') + ' Review answers</button>' +
     '<a class="btn7 sec" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('I scored ' + L.net + '/' + L.n + ' (' + L.acc + '% accuracy) in a ' + L.n + '-question ' + MA.short + ' Marathon on ' + MA.name + '. Try one: ' + MA.url) + '">' + ic7('share') + ' Share</a></div></div>';
   const negCard = L.neg && L.w ? '<div class="card7 note7 warn"><b>' + ic7('alert') + ' Guessing cost you ' + (L.w * L.neg) + ' marks</b><p>' + L.w + ' wrong answers × ' + L.neg + '. ' + (L.b ? 'Your ' + L.b + ' blanks cost nothing. ' : '') + 'Without those guesses your score would be ' + L.c + '. Guess only when you can rule out two options.</p></div>' : '';
   const sub = Object.entries(L.subj).map(([s, x]) => { const p = Math.round(x.c * 100 / x.n); return '<div class="sb7"><div class="row7 sp"><span>' + m7e(MA.subjName(s)) + '</span><b>' + x.c + '/' + x.n + '</b></div><div class="bar7l"><i class="' + (p >= 70 ? 'good' : p >= 45 ? 'mid' : 'low') + '" style="transform:scaleX(' + (p / 100).toFixed(3) + ')"></i></div></div>'; }).join('');
@@ -9501,6 +9515,7 @@ ACT.m7retry = () => {
   const L = m7get('last', null); if (!L) return;
   const items = L.items.filter(x => x.p !== x.a).map(x => { const ord = m7shuf(x.o.map((_, i) => i)); return { id: x.id, t: x.t, s: x.s, q: x.q, o: ord.map(i => x.o[i]), a: ord.indexOf(x.a), e: x.e, src: x.src }; });
   if (!items.length) return;
+  if (!m7mistOk()) return MA.needPro(MA.gates.mist);
   const lim = m7limit(); if (lim <= 0) return MA.needPro('daily');
   m7begin({ title: 'Retry my mistakes', preset: 'retry', items: items.slice(0, lim), mode: 'study', timing: 'none', neg: 0, source: 'mist' });
 };
@@ -10189,6 +10204,11 @@ const UR_RX = [
   '# of # right': '#2 میں سے #1 درست', '#% of #': '#2 میں سے #1%', '# MCQs done': '# MCQs حل کیے', '# MCQ done': '# MCQ حل کیا', 'Save history': 'تاریخ محفوظ کریں', 'Load history': 'تاریخ واپس لائیں', '# min a Q': 'فی سوال # منٹ',
   '# for each wrong answer. Blanks cost nothing.': 'ہر غلط جواب پر #۔ خالی چھوڑنے پر کچھ نہیں کٹتا۔', 'day streak': 'دن مسلسل', accuracy: 'درستی',
   'No Marathon yet. Your scores will show here.': 'ابھی کوئی میراتھن نہیں۔ آپ کے اسکور یہاں نظر آئیں گے۔', 'By subject': 'مضمون وار', 'Backup & restore': 'بیک اپ اور بحالی',
+    '# real MCQs': '# اصل MCQs', '# · Pro': '# · پرو', 'Open with any pass.': 'کسی بھی پاس سے کھلتا ہے۔',
+  '#-Q Marathons need Pro': '#-سوال کی میراتھن کے لیے پرو چاہیے', 'Free: up to # questions a Marathon.': 'مفت: ایک میراتھن میں # سوال تک۔',
+  'Mistake Vault and drills': 'غلطیوں کا خزانہ اور مشقیں', 'Long Marathons': 'لمبی میراتھن', 'Marathons of # to # MCQs, up to a full paper': '#1 سے #2 MCQs کی میراتھن، پورے پرچے تک',
+  'Every real FPSC, PPSC, KPPSC, SPSC, BPSC, ETEA and NTS question, practised or timed': 'FPSC، PPSC، KPPSC، SPSC، BPSC، ETEA اور NTS کا ہر اصل سوال، پریکٹس یا وقت کے ساتھ',
+  'Every wrong answer saved and re-tested, in the Vault or a Marathon': 'ہر غلط جواب محفوظ اور دوبارہ ٹیسٹ، خزانے میں یا میراتھن میں',
   'Marathon history ': 'میراتھن کی تاریخ', 'CONTINUE YOUR MARATHON': 'اپنی میراتھن جاری رکھیں', 'TIME IS UP': 'وقت ختم', Continue: 'جاری رکھیں', Delete: 'حذف کریں', 'See my score': 'میرا اسکور دیکھیں'
 }; Object.keys(add).forEach(k => { if (!(k in UR_TEXT)) UR_TEXT[k] = add[k]; }); })();
 

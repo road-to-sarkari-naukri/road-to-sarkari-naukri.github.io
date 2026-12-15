@@ -25,7 +25,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Road to Sarkari Naukri — government jobs preparation</title>
-<meta name="description" content="Find the government jobs you can apply for in Pakistan and prepare for them: police, teachers, jail warder, customs, courts, FIA, patwari, FPSC, PPSC, KPPSC, SPSC, CSS and more. Test patterns, 4,500+ MCQs, timed mocks with negative marking.">
+<meta name="description" content="Find the government jobs you can apply for in Pakistan and prepare for them: police, teachers, jail warder, customs, courts, FIA, patwari, FPSC, PPSC, KPPSC, SPSC, CSS and more. Test patterns, 8,700+ MCQs, timed mocks with negative marking.">
 <meta name="theme-color" content="#1B3A5C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -6948,7 +6948,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.3.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.4.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -7116,7 +7116,7 @@ function present(q, R) {
 // n questions from one topic: unseen first, then the rest; generated topics mix fresh ones in
 function fromTopic(t, n, R, avoid) {
   const r = R || Math.random, out = [], used = avoid || new Set();
-  let pool = shuffle(fixedOf(t).filter(q => !used.has(q.id)), r);
+  let pool = shuffle(fixedOf(t).filter(q => !used.has(q.id) && !(R && q.x8)), r);
   if (!R) pool.sort((a, b) => (S.seen[a.id] ? 1 : 0) - (S.seen[b.id] ? 1 : 0));
   const genShare = hasGen(t) ? (pool.length ? 0.5 : 1) : 0;
   while (out.length < n) {
@@ -8225,7 +8225,7 @@ function heroHtml() {
     '<h2 class="hx-h">' + hi + (S.name ? ', ' + esc(S.name.split(' ')[0]) : '') + '.<span>' + (JOB[S.job] ? 'Your road to ' + esc(shortName(S.job)) + ' starts here.' : 'Which government job is right for you?') + '</span></h2>' +
     '<div class="hx-search tap" data-go="search" role="button">' + SEARCH_IC + '<span>Search ' + JOBS.length + ' jobs — police, teacher, patwari, FIA…</span></div>' +
     '<div class="hx-stats"><div><b>' + JOBS.length + '</b><small>jobs</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div>' +
-    '<div><b>4,500+</b><small>MCQs</small></div><div><b>' + SECTORS.length + '</b><small>categories</small></div></div></section><!--/hero-->';
+    '<div><b>8,700+</b><small>MCQs</small></div><div><b>' + SECTORS.length + '</b><small>categories</small></div></div></section><!--/hero-->';
 }
 function statusHtml() {
   return (trialLeft() && !payActive() ? '<div class="card glow">🎁 <b>Free trial:</b> everything is open for ' + leftText(trialLeft()) + '. <a class="tap" data-act="startMock">Take a full mock now →</a></div>' : '') +
@@ -9793,9 +9793,9 @@ function w8landing() {
   return '<section class="w8stage"><div class="w8top"><span class="w8logo">' + LOGO + '</span><b>Road to Sarkari Naukri</b>' + langBtn() + '</div>' +
     '<p class="w8eye">FPSC · PPSC · KPPSC · SPSC · Police · CSS</p>' +
     '<h1 class="w8h">Your government job starts with <em>one test.</em> Walk in ready.</h1>' +
-    '<p class="w8sub">Find the jobs you qualify for, then practise the real test pattern: ' + fmt(np) + ' real past-paper MCQs, full mock papers on the real clock, and 4,500+ MCQs with explanations.</p>' +
+    '<p class="w8sub">Find the jobs you qualify for, then practise the real test pattern: ' + fmt(np) + ' real past-paper MCQs, full mock papers on the real clock, and 8,700+ MCQs with explanations.</p>' +
     cta('Find my job and start free') + w8demo() +
-    '<div class="w8stats"><div><b>' + JOBS.length + '</b><small>jobs explained</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div><div><b>' + fmt(np) + '</b><small>real past-paper MCQs</small></div><div><b>4,500+</b><small>MCQs with answers</small></div></div>' +
+    '<div class="w8stats"><div><b>' + JOBS.length + '</b><small>jobs explained</small></div><div><b>' + EXPLORE_ORGS.length + '</b><small>commissions</small></div><div><b>' + fmt(np) + '</b><small>real past-paper MCQs</small></div><div><b>8,700+</b><small>MCQs with answers</small></div></div>' +
     '</section><!--/hero-->' +
     '<section class="w8sec"><p class="w8eye d">Why students switch</p><h2 class="w8h2">Everything between you and the job letter, in one app.</h2><div class="w8grid">' +
       feat('target', 'Jobs you qualify for', 'By your education, age and province, with the pay scale.') +
@@ -9821,6 +9821,27 @@ function w8landing() {
   r.html = r.html.slice(0, a) + w8landing() + r.html.slice(b + '<!--/hero-->'.length);
   return r;
 }; V.welcome = V.home; }
+
+;
+/* src/app/extra8.js */
+/* 4.4 (Dec 2026): more written questions in bank/extra.json, fetched once per build after the page opens, so the page
+   stays small. They join topic practice; seeded papers (daily quiz, grand tests) leave them out so every phone gets the
+   same paper whether or not the file has arrived. */
+const MORE_V = '8e73f116bb';
+let extraIn = 0;
+function loadExtra8() {
+  if (!MORE_V || extraIn) return;
+  fetch('bank/extra.json?v=' + MORE_V).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.questions || extraIn) return; extraIn = 1;
+    const have = new Set(BANK.qs.map(q => q.id));
+    d.questions.forEach(x => {
+      if (have.has(x.id) || !TOPIC[x.t]) return;
+      const q = { id: x.id, t: x.t, q: x.q, o: x.o, a: 0, e: x.e || '', x8: 1 };
+      BANK.qs.push(q); (BY_TOPIC[q.t] = BY_TOPIC[q.t] || []).push(q);
+    });
+  }).catch(() => { });
+}
+setTimeout(loadExtra8, 1500);
 
 ;
 /* src/app/ur.js */

@@ -675,7 +675,7 @@ main.enter,main{animation:in7 .2s ease both}
 .b8 .ic7{width:20px;height:20px}
 .b8:active{transform:translateY(4px);box-shadow:0 0 0 var(--st-acc-lip),0 4px 14px rgba(var(--st-acc-rgb),.2)}
 /* ---------- the landing ---------- */
-.w8{margin:-14px -16px 0;padding-bottom:calc(24px + env(safe-area-inset-bottom));font-family:var(--f-ui);color:var(--tx)}
+.w8{margin:0;overflow-x:hidden;padding-bottom:calc(24px + env(safe-area-inset-bottom));font-family:var(--f-ui);color:var(--tx)}
 .w8stage{position:relative;overflow:hidden;color:var(--st-tx);background:radial-gradient(120% 60% at 85% -5%,rgba(var(--st-acc-rgb),.30),transparent 60%),radial-gradient(90% 50% at -10% 30%,rgba(var(--st-acc-rgb),.10),transparent 65%),linear-gradient(180deg,var(--st-bg2),var(--st-bg));
   padding:calc(16px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 28px 28px}
 .w8stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
@@ -690,8 +690,8 @@ main.enter,main{animation:in7 .2s ease both}
 .w8h em{font-style:normal;color:var(--st-acc);background:linear-gradient(90deg,var(--st-acc),var(--st-gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .w8sub{margin:0 0 22px;font:400 16px/25px var(--f-ui);color:var(--st-tx2)}
 .w8sub b{color:var(--st-tx);font-weight:600}
-.w8terms{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 0;font:500 13px/18px var(--f-ui);color:var(--st-tx2);text-align:center}
-.w8terms .ic7{width:15px;height:15px;flex:none;color:var(--st-acc)}
+.w8terms{display:block;margin:12px 0 0;font:500 13px/18px var(--f-ui);color:var(--st-tx2);text-align:center}
+.w8terms .ic7{display:inline-block;width:15px;height:15px;vertical-align:-3px;margin-right:5px;color:var(--st-acc)}
 /* try one real question */
 .w8try{margin:24px 0 0;padding:16px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid var(--st-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .w8k{display:flex;align-items:center;gap:6px;font:700 11.5px/16px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--st-gold)}

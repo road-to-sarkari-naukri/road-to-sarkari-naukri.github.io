@@ -834,10 +834,12 @@ main.enter,main{animation:in7 .2s ease both}
    tiers?, label? }. me() = { dev, name, tier, inst, n, ok } with n/ok = today's answered/correct.
    - Each app's Home puts <div id="b9"></div> where the card goes; this file fills it (MutationObserver), so it needs
      no hook into the app's own render.
-   - Live (v3, backend 12.75): today's numbers go to the backend with /hello a few seconds after they change (at most
-     every 30 s, and when the page is hidden), and the board (GET /board) is fetched every 30 s while it is on screen
-     (every 2 minutes after 5 quiet minutes). The backend adds today's answers within ~15 s; the student's own row moves
-     at once on their phone. (v3: half the calls of v2 - Cloudflare's free plan counts every call and every row.)
+   - v4 (backend 12.85, Dec 2026): no polling. Today's numbers go to the backend with /hello at most every 60 s while
+     they change (and when the page is hidden). The board (GET /board) is fetched when Home opens, when the student
+     comes back after 5 minutes away, and when a tab is tapped (at most once a minute) - never on a timer. The
+     student's own row still moves at once on their phone. With fewer than 25 students (the backend's `few`), the
+     board card is hidden (adverts stay) and asked for again at most every hour. Cloudflare's free plan counts every
+     call and every row, and the old 30-second refresh was most of them.
      Tabs: Today (live), This week (rolling, today included), All time. An older backend (no
      `live`) still works: the first tab is then yesterday's best, as before.
    - Colours come from the app's own theme (--card, --fg/--ink, --mute, --line, --ac, --gold), light or dark.
@@ -888,7 +890,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     const c = C(), a = api(); if (!c || !a) return;
     let m; try { m = c.me() || {}; } catch (e) { return; }
     if (!m.dev || !(m.n > 0) || m.n === sentN) return;
-    if (!beacon && Date.now() - sentAt < 30e3) return;
+    if (!beacon && Date.now() - sentAt < 60e3) return;
     const body = JSON.stringify({ app: c.app, dev: m.dev, tier: m.tier || 0, inst: m.inst ? 1 : 0, n: m.n, ok: m.ok || 0, name: m.name || '' });
     sentN = m.n; sentAt = Date.now();
     if (beacon && navigator.sendBeacon) { try { navigator.sendBeacon(a + '/hello', body); return; } catch (e) { } }
@@ -897,12 +899,14 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   }
   const onScreen = () => !document.hidden && !!document.getElementById('b9');
 
-  function load(force) {
+  // how old the board may be before it is asked for again (ms): `fresh` on a tab tap, 2 minutes when Home is drawn
+  // again, 5 when the student comes back; a board with too few students waits an hour
+  function load(fresh) {
     const c = C(), a = api(); if (!c) return;
     const kb = 'b9_board_' + c.app, kp = 'b9_ads_' + c.app;
     if (!B) B = ls.get(kb); if (!P) P = ls.get(kp);
-    const quiet = Date.now() - changedAt > 5 * 60e3, every = quiet ? 120e3 : 30e3;
-    if (a && (force || Date.now() - bAt > every - 500)) {
+    const got = Math.max(bAt, (B && B.got) || 0), wait = B && B.few ? 3600e3 : fresh == null ? 120e3 : fresh;
+    if (a && Date.now() - got > wait) {
       bAt = Date.now();
       let dev = ''; try { dev = (c.me() || {}).dev || ''; } catch (e) { }
       fetch(a + '/board?app=' + c.app + '&dev=' + encodeURIComponent(dev), { cache: 'no-store' }).then(r => r.json()).then(o => {
@@ -978,7 +982,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       (mine ? '<div class="me9">' + mine + (tab === 'week' && (tot.week || {}).phones ? '<br>This week: ' + num(tot.week.phones) + ' students, ' + num(tot.week.answers) + ' answers, ' + num(tot.week.pro || 0) + ' with a pass.' : '') + '</div>' : '') +
       '<div class="row">' + (list.length > 5 ? '<button class="gh" data-b9="more">' + (open ? 'Show less' : 'See top 20') + '</button>' : '') +
       '<button class="' + (defName ? 'go' : 'gh') + '" data-b9="name">' + (defName ? 'Put my name on the board' : 'My name: ' + esc(me.name)) + '</button></div>' +
-      '<div class="ft">' + (live ? 'Live · updated ' + ago((B && B.got) || Date.now()) + ' · ranked by correct answers.' : 'Ranked by correct answers.') + ' Today you: ' + num(nToday) + ' answered, ' + num(okToday) + ' correct.</div>';
+      '<div class="ft">' + (live ? 'Updated ' + ago((B && B.got) || Date.now()) + ' (tap a tab to refresh) · ranked by correct answers.' : 'Ranked by correct answers.') + ' Today you: ' + num(nToday) + ' answered, ' + num(okToday) + ' correct.</div>';
   }
 
   function adsHtml() {
@@ -1004,15 +1008,15 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   function fill() {
     const el = document.getElementById('b9'); if (!el || !C()) return;
     style();
-    const a = adsHtml();
-    el.innerHTML = (a ? '<div class="a9">' + a + '</div>' : '') + '<div class="b9">' + boardHtml() + '</div>';
+    const a = adsHtml(), hide = !!(B && B.few);         // v4: too few students for a board worth showing
+    el.innerHTML = (a ? '<div class="a9">' + a + '</div>' : '') + (hide ? '' : '<div class="b9">' + boardHtml() + '</div>');
     el.dataset.f = '1';
   }
 
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('[data-b9t],[data-b9]'); if (!t || !t.closest('#b9')) return;
     e.preventDefault(); e.stopPropagation();
-    if (t.dataset.b9t) { tab = t.dataset.b9t; fill(); return; }
+    if (t.dataset.b9t) { tab = t.dataset.b9t; fill(); load(60e3); return; }
     if (t.dataset.b9 === 'more') { open = !open; fill(); return; }
     if (t.dataset.b9 === 'name') {
       const c = C(); let me = {}; try { me = c.me() || {}; } catch (e2) { }
@@ -1025,11 +1029,11 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
 
   function watch() {
     const el = document.getElementById('b9');
-    if (el && !el.dataset.f) { fill(); load(true); }
+    if (el && !el.dataset.f) { fill(); load(); }
   }
   new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(() => { send(); load(true); watch(); }, 3000);
-  // every 4 s: note a new answer, send it when due, refresh the board when due, and redraw this phone's own row
+  setTimeout(() => { send(); if (document.getElementById('b9')) load(0); watch(); }, 3000);
+  // every 4 s: note a new answer, send it when due, and redraw this phone's own row (nothing is fetched here)
   let lastN = -1;
   setInterval(() => {
     const c = C(); if (!c || document.hidden) return;
@@ -1037,9 +1041,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     const changed = (m.n || 0) !== lastN; if (changed) { lastN = m.n || 0; changedAt = Date.now(); }
     send();
     if (!onScreen()) return;
-    load(); if (changed) fill(); else { const f = document.querySelector('#b9 .ft'); if (f && B && B.live) fill(); }
+    if (changed) fill(); else { const f = document.querySelector('#b9 .ft'); if (f && B && B.live) fill(); }
   }, 4000);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) send(true); else setTimeout(() => { changedAt = Date.now(); load(true); watch(); }, 800); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) send(true); else setTimeout(() => { changedAt = Date.now(); if (onScreen()) load(5 * 60e3); watch(); }, 800); });
   window.board9Fill = fill;
 })();
 </script>
@@ -6839,7 +6843,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.1.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.1.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

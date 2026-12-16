@@ -947,6 +947,7 @@ main.enter,main{animation:in7 .2s ease both}
      call and every row, and the old 30-second refresh was most of them.
      Tabs: Today (live), This week (rolling, today included), All time. An older backend (no
      `live`) still works: the first tab is then yesterday's best, as before.
+   - v5: where the phone first came from (see SRC9 below).
    - Colours come from the app's own theme (--card, --fg/--ink, --mute, --line, --ac, --gold), light or dark.
    - Adverts come from the live pack (adverts.<app>, published by the studio from the official sites). Each shows
      whether it is open (days left from its last date) or closed; closed ones fade, then go after 10 days. */
@@ -960,6 +961,41 @@ main.enter,main{animation:in7 .2s ease both}
   const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   let B = null, P = null, tab = 'today', open = false, bAt = 0, pAt = 0;
+
+  /* v5 (backend 13.9, Dec 2026): where this phone FIRST came from, sent once (POST /src), so the studio can tell which
+     videos and posts bring students who pay. The link's ?src= (the studio tags its links: igdm, fbdm, ytlong, guide...)
+     or ?utm_source=, else the page that sent them (instagram, facebook, google, youtube...), else "direct". A phone that
+     already had the board before this version is "old" (where it came from is not known). Nothing personal is sent. */
+  const SRC9 = (function () {
+    let f = ls.get('src9');
+    if (f && f.s) return f;
+    let s = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      s = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+      if (!s && document.referrer) {
+        const h = new URL(document.referrer).hostname.toLowerCase();
+        const own = /roadtokakul|road-to-mbbs|road-to-sarkari/.test(h);
+        const R = [['instagram', /instagram/], ['facebook', /facebook|fb\.|messenger/], ['youtube', /youtube|youtu\.be/],
+          ['google', /google\./], ['whatsapp', /whatsapp|wa\.me/], ['tiktok', /tiktok/], ['x', /^t\.co$|twitter|x\.com/],
+          ['bing', /bing\./]];
+        if (!own) { const m = R.find(r => r[1].test(h)); s = m ? m[0] : 'web'; }
+      }
+    } catch (e) { }
+    let old = false;
+    try { old = Object.keys(localStorage).some(k => /^b9_board_/.test(k)); } catch (e) { }
+    f = { s: s || (old ? 'old' : 'direct'), at: Date.now(), sent: 0 };
+    ls.set('src9', f);
+    return f;
+  })();
+  function sendSrc() {
+    const c = C(), a = api(); if (!c || !a || SRC9.sent || Date.now() - (SRC9.tried || 0) < 12 * 3600e3) return;
+    let dev = ''; try { dev = (c.me() || {}).dev || ''; } catch (e) { }
+    if (!dev) return;
+    fetch(a + '/src', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: c.app, dev, src: SRC9.s }) })
+      .then(r => { if (r.ok) SRC9.sent = Date.now(); else SRC9.tried = Date.now(); ls.set('src9', SRC9); })
+      .catch(() => { SRC9.tried = Date.now(); ls.set('src9', SRC9); });   // an older backend: again in 12 hours
+  }
 
   const css = `.b9{--b9fg:var(--fg,var(--ink,#1b2420));--b9mu:var(--mute,#6b7a72);--b9ln:var(--line,rgba(127,127,127,.18));--b9ac:var(--ac,#2a9d5c);--b9ac2:var(--ac2,var(--ac,#2a9d5c));--b9tint:var(--acx,var(--acs,rgba(127,127,127,.12)));--b9gold:var(--gold,#c99a2e);--b9ok:var(--green,var(--good,var(--ac,#2a9d5c)));
 margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,#fff);color:var(--b9fg);border:1px solid var(--b9ln);box-shadow:var(--sh,0 4px 14px rgba(0,0,0,.08));font-size:14px}
@@ -1137,7 +1173,8 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     if (el && !el.dataset.f) { fill(); load(); }
   }
   new MutationObserver(watch).observe(document.documentElement, { childList: true, subtree: true });
-  setTimeout(() => { send(); if (document.getElementById('b9')) load(0); watch(); }, 3000);
+  setTimeout(() => { send(); sendSrc(); if (document.getElementById('b9')) load(0); watch(); }, 3000);
+  setTimeout(sendSrc, 20000);   // the backend address can arrive with the live pack
   // every 4 s: note a new answer, send it when due, and redraw this phone's own row (nothing is fetched here)
   let lastN = -1;
   setInterval(() => {

@@ -1345,6 +1345,281 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   window.refer9 = { look, draw, link, card, apply };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script><script>/* circle.js - academy codes, the results wall and the parent pay link (Dec 2026, studio 13.11.0). Identical in Road to
+   Kakul, Road to MBBS and Road to Sarkari Naukri (copy it to the other two repos when it changes, like refer.js).
+   Configured by window.CIRCLE9 = {
+     app, name, url, api(), dev(), name(), course(), active() -> true when a pass is open,
+     progress() -> {q, acc, streak, days}, plans() -> [{id, api, n, p, d}], iban() -> {iban, bank},
+     open({tid, plan, days, since, group}) -> opens an academy pass, wait(tid, plan) -> the app's own "waiting for
+     approval" for a payment a parent made, what (one line: what a pass opens), example (an "I got selected" example),
+     save(), redraw() }.
+   1. Academy codes: ?academy=CODE (or typing the code) -> POST /group/join -> the pass opens at once (one seat a phone).
+   2. The results wall: GET /wins (students' own words, shown only after the team reads them) + "Got selected? Tell us"
+      -> POST /win. Nothing is claimed beyond what students wrote.
+   3. The parent pay link: a free student sends ?family=<their progress>; on the parent's phone this file shows the
+      progress, the passes and the IBAN, then sends the Transaction ID with the CHILD's phone id (/pass/claim +
+      /family/note). The child's phone asks /family/check and shows the payment as its own waiting pass. */
+(function () {
+  const C = () => window.CIRCLE9 || null;
+  const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fmt = n => Number(n || 0).toLocaleString('en-US');
+  const AC = /^[A-HJ-NP-Z2-9]{8}$/;
+  const DEVRX = /^[A-Za-z0-9_-]{4,40}$/;
+  const months = d => ({ 30: '1 month', 90: '3 months', 183: '6 months', 365: '1 year' })[d] || d + ' days';
+  const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64d = s => JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')))));
+
+  function base() { const c = C(); const b = c && c.api && c.api(); return b ? b.replace(/\/$/, '') : ''; }
+  function post(path, body) {
+    const b = base(); if (!b) return Promise.reject(new Error('off'));
+    return fetch(b + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+  }
+  function getj(path) { const b = base(); if (!b) return Promise.reject(new Error('off')); return fetch(b + path).then(r => r.json()); }
+
+  // ---------------------------------------------------------------- what the address says
+  let fam = null;
+  try {
+    const q = new URLSearchParams(location.search);
+    const a = String(q.get('academy') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (AC.test(a)) put('c9_ac', { c: a, at: Date.now() });
+    if (q.get('family')) { const f = b64d(q.get('family')); if (f && DEVRX.test(f.d || '')) fam = f; }
+  } catch (e) { }
+
+  // ---------------------------------------------------------------- small pop-ups
+  function sheet(html, onOpen) {
+    const o = document.createElement('div');
+    o.className = 'c9o';
+    o.innerHTML = '<div class="c9m" role="dialog">' + html + '</div>';
+    o.addEventListener('click', e => { if (e.target === o || (e.target.closest && e.target.closest('[data-c9x]'))) o.remove(); });
+    document.body.appendChild(o);
+    if (onOpen) onOpen(o.querySelector('.c9m'), o);
+    return o;
+  }
+  const say = (title, html) => sheet('<b class="c9h">' + esc(title) + '</b><p>' + html + '</p><button type="button" class="c9go" data-c9x>OK</button>');
+
+  // ---------------------------------------------------------------- 1. academy codes
+  function academy(prefill) {
+    const c = C(); if (!c) return;
+    sheet('<b class="c9h">🏫 Academy code</b><p>Did your academy or school buy passes for its students? Type the code they gave you. Your pass opens at once on this phone.</p>' +
+      '<input class="c9i" id="c9code" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="8-letter code" value="' + esc(prefill || '') + '">' +
+      '<input class="c9i" id="c9nm" maxlength="40" placeholder="Your name (so your academy knows it is you)" value="' + esc(c.studentName() || '') + '">' +
+      '<div class="c9e" id="c9err"></div><button type="button" class="c9go" id="c9ok">Open my pass</button><button type="button" class="c9no" data-c9x>Not now</button>', (m, o) => {
+      m.querySelector('#c9ok').onclick = () => {
+        const code = m.querySelector('#c9code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), err = m.querySelector('#c9err');
+        if (!AC.test(code)) { err.textContent = 'The code has 8 letters and numbers. Check it with your academy.'; return; }
+        if (!base()) { err.textContent = 'This needs the internet. Try again in a minute.'; return; }
+        err.textContent = 'Checking…';
+        post('/group/join', { code, dev: c.dev(), app: c.app, name: m.querySelector('#c9nm').value.trim() }).then(r => {
+          if (r && r.ok && r.tid) {
+            put('c9_ac', null); o.remove();
+            c.open({ tid: r.tid, plan: r.plan, days: +r.days, since: +r.since || Date.now(), group: r.name || '' });
+            say('🎓 Your pass is open', months(+r.days) + ' of everything' + (r.name ? ', from <b>' + esc(r.name) + '</b>' : '') +
+              '. It started ' + (r.again ? 'when you first used the code' : 'now') + '. Make every day count.');
+            return;
+          }
+          err.textContent = ({ unknown: 'That code is not right for this app. Check it with your academy.', full: 'All seats on this code are taken. Ask your academy to add one.',
+            closed: 'This code is closed. Ask your academy.', blocked: 'This phone cannot use codes.', declined: 'This seat was switched off. Ask your academy.' })[r && r.status] || 'Could not check it. Try again.';
+        }).catch(() => { err.textContent = 'No internet. Try again.'; });
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------- 2. the results wall
+  let wins = get('c9_w') || null, winBusy = false;
+  function loadWins() {
+    const c = C(); if (!c || winBusy || (wins && Date.now() - (wins.at || 0) < 30 * 60e3)) return;
+    winBusy = true;
+    getj('/wins?app=' + encodeURIComponent(c.app)).then(o => {
+      if (o && o.ok) { wins = { items: (o.items || []).slice(0, 20), at: Date.now() }; put('c9_w', wins); draw(); }
+    }).catch(() => { }).finally(() => { winBusy = false; });
+  }
+  function wall() {
+    const it = (wins && wins.items) || [];
+    if (!it.length) return '';
+    return '<div class="c9w"><b>🏅 Selected with us</b><div class="c9ws">' + it.map(w =>
+      '<div class="c9wc"><strong>' + esc(w.name || 'A student') + '</strong><span>' + esc(w.what) + (w.year ? ' · ' + esc(w.year) : '') + '</span>' +
+      (w.msg ? '<q>' + esc(String(w.msg).slice(0, 160)) + '</q>' : '') + (w.city ? '<small>' + esc(w.city) + '</small>' : '') + '</div>').join('') +
+      '</div><small class="c9f">Shared by students in their own words. The team reads each one before it shows.</small></div>';
+  }
+  function tell() {
+    const c = C(); if (!c) return;
+    sheet('<b class="c9h">🎉 Got selected? Tell us</b><p>Your news gives other students hope. A person reads it before anything shows.</p>' +
+      '<input class="c9i" id="c9what" maxlength="80" placeholder="' + esc(c.example || 'What you got selected for') + '">' +
+      '<input class="c9i" id="c9yr" maxlength="10" placeholder="Year" value="' + new Date().getFullYear() + '">' +
+      '<input class="c9i" id="c9wn" maxlength="30" placeholder="First name" value="' + esc(c.studentName() || '') + '">' +
+      '<input class="c9i" id="c9city" maxlength="30" placeholder="City (optional)">' +
+      '<textarea class="c9i" id="c9msg" maxlength="600" rows="3" placeholder="A few words for students still preparing (optional)"></textarea>' +
+      '<label class="c9k"><input type="checkbox" id="c9show" checked> You may show this on the website (first name and city only)</label>' +
+      '<div class="c9e" id="c9err"></div><button type="button" class="c9go" id="c9ok">Send</button><button type="button" class="c9no" data-c9x>Not now</button>', (m, o) => {
+      m.querySelector('#c9ok').onclick = () => {
+        const what = m.querySelector('#c9what').value.trim(), err = m.querySelector('#c9err');
+        if (what.length < 3) { err.textContent = 'Write what you got selected for.'; return; }
+        err.textContent = 'Sending…';
+        post('/win', { app: c.app, dev: c.dev(), what, year: m.querySelector('#c9yr').value.trim(), name: m.querySelector('#c9wn').value.trim(),
+          city: m.querySelector('#c9city').value.trim(), msg: m.querySelector('#c9msg').value.trim(), show: m.querySelector('#c9show').checked ? 1 : 0,
+          tier: c.active() ? 4 : 0 }).then(r => {
+          if (r && r.ok) { put('c9_won', Date.now()); o.remove(); say('🎉 Congratulations!', 'Thank you for telling us. The team reads it, and if you allowed it, it shows on the results wall soon.'); }
+          else err.textContent = r && r.status === 'blocked' ? 'This phone cannot send.' : 'Could not send. Try again.';
+        }).catch(() => { err.textContent = 'No internet. Try again.'; });
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------- 3. the parent pay link (the student's side)
+  function famLink() {
+    const c = C(), p = c.progress() || {};
+    const o = { d: c.dev(), n: String(c.studentName() || '').slice(0, 20), c: String(c.course() || '').slice(0, 20),
+      q: +p.q || 0, a: +p.acc || 0, s: +p.streak || 0, t: +p.days || 0, at: Date.now() };
+    return c.url + '?family=' + b64e(o) + '&src=family';
+  }
+  function askFamily() {
+    const c = C(); if (!c) return;
+    const p = c.progress() || {}, l = famLink();
+    const t = 'Assalam o Alaikum! I am preparing with ' + c.name + '.' + (p.q ? ' I have practised ' + fmt(p.q) + ' questions' + (p.streak > 1 ? ' and kept a ' + p.streak + '-day streak' : '') + '.' : '') +
+      ' Please see my progress and help me with a pass here (it opens on my phone once you pay): ' + l;
+    put('c9_fs', Date.now()); famLook(true);
+    if (navigator.share) { navigator.share({ text: t }).catch(() => { }); return; }
+    location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+  }
+  let famBusy = false;
+  function famLook(force) {
+    const c = C(), sent = get('c9_fs');
+    if (!c || famBusy || !sent || Date.now() - sent > 21 * 864e5 || !base()) return;
+    if (!force && Date.now() - (famLook.t || 0) < 150e3) return;
+    famLook.t = Date.now(); famBusy = true;
+    post('/family/check', { dev: c.dev() }).then(o => {
+      const ack = [];
+      ((o && o.items) || []).forEach(f => {
+        if (f.status === 'pending' || f.status === 'active') { try { c.wait(f.tid, f.plan); } catch (e) { } ack.push(f.tid); }
+        else if (f.status) ack.push(f.tid);
+      });
+      if (ack.length) {
+        return post('/family/check', { dev: c.dev(), ack }).then(() => {
+          say('👪 Your family sent a payment', 'Thank you to them! A person checks it, usually within a few hours, and your pass opens by itself.');
+        });
+      }
+    }).catch(() => { }).finally(() => { famBusy = false; });
+  }
+
+  // ---------------------------------------------------------------- 3b. the parent's phone
+  function parentView(f) {
+    const c = C(); if (!c) return;
+    const plans = c.plans() || [], ib = c.iban() || {}, who = esc(f.n || 'Your child'), whoIn = esc(f.n || 'your child');
+    let sel = plans.find(p => p.d === 365) || plans[plans.length - 1] || plans[0];
+    const when = f.at ? new Date(f.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+    const tiles = [[fmt(f.q), 'questions practised'], [(f.a || 0) + '%', 'answered right'], [f.s || 0, 'days in a row'], [f.t || 0, 'days of practice']]
+      .filter((x, i) => i === 0 || (i === 1 && f.q >= 20) || (i > 1 && +String(x[0]).replace(/\D/g, '') > 0));
+    const o = document.createElement('div');
+    o.className = 'c9p';
+    const planRow = p => '<button type="button" class="c9pl' + (p === sel ? ' on' : '') + '" data-id="' + esc(p.id) + '"><b>' + esc(p.n) + '</b><span>Rs ' + fmt(p.p) + '</span>' +
+      (p.d ? '<small>about Rs ' + Math.max(1, Math.round(p.p / p.d)) + ' a day</small>' : '') + '</button>';
+    o.innerHTML = '<div class="c9pi">' +
+      '<div class="c9ph"><small>' + esc(c.name) + '</small><h2>' + who + ' is preparing</h2>' +
+      '<p>' + (f.q ? who + ' sent you this from their phone' + (when ? ' on ' + esc(when) : '') + '.' : who + ' has just started and asked for your help.') + '</p></div>' +
+      (tiles.length && f.q ? '<div class="c9pt">' + tiles.map(x => '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>' : '') +
+      '<div class="c9pc"><b>What a pass gives ' + whoIn + '</b><p>' + esc(c.what || 'Everything in the app, with no daily limits.') + '</p></div>' +
+      '<div class="c9pc"><b>1. Choose a pass</b><div class="c9pls">' + plans.map(planRow).join('') + '</div></div>' +
+      '<div class="c9pc"><b>2. Send <span id="c9amt">Rs ' + fmt(sel ? sel.p : 0) + '</span> to this IBAN</b><p>From Easypaisa, JazzCash, SadaPay, NayaPay or any bank app: Send money → Bank account / IBAN.</p>' +
+      '<div class="c9ib"><code>' + esc(String(ib.iban || '').replace(/(.{4})/g, '$1 ').trim()) + '</code><button type="button" id="c9cp">Copy</button></div>' +
+      (ib.bank ? '<small>' + esc(ib.bank) + '</small>' : '') + '</div>' +
+      '<div class="c9pc"><b>3. Type the Transaction ID from the receipt</b>' +
+      '<input class="c9i" id="c9tid" inputmode="numeric" maxlength="24" placeholder="Transaction ID (numbers)"><div class="c9e" id="c9err"></div>' +
+      '<button type="button" class="c9go" id="c9send">Send for ' + whoIn + '</button><p class="c9f">A person checks every payment by hand, usually within a few hours. Then ' + whoIn + '’s pass opens on their phone by itself.</p></div>' +
+      '<button type="button" class="c9no" id="c9close">Open the app myself</button></div>';
+    document.body.appendChild(o);
+    document.documentElement.classList.add('c9lock');
+    const close = () => { o.remove(); document.documentElement.classList.remove('c9lock'); try { history.replaceState(null, '', location.pathname); } catch (e) { } };
+    o.querySelector('#c9close').onclick = close;
+    o.querySelectorAll('.c9pl').forEach(b => b.onclick = () => {
+      sel = plans.find(p => p.id === b.dataset.id) || sel;
+      o.querySelectorAll('.c9pl').forEach(x => x.classList.toggle('on', x === b));
+      o.querySelector('#c9amt').textContent = 'Rs ' + fmt(sel.p);
+    });
+    o.querySelector('#c9cp').onclick = () => {
+      const v = String(ib.iban || '');
+      const done = () => { o.querySelector('#c9cp').textContent = 'Copied'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(done).catch(() => { }); else { try { prompt('Copy the IBAN', v); } catch (e) { } }
+    };
+    const send = o.querySelector('#c9send');
+    if (send) send.onclick = () => {
+      const tid = o.querySelector('#c9tid').value.replace(/\D/g, ''), err = o.querySelector('#c9err');
+      if (tid.length < 10 || tid.length > 20) { err.textContent = 'Type the Transaction ID from the receipt (10 to 20 numbers).'; return; }
+      if (!base()) { err.textContent = 'Could not reach the team right now. Try again in a minute, or send the Transaction ID to ' + (f.n || 'your child') + ' to type in the app.'; return; }
+      err.textContent = 'Sending…'; send.disabled = true;
+      post('/pass/claim', { tid, plan: sel.api, rs: sel.p, dev: f.d, name: f.n ? f.n + ' (paid by family)' : 'Paid by family', course: f.c || c.app }).then(r => {
+        if (r && r.ok) return post('/family/note', { tid, dev: f.d, plan: sel.id, app: c.app }).catch(() => { }).then(() => {
+          o.querySelector('.c9pi').innerHTML = '<div class="c9ph"><h2>✅ Sent. Thank you!</h2><p>A person checks your payment of Rs ' + fmt(sel.p) +
+            ' by hand, usually within a few hours. Then ' + whoIn + '’s <b>' + esc(sel.n) + '</b> pass opens on their phone by itself.</p>' +
+            '<p>Keep the receipt until then. Transaction ID: <b>' + esc(tid) + '</b></p></div><button type="button" class="c9no" id="c9close2">Close</button>';
+          o.querySelector('#c9close2').onclick = close;
+        });
+        send.disabled = false;
+        err.textContent = ({ full: 'This Transaction ID is already used on two phones.', declined: 'This Transaction ID was not accepted. Check the receipt.',
+          blocked: 'This Transaction ID cannot be used.' })[r && r.status] || 'Could not send. Try again.';
+      }).catch(() => { send.disabled = false; err.textContent = 'No internet. Try again.'; });
+    };
+  }
+
+  // ---------------------------------------------------------------- the Home card
+  function card() {
+    const c = C(); if (!c) return '';
+    const on = c.active();
+    const btns = (on ? '' : '<button type="button" class="c9b c9fam">👪 Ask family to pay</button><button type="button" class="c9b c9ac">🏫 Academy code</button>') +
+      '<button type="button" class="c9b c9win">🎉 Got selected? Tell us</button>';
+    return wall() + '<div class="c9r">' + btns + '</div>';
+  }
+  function draw() {
+    const html = card();
+    document.querySelectorAll('#c9').forEach(el => {
+      if (el.dataset.h === html) return;
+      el.dataset.h = html; el.innerHTML = html;
+      const f = el.querySelector('.c9fam'), a = el.querySelector('.c9ac'), w = el.querySelector('.c9win');
+      if (f) f.onclick = askFamily;
+      if (a) a.onclick = () => academy((get('c9_ac') || {}).c || '');
+      if (w) w.onclick = tell;
+    });
+    const pend = get('c9_ac'), c = C();
+    if (pend && c && !c.active() && !draw.asked && document.querySelector('#c9')) { draw.asked = 1; setTimeout(() => academy(pend.c), 600); }
+  }
+
+  const css = `.c9w{margin:14px 0 6px}.c9w>b{display:block;font-size:16px;margin-bottom:8px}
+.c9ws{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding-bottom:6px}
+.c9wc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;padding:12px 14px;border-radius:var(--r,16px);background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border:1px solid var(--line,rgba(127,127,127,.25));display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4}
+.c9wc strong{font-size:15px}.c9wc span{font-weight:700;color:var(--gold,#a9791c)}.c9wc q{color:var(--fg,var(--ink,#1b2420))}.c9wc small,.c9f{color:var(--mute,#6b7a72);font-size:12px}
+.c9r{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.c9b{flex:1 1 140px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.3));background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.c9o{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.c9m{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border-radius:18px;padding:18px;font-size:14px;line-height:1.5}
+.c9h{display:block;font-size:17px;margin-bottom:6px}.c9m p{margin:0 0 10px}
+.c9i{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.35));background:var(--bg,transparent);color:inherit;font:inherit;font-size:15px}
+.c9k{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:2px 0 8px}.c9e{min-height:18px;font-size:13px;color:#c0392b;margin-bottom:6px}
+.c9go{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:var(--gold,#c99a2e);color:#1b1405;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.c9go:disabled{opacity:.6}.c9no{display:block;width:100%;margin-top:8px;padding:10px;border:0;background:transparent;color:var(--mute,#6b7a72);font:inherit;cursor:pointer}
+.c9lock,.c9lock body{overflow:hidden}
+.c9p{position:fixed;inset:0;z-index:99999;overflow:auto;background:var(--bg,#f6f4ee);color:var(--fg,var(--ink,#1b2420));font-size:15px;line-height:1.5}
+.c9pi{max-width:480px;margin:0 auto;padding:20px 16px 40px}.c9ph h2{margin:2px 0 6px;font-size:24px;line-height:1.2}.c9ph small{color:var(--mute,#6b7a72);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.c9pt{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.c9pt div{padding:12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,rgba(127,127,127,.2))}
+.c9pt b{display:block;font-size:22px}.c9pt span{font-size:12px;color:var(--mute,#6b7a72)}
+.c9pc{margin:12px 0;padding:14px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line,rgba(127,127,127,.2))}.c9pc>b{display:block;margin-bottom:6px}.c9pc p{margin:0 0 8px;font-size:14px}
+.c9pls{display:grid;gap:8px}.c9pl{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line,rgba(127,127,127,.3));background:transparent;color:inherit;font:inherit;cursor:pointer}
+.c9pl span{font-weight:800}.c9pl small{grid-column:1/3;color:var(--mute,#6b7a72);font-size:12px}.c9pl.on{border-color:var(--gold,#c99a2e);box-shadow:0 0 0 2px var(--gold,#c99a2e) inset}
+.c9ib{display:flex;gap:8px;align-items:center;padding:10px;border:1px dashed var(--gold,#c99a2e);border-radius:12px;margin-bottom:4px}.c9ib code{flex:1;font-size:14px;font-weight:700;word-break:break-all;color:inherit}
+.c9ib button{padding:8px 14px;border-radius:10px;border:0;background:var(--gold,#c99a2e);color:#1b1405;font:inherit;font-weight:800;cursor:pointer}`;
+
+  function start() {
+    if (!C()) return;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    if (fam) { const f = fam; fam = null; if (f.d !== C().dev()) parentView(f); }
+    new MutationObserver(() => { const el = document.querySelector('#c9'); if (el && el.dataset.h === undefined) draw(); })
+      .observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => { loadWins(); famLook(true); draw(); }, 2000);
+    setInterval(() => { if (!document.hidden) famLook(); }, 160e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadWins(); famLook(); } });
+  }
+  window.circle9 = { draw, academy, tell, askFamily, famLink, famLook, parentView, card };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 </script>
 <script>"use strict";
 /* src/data/subjects.js */
@@ -9247,6 +9522,31 @@ window.REFER9 = {
   api: () => (apiOn() ? CFG.api : ''), dev: () => S.dev,
   pay: () => (payActive() ? S.pay : null), save: () => saveNow(), redraw: () => render()
 };
+window.CIRCLE9 = {          // Dec 2026 (studio 13.11.0): academy codes, the results wall, the parent pay link (src/web/circle.js)
+  app: APP.key, name: 'Road to Sarkari Naukri', url: 'https://road-to-sarkari-naukri.github.io/',
+  api: () => (apiOn() ? CFG.api : ''), dev: () => S.dev, studentName: () => S.name || '', course: () => APP.key,
+  active: () => payActive(),
+  progress: () => {
+    const d = Object.values(S.days || {}), q = d.reduce((a, r) => a + (r.q || 0), 0), c = d.reduce((a, r) => a + (r.c || 0), 0);
+    return { q, acc: q ? Math.round(c / q * 100) : 0, streak: streak(), days: d.filter(r => r.q).length };
+  },
+  plans: () => PLANS.filter(p => p.p && p.d).map(p => ({ id: p.id, api: APP.key + '_' + p.id, n: p.n, p: p.p, d: p.d })),
+  iban: () => ({ iban: PAY().iban || 'PK19TMFB0000000044090957', bank: PAY().ibanBank || '' }),
+  what: 'Unlimited practice for the test of the job they want, real past papers of PPSC, FPSC and the other commissions, all notes, mock tests, mistake drills and long Marathons - with no daily limits.',
+  example: 'e.g. ASI in Punjab Police',
+  open: o => {
+    S.pay = { plan: o.plan, tid: o.tid, at: Date.now(), until: o.since + o.days * 864e5, group: o.group || 1 };
+    S.payHist = (S.payHist || []).filter(h => h.tid !== o.tid).concat([{ plan: o.plan, tid: o.tid, at: Date.now(), group: 1 }]);
+    saveNow(); render();
+  },
+  wait: (tid, plan) => {
+    if ((S.payWait && S.payWait.tid === tid) || (payActive() && S.pay.tid === tid)) return;
+    S.payWait = { plan, tid, asked: Date.now(), family: 1 };
+    if (!(S.payHist || []).some(h => h.tid === tid)) S.payHist.push({ plan, tid, at: Date.now(), family: 1 });
+    saveNow(); render(); setTimeout(() => waitCheck(true), 3000);
+  },
+  save: () => saveNow(), redraw: () => render()
+};
 window.BOARD9 = {
   app: APP.key, pack: APP.packUrl, api: () => (apiOn() ? CFG.api : ''),
   me: () => { const d = S.days[today()] || {}; return { dev: S.dev, name: S.name || '', tier: payActive() ? tierNow() : 0, inst: isInstalled() ? 1 : 0, n: d.q || 0, ok: d.c || 0 }; },
@@ -9255,7 +9555,7 @@ window.BOARD9 = {
 { const _home9 = V.home; V.home = p => {
   const r = _home9(p); if (!r || !r.html) return r;
   const k = r.html.indexOf('<div id="live"');
-  r.html = k >= 0 ? r.html.slice(0, k) + '<div id="r9"></div><div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="r9"></div><div id="b9"></div>';
+  r.html = k >= 0 ? r.html.slice(0, k) + '<div id="r9"></div><div id="c9"></div><div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="r9"></div><div id="c9"></div><div id="b9"></div>';
   return r;
 }; }
 

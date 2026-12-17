@@ -1188,6 +1188,163 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   document.addEventListener('visibilitychange', () => { if (document.hidden) send(true); else setTimeout(() => { changedAt = Date.now(); if (onScreen()) load(5 * 60e3); watch(); }, 800); });
   window.board9Fill = fill;
 })();
+</script><script>/* refer.js - "Give a friend a free month, get one yourself" (Dec 2026). Identical in Road to Kakul, Road to MBBS and
+   Road to Sarkari Naukri (copy it to the other two repos when it changes, like board.js).
+   Configured by window.REFER9 = { app, name, url, api(), dev(), pay() -> S.pay or null (an active pass), save(), redraw() }.
+   - A link with ?ref=CODE is remembered (localStorage ref9_in) and told to the backend once (POST /ref2/join).
+   - A phone with an active pass gets its own code and link (POST /ref2/me {dev, tid}) and an invite card in #r9.
+   - When a friend's payment is approved, the backend adds 30 days to BOTH passes (table ref_days); this file adds the
+     new days to S.pay.until once (applied days per Transaction ID in ref9_ap) and says so.
+   - A phone that came through a friend's link and has not paid sees "any pass comes with 1 extra month free". */
+(function () {
+  const C = () => window.REFER9 || null;
+  const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const CODE = /^[A-HJ-NP-Z2-9]{6}$/;
+  const MONTH = 30;
+
+  // 1. a friend's link: remember the code (first one wins)
+  try {
+    const q = new URLSearchParams(location.search).get('ref');
+    const c = String(q || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (CODE.test(c) && !get('ref9_in')) put('ref9_in', { c, at: Date.now(), sent: 0 });
+  } catch (e) { }
+
+  function post(path, body) {
+    const c = C(), base = c && c.api && c.api();
+    if (!base) return Promise.reject(new Error('off'));
+    return fetch(base.replace(/\/$/, '') + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(r => r.json());
+  }
+
+  function join() {
+    const c = C(), r = get('ref9_in');
+    if (!c || !r || r.sent || (r.tried && Date.now() - r.tried < 6 * 3600e3)) return;
+    r.tried = Date.now(); put('ref9_in', r);
+    post('/ref2/join', { dev: c.dev(), code: r.c, app: c.app }).then(o => {
+      if (o && (o.ok || o.error === 'own code' || o.error === 'unknown code')) { r.sent = 1; put('ref9_in', r); }
+    }).catch(() => { });
+  }
+
+  // 2. a phone with a pass: its code, its friends, and the free months it has earned
+  let me = get('ref9_me') || null, busy = false;
+  function look(force) {
+    const c = C(); if (!c || busy) return;
+    const p = c.pay(); if (!p || !p.tid) return;
+    if (!force && me && me.tid === p.tid && Date.now() - (me.at || 0) < 6 * 3600e3) return;
+    busy = true;
+    post('/ref2/me', { dev: c.dev(), tid: p.tid }).then(o => {
+      if (!o || !o.ok) return;
+      me = { tid: p.tid, code: o.code || '', joined: +o.joined || 0, paid: +o.paid || 0, days: +o.days || 0, at: Date.now() };
+      put('ref9_me', me);
+      apply(o.days);
+      draw();
+    }).catch(() => { }).finally(() => { busy = false; });
+  }
+
+  function apply(days) {
+    const c = C(), p = c && c.pay(); if (!p || !p.tid) return;
+    const ap = get('ref9_ap') || {}, had = +ap[p.tid] || 0, now = +days || 0;
+    if (now === had) return;
+    ap[p.tid] = now; put('ref9_ap', ap);
+    if (p.until) { p.until += (now - had) * 864e5; c.save(); }
+    try { c.redraw && c.redraw(); } catch (e) { }
+    if (now > had) {
+      say('🎁 ' + (now - had) + ' free days added',
+        'A friend joined with your link and their pass was approved. Your pass now runs until <b>' +
+        (p.until ? new Date(p.until).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'for good') + '</b>.');
+    }
+  }
+
+  function link() { const c = C(); return me && me.code ? c.url + '?ref=' + me.code + '&src=ref' : ''; }
+
+  function shareText() {
+    const c = C();
+    return 'I prepare with ' + c.name + '. Join with my link: any pass you buy comes with 1 extra month free. ' + link();
+  }
+
+  function share() {
+    const t = shareText(); if (!link()) return;
+    if (navigator.share) { navigator.share({ text: t }).catch(() => { }); return; }
+    location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+  }
+
+  function copy() {
+    const l = link(); if (!l) return;
+    const done = () => say('Link copied', 'Send it to a friend on WhatsApp, Instagram or anywhere.');
+    if (navigator.clipboard) navigator.clipboard.writeText(l).then(done).catch(() => { });
+    else { const i = document.createElement('input'); i.value = l; document.body.appendChild(i); i.select(); try { document.execCommand('copy'); done(); } catch (e) { } i.remove(); }
+  }
+
+  function say(title, html) {
+    const o = document.createElement('div');
+    o.className = 'r9o';
+    o.innerHTML = '<div class="r9m"><b>' + esc(title) + '</b><p>' + html + '</p><button type="button">OK</button></div>';
+    o.addEventListener('click', e => { if (e.target === o || e.target.tagName === 'BUTTON') o.remove(); });
+    document.body.appendChild(o);
+  }
+
+  // 3. the card
+  function card() {
+    const c = C(); if (!c) return '';
+    const p = c.pay();
+    if (p && p.tid) {
+      if (!me || me.tid !== p.tid || !me.code) return '';          // shown once the backend gives the code
+      const earned = Math.round((me.days || 0) / MONTH);
+      return '<div class="r9"><b>🎁 Give a friend a free month — get one yourself</b>' +
+        '<small>When a friend buys any pass with your link, you both get 1 extra month free. A person checks every payment.</small>' +
+        '<div class="r9l"><code>' + esc(link().replace(/^https?:\/\//, '')) + '</code></div>' +
+        '<div class="r9b"><button type="button" class="r9s">Share with a friend</button><button type="button" class="r9c">Copy link</button></div>' +
+        '<div class="r9n"><span><b>' + me.joined + '</b> joined</span><span><b>' + me.paid + '</b> bought a pass</span><span><b>' + earned + '</b> free month' + (earned === 1 ? '' : 's') + ' earned</span></div></div>';
+    }
+    if (get('ref9_in')) {
+      return '<div class="r9"><b>🎁 A friend invited you</b><small>Any pass you buy comes with <b>1 extra month free</b>. It is added as soon as your payment is approved.</small></div>';
+    }
+    return '';
+  }
+
+  function ink(btn) {                           // dark words on a light gold, light words on a dark one
+    try {
+      const m = getComputedStyle(btn).backgroundColor.match(/\d+(\.\d+)?/g);
+      if (!m) return;
+      const [r, g, b] = m.map(Number), l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      btn.style.color = l > 0.6 ? '#1b1405' : '#ffffff';
+    } catch (e) { }
+  }
+
+  function draw() {
+    const html = card();
+    document.querySelectorAll('#r9').forEach(el => {
+      if (el.dataset.h === html) return;
+      el.dataset.h = html; el.innerHTML = html;
+      const s = el.querySelector('.r9s'), k = el.querySelector('.r9c');
+      if (s) { s.onclick = share; ink(s); }
+      if (k) k.onclick = copy;
+    });
+  }
+
+  const css = `.r9{margin:14px 0;padding:14px 16px;border-radius:var(--r,18px);background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border:1px solid var(--gold,#c99a2e);box-shadow:var(--sh,0 4px 14px rgba(0,0,0,.08));font-size:14px;line-height:1.45}
+.r9>b{display:block;font-size:16px;margin-bottom:4px}.r9 small{display:block;color:var(--mute,#6b7a72);font-size:13px}
+.r9l{margin:10px 0 8px;padding:8px 10px;border-radius:10px;background:var(--acx,var(--acs,rgba(127,127,127,.12)));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r9l code{font-size:12px;color:inherit}
+.r9b{display:flex;gap:8px}.r9b button{flex:1;padding:10px 8px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.25));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.r9b .r9s{background:var(--gold,#c99a2e);border-color:var(--gold,#c99a2e);color:#1b1405}
+.r9n{display:flex;gap:8px;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--mute,#6b7a72)}.r9n b{color:var(--fg,var(--ink,#1b2420));font-size:14px}
+.r9o{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.r9m{max-width:360px;width:100%;background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border-radius:18px;padding:18px;text-align:center}
+.r9m b{font-size:17px}.r9m p{margin:8px 0 14px;font-size:14px;line-height:1.5}.r9m button{padding:10px 26px;border-radius:12px;border:0;background:var(--gold,#c99a2e);color:#1b1405;font:inherit;font-weight:800;cursor:pointer}`;
+
+  function start() {
+    if (!C()) return;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    new MutationObserver(() => { if (document.querySelector('#r9') && document.querySelector('#r9').dataset.h === undefined) draw(); })
+      .observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => { join(); look(); draw(); }, 2500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { join(); look(); } });
+  }
+  window.refer9 = { look, draw, link, card, apply };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 </script>
 <script>"use strict";
 /* src/data/subjects.js */
@@ -9084,6 +9241,12 @@ DEEP_GO.push('cssnotes', 'cssopt', 'cssres');
 ;
 /* src/app/board9.js */
 /* the students' board + official adverts on Home (src/web/board.js, shared with Road to Kakul and Road to MBBS) */
+/* Dec 2026: "Give a friend a free month, get one yourself" (src/web/refer.js, shared with the other two apps) */
+window.REFER9 = {
+  app: APP.key, name: 'Road to Sarkari Naukri', url: 'https://road-to-sarkari-naukri.github.io/',
+  api: () => (apiOn() ? CFG.api : ''), dev: () => S.dev,
+  pay: () => (payActive() ? S.pay : null), save: () => saveNow(), redraw: () => render()
+};
 window.BOARD9 = {
   app: APP.key, pack: APP.packUrl, api: () => (apiOn() ? CFG.api : ''),
   me: () => { const d = S.days[today()] || {}; return { dev: S.dev, name: S.name || '', tier: payActive() ? tierNow() : 0, inst: isInstalled() ? 1 : 0, n: d.q || 0, ok: d.c || 0 }; },
@@ -9092,7 +9255,7 @@ window.BOARD9 = {
 { const _home9 = V.home; V.home = p => {
   const r = _home9(p); if (!r || !r.html) return r;
   const k = r.html.indexOf('<div id="live"');
-  r.html = k >= 0 ? r.html.slice(0, k) + '<div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="b9"></div>';
+  r.html = k >= 0 ? r.html.slice(0, k) + '<div id="r9"></div><div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="r9"></div><div id="b9"></div>';
   return r;
 }; }
 

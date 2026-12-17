@@ -1397,7 +1397,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     o.className = 'c9o';
     o.innerHTML = '<div class="c9m" role="dialog">' + html + '</div>';
     o.addEventListener('click', e => { if (e.target === o || (e.target.closest && e.target.closest('[data-c9x]'))) o.remove(); });
-    document.body.appendChild(o);
+    document.body.appendChild(o); ink(o, '.c9go');
     if (onOpen) onOpen(o.querySelector('.c9m'), o);
     return o;
   }
@@ -1556,7 +1556,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       '<input class="c9i" id="c9tid" inputmode="numeric" maxlength="24" placeholder="Transaction ID (numbers)"><div class="c9e" id="c9err"></div>' +
       '<button type="button" class="c9go" id="c9send">Send for ' + whoIn + '</button><p class="c9f">A person checks every payment by hand, usually within a few hours. Then ' + whoIn + '’s pass opens on their phone by itself.</p></div></div>' +
       '<button type="button" class="c9no" id="c9close">Open the app myself</button></div>';
-    document.body.appendChild(o);
+    document.body.appendChild(o); ink(o, '.c9go');
     document.documentElement.classList.add('c9lock');
     const close = () => { o.remove(); document.documentElement.classList.remove('c9lock'); try { history.replaceState(null, '', location.pathname); } catch (e) { } };
     o.querySelector('#c9close').onclick = close;
@@ -1600,7 +1600,8 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     if (on && left >= 0 && left <= 7) {
       top = '<div class="c9x"><b>⏳ Your pass ends ' + (left === 0 ? 'today' : left === 1 ? 'tomorrow' : 'in ' + left + ' days') + '</b>' +
         '<small>Renew before it ends and the new days are added on - nothing is lost. Your family can pay from a link.</small>' +
-        '<div class="c9r"><button type="button" class="c9b c9go2 c9ren">👪 Ask family to renew</button></div></div>';
+        '<div class="c9r">' + (window.SELL9 ? '<button type="button" class="c9b c9go2 c9self">Renew now</button>' : '') +
+        '<button type="button" class="c9b' + (window.SELL9 ? '' : ' c9go2') + ' c9ren">👪 Ask family to renew</button></div></div>';
     } else if (w.q >= 20 && new Date(Date.now() + 5 * 3600e3).getUTCDay() === 0 && get('c9_wk') !== weekId()) {
       top = '<div class="c9x"><b>📊 Your week: ' + fmt(w.q) + ' questions · ' + w.a + '% right · ' + w.d + ' of 7 days</b>' +
         '<small>Show your family what their support is doing. One tap sends this week\'s report.</small>' +
@@ -1610,17 +1611,26 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       '<button type="button" class="c9b c9win">🎉 Got selected? Tell us</button>';
     return top + wall() + '<div class="c9r">' + btns + '</div>';
   }
+  function ink(root, sel) {           // 13.13: the accent is light gold on one site and dark teal on another - pick a readable text colour
+    root.querySelectorAll(sel).forEach(b => {
+      const m = (getComputedStyle(b).backgroundColor || '').match(/[\d.]+/g); if (!m || m.length < 3 || (m[3] !== undefined && +m[3] < .5)) return;
+      const L = (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255;
+      b.style.color = L < 0.55 ? '#fff' : '#1b1405';
+    });
+  }
   function draw() {
     const html = card();
     document.querySelectorAll('#c9').forEach(el => {
       if (el.dataset.h === html) return;
-      el.dataset.h = html; el.innerHTML = html;
+      el.dataset.h = html; el.innerHTML = html; ink(el, '.c9go2');
       const f = el.querySelector('.c9fam'), a = el.querySelector('.c9ac'), w = el.querySelector('.c9win');
       if (f) f.onclick = askFamily;
       if (a) a.onclick = () => academy((get('c9_ac') || {}).c || '');
       if (w) w.onclick = tell;
       const rn = el.querySelector('.c9ren'), rp = el.querySelector('.c9rep'), sk = el.querySelector('.c9skip');
       if (rn) rn.onclick = () => askFamily('renew');
+      const sf = el.querySelector('.c9self');            // 13.13: renew yourself (sell.js opens the passes)
+      if (sf) sf.onclick = () => { const p = (window.SELL9.plans() || []).slice().sort((x, y) => y.d - x.d)[0]; window.SELL9.openPasses(p ? p.id : ''); };
       if (rp) rp.onclick = () => askFamily('week');
       if (sk) sk.onclick = () => { put('c9_wk', weekId()); draw(); };
     });
@@ -1678,6 +1688,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       at with its price per day and "Finish my pass" on Home (slot #s9).
    2. The owner's bonus offer ({id, days, months, until (PKT day), t}): a live countdown card on Home and a small pill on
       the passes page; the backend adds the days when the owner approves a payment made before the deadline.
+   4. Win-back (13.13): a pass that ended in the last 60 days gets "Welcome back - your progress is saved" with the
+      student's own numbers (CIRCLE9.progress) and one tap to the passes. The adapter's lastPass() -> {plan, until}
+      (null for a declined or blocked pass).
    3. The bonus arrives: /pass/check answers "bonus"; the phone adds those days once (addDays) and says so. */
 (function () {
   const C = () => window.SELL9 || null;
@@ -1741,6 +1754,18 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     return planOf(s.plan) || ps.slice().sort((a, b) => b.d - a.d)[1] || ps[0] || null;
   }
 
+  // ---------------------------------------------------------------- 4. win-back
+  const WINBACK_FOR = 60 * DAY;
+  function winback() {
+    const c = C(), now = Date.now(); if (!c || !c.lastPass || c.active() || (c.waiting && c.waiting())) return null;
+    let lp = null; try { lp = c.lastPass(); } catch (e) { }
+    if (!lp || !(lp.until > 0) || lp.until > now || now - lp.until > WINBACK_FOR || (get('sl9_wx') || 0) > now) return null;
+    const ps = plans(), p = planOf(lp.plan) || ps.slice().sort((a, b) => b.d - a.d)[0];
+    if (!p) return null;
+    let pr = null; try { pr = window.CIRCLE9 && window.CIRCLE9.progress(); } catch (e) { }
+    return { p, until: lp.until, pr };
+  }
+
   // ---------------------------------------------------------------- the Home card
   function card() {
     const c = C(); if (!c) return '';
@@ -1755,6 +1780,16 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
         '<div class="s9b"><button type="button" class="s9go" data-s9p="' + esc(g || !o ? r.id : o.best.id) + '">Finish my pass</button>' +
         '<button type="button" class="s9no" data-s9n>Not now</button></div></div>';
     }
+    const wb = winback();
+    if (wb) {
+      const g = o && o.fits.some(p => p.id === wb.p.id), d = Math.max(1, Math.floor((Date.now() - wb.until) / DAY));
+      const pr = wb.pr && wb.pr.q ? 'Your ' + fmt(wb.pr.q) + ' answers' + (wb.pr.acc ? ' (' + wb.pr.acc + '% right)' : '') + ' and your notes are saved. ' : 'Your progress is saved. ';
+      return '<div class="s9c s9w"><b>👋 Welcome back - your pass ended ' + (d === 1 ? 'yesterday' : d + ' days ago') + '</b>' +
+        '<small>' + pr + 'Pick up exactly where you stopped: Rs ' + fmt(wb.p.p) + ' for ' + lenWord(monthsOf(wb.p.d)) + ' is Rs ' + perDay(wb.p) + ' a day.</small>' +
+        (o ? '<span class="s9g">🎁 ' + (g ? '+' + o.days + ' free days with this pass' : 'Choose the ' + fitsNames(o) + ' pass and get +' + o.days + ' free days') + ' · <i data-s9t>' + left(o.end) + '</i></span>' : '') +
+        '<div class="s9b"><button type="button" class="s9go" data-s9p="' + esc(g || !o ? wb.p.id : o.best.id) + '">Continue my preparation</button>' +
+        '<button type="button" class="s9no" data-s9w>Not now</button></div></div>';
+    }
     if (o) {
       return '<div class="s9c s9o"><b>🎁 ' + esc(o.t || ('+' + o.days + ' days free with the ' + fitsNames(o) + ' pass')) + '</b>' +
         '<small>' + (o.t ? '+' + o.days + ' free days with the ' + fitsNames(o) + ' pass. ' : '') +
@@ -1764,13 +1799,21 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     }
     return '';
   }
+  function ink(root, sel) {           // 13.13: the accent is light gold on one site and dark teal on another - pick a readable text colour
+    root.querySelectorAll(sel).forEach(b => {
+      const m = (getComputedStyle(b).backgroundColor || '').match(/[\d.]+/g); if (!m || m.length < 3 || (m[3] !== undefined && +m[3] < .5)) return;
+      const L = (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255;
+      b.style.color = L < 0.55 ? '#fff' : '#1b1405';
+    });
+  }
   function draw() {
     const html = card();
     document.querySelectorAll('#s9').forEach(el => {
       if (el.dataset.h === html) return;
-      el.dataset.h = html; el.innerHTML = html;
+      el.dataset.h = html; el.innerHTML = html; ink(el, '.s9go');
       el.querySelectorAll('[data-s9p]').forEach(b => { b.onclick = () => C().openPasses(b.dataset.s9p); });
       const n = el.querySelector('[data-s9n]'); if (n) n.onclick = () => { put('sl9_x', Date.now() + 20 * H); draw(); };
+      const w = el.querySelector('[data-s9w]'); if (w) w.onclick = () => { put('sl9_wx', Date.now() + 3 * DAY); draw(); };
     });
   }
 
@@ -1803,7 +1846,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
         (u ? ' - it now runs until <b>' + new Date(u).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '</b>' : '') +
         '.</p><button type="button" class="s9go">Keep going</button></div>';
       ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('button')) ov.remove(); });
-      document.body.appendChild(ov);
+      document.body.appendChild(ov); ink(ov, '.s9go');
     }).catch(() => { });
   }
 
@@ -1827,7 +1870,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     setTimeout(() => { draw(); bonusLook(); }, 2500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); bonusLook(); } });
   }
-  window.sell9 = { draw, card, offer, rescue, bonusLook, pill };
+  window.sell9 = { draw, card, offer, rescue, winback, bonusLook, pill };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
@@ -7633,7 +7676,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.6.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.7.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9768,6 +9811,7 @@ window.SELL9 = {            // 13.12.0: checkout rescue, the owner's bonus-days 
   openPasses: id => { if (id) S.payPlan = id; saveNow(); go('passes'); },
   offer: () => (CFG.site || {}).offer || null,
   bonusHad: () => (S.pay && S.pay.bonus9) || 0,
+  lastPass: () => (S.pay && S.pay.until && !S.pay.off && !(CFG.blockTids || []).includes(S.pay.tid)) ? { plan: S.pay.plan, until: S.pay.until } : null,
   addDays: n => { if (!S.pay || !S.pay.until) return; S.pay.until += n * 864e5; S.pay.bonus9 = (S.pay.bonus9 || 0) + n; saveNow(); render(); }
 };
 window.BOARD9 = {

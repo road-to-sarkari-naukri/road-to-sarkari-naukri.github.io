@@ -1691,7 +1691,11 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
    4. Win-back (13.13): a pass that ended in the last 60 days gets "Welcome back - your progress is saved" with the
       student's own numbers (CIRCLE9.progress) and one tap to the passes. The adapter's lastPass() -> {plan, until}
       (null for a declined or blocked pass).
-   3. The bonus arrives: /pass/check answers "bonus"; the phone adds those days once (addDays) and says so. */
+   3. The bonus arrives: /pass/check answers "bonus"; the phone adds those days once (addDays) and says so.
+   5. A personal deal from the Instagram chat (13.14): the link carries ?deal=CODE. The phone asks GET /deal for its real
+      days, passes and deadline and shows it like the owner's offer (whichever gives more days). Once a pass is waiting
+      or open (adapter waitTid() / tid()), POST /deal/use ties the code to that Transaction ID; the days arrive through
+      the same "bonus" as item 3. */
 (function () {
   const C = () => window.SELL9 || null;
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -1712,14 +1716,27 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
 
   // ---------------------------------------------------------------- the owner's offer
   function endOf(day) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 23, 59, 59, 999) - 5 * H : 0; }
-  function offer() {
-    const c = C(); let o = null; try { o = c.offer && c.offer(); } catch (e) { }
-    if (!o || !(+o.days > 0)) return null;
-    const end = endOf(o.until); if (!end || end <= Date.now()) return null;
-    const ms = (o.months || []).map(Number).filter(Boolean);
+  function shape(days, end, months, t, id) {
+    if (!(+days > 0) || !end || end <= Date.now()) return null;
+    const ms = (months || []).map(Number).filter(Boolean);
     const fits = plans().filter(p => !ms.length || ms.indexOf(monthsOf(p.d)) >= 0);
     if (!fits.length) return null;
-    return { days: +o.days, end, t: o.t || '', fits, best: fits.slice().sort((a, b) => b.d - a.d)[0], id: o.id || '' };
+    return { days: +days, end, t: t || '', fits, best: fits.slice().sort((a, b) => b.d - a.d)[0], id: id || '' };
+  }
+  function packOffer() {
+    const c = C(); let o = null; try { o = c.offer && c.offer(); } catch (e) { }
+    return o ? shape(o.days, endOf(o.until), o.months, o.t, o.id) : null;
+  }
+  function dealOffer() {
+    const d = get('sl9_deal'), c = C();
+    if (!d || !d.info || d.info.used || d.info.app !== c.app) return null;
+    const o = shape(d.info.days, d.info.until, d.info.months, '', 'deal:' + d.code);
+    if (o) o.t = 'Your personal deal: +' + o.days + ' free days with the ' + fitsNames(o) + ' pass';
+    return o;
+  }
+  function offer() {
+    const a = packOffer(), b = dealOffer();
+    return !a ? b : !b ? a : (b.days >= a.days ? b : a);
   }
   const fitsNames = o => join(o.fits.slice().sort((a, b) => a.d - b.d).map(p => adj(monthsOf(p.d))));
   function left(end) {
@@ -1792,7 +1809,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     }
     if (o) {
       return '<div class="s9c s9o"><b>🎁 ' + esc(o.t || ('+' + o.days + ' days free with the ' + fitsNames(o) + ' pass')) + '</b>' +
-        '<small>' + (o.t ? '+' + o.days + ' free days with the ' + fitsNames(o) + ' pass. ' : '') +
+        '<small>' + (/^deal:/.test(o.id) ? 'Made for you in our Instagram chat. ' : o.t ? '+' + o.days + ' free days with the ' + fitsNames(o) + ' pass. ' : '') +
         'Same price - the extra days are added when your payment is approved. Only for passes bought before the timer ends.</small>' +
         '<span class="s9clock">Ends in <i data-s9t>' + left(o.end) + '</i></span>' +
         '<div class="s9b"><button type="button" class="s9go" data-s9p="' + esc(o.best.id) + '">Get my free days</button></div></div>';
@@ -1827,6 +1844,40 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     if (!el) { el = document.createElement('div'); el.id = 's9pill'; el.className = 's9pill'; document.body.appendChild(el); }
     if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
   }
+  // ---------------------------------------------------------------- 5. the chat's deal
+  function dealTake() {
+    let code = ''; try { code = (new URLSearchParams(location.search).get('deal') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch (e) { }
+    if (code && (get('sl9_deal') || {}).code !== code) put('sl9_deal', { code, at: Date.now() });
+  }
+  function dealLook() {
+    const d = get('sl9_deal'), b = base(); if (!d || !b) return;
+    const now = Date.now();
+    if (d.info && d.info.until && d.info.until < now - DAY) { put('sl9_deal', null); return; }
+    if (!(d.info && now - (d.looked || 0) < 6 * H)) {
+      d.looked = now; put('sl9_deal', d);
+      fetch(b + '/deal?code=' + encodeURIComponent(d.code)).then(r => r.json()).then(o => {
+        const cur = get('sl9_deal'); if (!cur || cur.code !== d.code) return;
+        if (!o || !o.ok) { if (o && o.error) put('sl9_deal', null); draw(); return; }
+        cur.info = { app: o.app, days: +o.days || 0, months: o.months || [], until: +o.until || 0, used: !!o.used };
+        put('sl9_deal', cur); draw();
+      }).catch(() => { });
+    }
+    dealUse();
+  }
+  function dealUse() {
+    const c = C(), d = get('sl9_deal'), b = base(); if (!c || !d || !d.info || !b) return;
+    if (d.info.app !== c.app || d.info.until < Date.now()) return;
+    let tid = ''; try { tid = (c.waitTid && c.waitTid()) || (c.active() && c.tid && c.tid()) || ''; } catch (e) { }
+    if (!tid || d.sentTid === tid || Date.now() - (d.tried || 0) < 60e3) return;
+    d.tried = Date.now(); put('sl9_deal', d);
+    fetch(b + '/deal/use', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: d.code, tid, dev: c.dev() }) })
+      .then(r => r.json()).then(o => {
+        const cur = get('sl9_deal'); if (!cur || cur.code !== d.code) return;
+        if (o && o.ok) { cur.sentTid = tid; cur.sent = true; cur.info.used = true; put('sl9_deal', cur); if (o.given) bonusLook(true); draw(); }
+        else if (o && o.error && o.error !== 'no pass yet') { put('sl9_deal', null); draw(); }
+      }).catch(() => { });
+  }
+
   function tick() { document.querySelectorAll('[data-s9t]').forEach(i => { const o = offer(); if (o) i.textContent = left(o.end); }); }
 
   // ---------------------------------------------------------------- 3. the bonus arrives
@@ -1866,11 +1917,12 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     new MutationObserver(() => { const el = document.querySelector('#s9'); if (el && el.dataset.h === undefined) draw(); })
       .observe(document.body, { childList: true, subtree: true });
     setInterval(() => { if (!document.hidden) { watch(); tick(); } }, 1000);
-    setInterval(() => { if (!document.hidden) draw(); }, 30e3);
-    setTimeout(() => { draw(); bonusLook(); }, 2500);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); bonusLook(); } });
+    setInterval(() => { if (!document.hidden) { draw(); dealLook(); } }, 30e3);
+    dealTake();
+    setTimeout(() => { draw(); bonusLook(); dealLook(); }, 2500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); bonusLook(); dealLook(); } });
   }
-  window.sell9 = { draw, card, offer, rescue, winback, bonusLook, pill };
+  window.sell9 = { draw, card, offer, rescue, winback, bonusLook, pill, dealLook, dealUse };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
@@ -7676,7 +7728,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.7.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.8.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9804,7 +9856,7 @@ window.CIRCLE9 = {          // Dec 2026 (studio 13.11.0): academy codes, the res
 window.SELL9 = {            // 13.12.0: checkout rescue, the owner's bonus-days offer, the bonus arriving (src/web/sell.js)
   app: APP.key, api: () => (apiOn() ? CFG.api : ''), dev: () => S.dev,
   active: () => payActive(), waiting: () => !!S.payWait,
-  tid: () => (S.pay && S.pay.tid) || '', until: () => (S.pay && S.pay.until) || 0,
+  tid: () => (S.pay && S.pay.tid) || '', waitTid: () => (S.payWait && S.payWait.tid) || '', until: () => (S.pay && S.pay.until) || 0,
   plans: () => PLANS.filter(p => p.p && p.d).map(p => ({ id: p.id, n: p.n, p: p.p, d: p.d })),
   picked: () => S.payPlan || '',
   onPasses: () => stack[stack.length - 1][0] === 'passes',

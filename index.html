@@ -1667,6 +1667,169 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   window.circle9 = { draw, academy, tell, askFamily, famLink, famLook, parentView, card, week, daysLeft };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script><script>/* sell.js - the selling layer (Dec 2026, studio 13.12.0). Identical in Road to Kakul, Road to MBBS and Road to Sarkari
+   Naukri (copy it to the other two repos when it changes, like circle.js). Configured by window.SELL9 = {
+     app, api(), dev(), active() -> a pass is open, waiting() -> a payment waits for approval, tid() -> the open pass's ID,
+     until() -> its end (ms, 0 = none), plans() -> [{id, n, p, d}] (the app's own short ids), picked() -> the plan chosen
+     on the passes page, onPasses() -> the passes page is on screen, openPasses(id), offer() -> the live pack's
+     config.sites.<app>.offer, bonusHad() -> bonus days already added to this pass, addDays(n) -> add n days to it }.
+   Honest by rule: the deadline is the owner's real one, the prices never change, and nothing is invented.
+   1. Checkout rescue: a phone that opened the passes page and left without paying sees, for 3 days, the pass it looked
+      at with its price per day and "Finish my pass" on Home (slot #s9).
+   2. The owner's bonus offer ({id, days, months, until (PKT day), t}): a live countdown card on Home and a small pill on
+      the passes page; the backend adds the days when the owner approves a payment made before the deadline.
+   3. The bonus arrives: /pass/check answers "bonus"; the phone adds those days once (addDays) and says so. */
+(function () {
+  const C = () => window.SELL9 || null;
+  const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fmt = n => Number(n || 0).toLocaleString('en-US');
+  const H = 3600e3, DAY = 864e5;
+  const RESCUE_AFTER = 5 * 60e3, RESCUE_FOR = 72 * H;
+  const monthsOf = d => (d >= 360 ? 12 : Math.round(d / 30));
+  const lenWord = m => ({ 1: '1 month', 3: '3 months', 6: '6 months', 12: '1 year' })[m] || m + ' months';
+  const adj = m => ({ 1: '1-month', 3: '3-month', 6: '6-month', 12: '1-year' })[m] || m + '-month';
+  const join = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
+
+  function base() { const c = C(); const b = c && c.api && c.api(); return b ? b.replace(/\/$/, '') : ''; }
+  const plans = () => { try { return (C().plans() || []).filter(p => p && p.p && p.d); } catch (e) { return []; } };
+  const planOf = id => plans().find(p => p.id === id) || null;
+  const perDay = p => Math.round(p.p / p.d);
+
+  // ---------------------------------------------------------------- the owner's offer
+  function endOf(day) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], 23, 59, 59, 999) - 5 * H : 0; }
+  function offer() {
+    const c = C(); let o = null; try { o = c.offer && c.offer(); } catch (e) { }
+    if (!o || !(+o.days > 0)) return null;
+    const end = endOf(o.until); if (!end || end <= Date.now()) return null;
+    const ms = (o.months || []).map(Number).filter(Boolean);
+    const fits = plans().filter(p => !ms.length || ms.indexOf(monthsOf(p.d)) >= 0);
+    if (!fits.length) return null;
+    return { days: +o.days, end, t: o.t || '', fits, best: fits.slice().sort((a, b) => b.d - a.d)[0], id: o.id || '' };
+  }
+  const fitsNames = o => join(o.fits.slice().sort((a, b) => a.d - b.d).map(p => adj(monthsOf(p.d))));
+  function left(end) {
+    const s = Math.max(0, Math.floor((end - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600);
+    const m = Math.floor(s % 3600 / 60), x = s % 60, p = n => String(n).padStart(2, '0');
+    return (d ? d + 'd ' : '') + p(h) + ':' + p(m) + ':' + p(x);
+  }
+  // a pass holder with 14 days or less left can renew into the offer (days add on), so they see it too
+  function canBuy() {
+    const c = C(); if (!c) return false;
+    if (c.waiting && c.waiting()) return false;
+    if (!c.active()) return true;
+    const u = +(c.until && c.until()) || 0;
+    return u > 0 && u - Date.now() < 14 * DAY;
+  }
+
+  // ---------------------------------------------------------------- 1. what the passes page saw
+  function watch() {
+    const c = C(); if (!c) return;
+    if (c.active() || (c.waiting && c.waiting())) { if (get('sl9_seen')) put('sl9_seen', null); }
+    else if (c.onPasses()) {
+      const s = get('sl9_seen') || {}, now = Date.now();
+      put('sl9_seen', { at: s.last && now - s.last < 30 * 60e3 ? s.at : now, last: now, plan: c.picked() || s.plan || '' });
+    }
+    pill();
+  }
+  function rescue() {
+    const c = C(), s = get('sl9_seen'), now = Date.now();
+    if (!c || !s || c.active() || (c.waiting && c.waiting())) return null;
+    if (now - s.last < RESCUE_AFTER || now - s.last > RESCUE_FOR || (get('sl9_x') || 0) > now) return null;
+    const ps = plans();
+    return planOf(s.plan) || ps.slice().sort((a, b) => b.d - a.d)[1] || ps[0] || null;
+  }
+
+  // ---------------------------------------------------------------- the Home card
+  function card() {
+    const c = C(); if (!c) return '';
+    const o = canBuy() ? offer() : null, r = rescue();
+    if (r) {
+      const g = o && o.fits.some(p => p.id === r.id);
+      return '<div class="s9c s9r"><b>⏳ Your ' + adj(monthsOf(r.d)) + ' pass is one step away</b>' +
+        '<small>You opened the passes and stopped. Rs ' + fmt(r.p) + ' for ' + lenWord(monthsOf(r.d)) + ' is Rs ' + perDay(r) +
+        ' a day. Pay, type the Transaction ID - it takes 2 minutes, and your progress stays.</small>' +
+        (g ? '<span class="s9g">🎁 +' + o.days + ' free days if you finish before the offer ends · <i data-s9t>' + left(o.end) + '</i></span>'
+          : o ? '<span class="s9g">🎁 Choose the ' + fitsNames(o) + ' pass and get +' + o.days + ' free days · <i data-s9t>' + left(o.end) + '</i></span>' : '') +
+        '<div class="s9b"><button type="button" class="s9go" data-s9p="' + esc(g || !o ? r.id : o.best.id) + '">Finish my pass</button>' +
+        '<button type="button" class="s9no" data-s9n>Not now</button></div></div>';
+    }
+    if (o) {
+      return '<div class="s9c s9o"><b>🎁 ' + esc(o.t || ('+' + o.days + ' days free with the ' + fitsNames(o) + ' pass')) + '</b>' +
+        '<small>' + (o.t ? '+' + o.days + ' free days with the ' + fitsNames(o) + ' pass. ' : '') +
+        'Same price - the extra days are added when your payment is approved. Only for passes bought before the timer ends.</small>' +
+        '<span class="s9clock">Ends in <i data-s9t>' + left(o.end) + '</i></span>' +
+        '<div class="s9b"><button type="button" class="s9go" data-s9p="' + esc(o.best.id) + '">Get my free days</button></div></div>';
+    }
+    return '';
+  }
+  function draw() {
+    const html = card();
+    document.querySelectorAll('#s9').forEach(el => {
+      if (el.dataset.h === html) return;
+      el.dataset.h = html; el.innerHTML = html;
+      el.querySelectorAll('[data-s9p]').forEach(b => { b.onclick = () => C().openPasses(b.dataset.s9p); });
+      const n = el.querySelector('[data-s9n]'); if (n) n.onclick = () => { put('sl9_x', Date.now() + 20 * H); draw(); };
+    });
+  }
+
+  // ---------------------------------------------------------------- 2. the pill on the passes page
+  function pill() {
+    const c = C(); let el = document.getElementById('s9pill');
+    const o = c && c.onPasses() && canBuy() ? offer() : null;
+    if (!o) { if (el) el.remove(); return; }
+    const sel = planOf(c.picked()), ok = sel && o.fits.some(p => p.id === sel.id);
+    const html = '🎁 +' + o.days + ' free days ' + (ok ? 'with this pass' : 'with the ' + fitsNames(o) + ' pass') + ' · ends in <i data-s9t>' + left(o.end) + '</i>';
+    if (!el) { el = document.createElement('div'); el.id = 's9pill'; el.className = 's9pill'; document.body.appendChild(el); }
+    if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
+  }
+  function tick() { document.querySelectorAll('[data-s9t]').forEach(i => { const o = offer(); if (o) i.textContent = left(o.end); }); }
+
+  // ---------------------------------------------------------------- 3. the bonus arrives
+  function bonusLook(force) {
+    const c = C(), b = base(); if (!c || !b || !c.active()) return;
+    const tid = c.tid && c.tid(); if (!tid) return;
+    const k = get('sl9_bk') || {};
+    if (!force && k.tid === tid && Date.now() - k.at < 6 * H) return;
+    put('sl9_bk', { tid, at: Date.now() });
+    fetch(b + '/pass/check?tid=' + encodeURIComponent(tid) + '&dev=' + encodeURIComponent(c.dev())).then(r => r.json()).then(o => {
+      const want = +(o && o.bonus) || 0, had = +c.bonusHad() || 0;
+      if (o.pass !== 'active' || want <= had || C().tid() !== tid) return;
+      c.addDays(want - had);
+      const u = +(c.until && c.until()) || 0;
+      const ov = document.createElement('div'); ov.className = 's9ov';
+      ov.innerHTML = '<div class="s9m"><b>🎁 ' + (want - had) + ' free days added</b><p>The offer was on when you paid, so your pass got the extra days' +
+        (u ? ' - it now runs until <b>' + new Date(u).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '</b>' : '') +
+        '.</p><button type="button" class="s9go">Keep going</button></div>';
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('button')) ov.remove(); });
+      document.body.appendChild(ov);
+    }).catch(() => { });
+  }
+
+  const css = `.s9c{margin:12px 0;padding:14px 16px;border-radius:var(--r,18px);background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border:2px solid var(--gold,#c99a2e);font-size:14px;line-height:1.45;box-shadow:0 6px 22px rgba(201,154,46,.18)}
+.s9c>b{display:block;font-size:16px;margin-bottom:4px}.s9c small{display:block;color:var(--mute,#6b7a72);font-size:13px}
+.s9g{display:block;margin-top:8px;font-weight:700;font-size:13px;color:var(--gold,#a9791c)}.s9g i,.s9clock i,.s9pill i{font-style:normal;font-variant-numeric:tabular-nums}
+.s9clock{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;background:#b3261e;color:#fff;font-weight:800;font-size:14px;letter-spacing:.2px}
+.s9b{display:flex;gap:8px;margin-top:12px}.s9go{flex:1;padding:12px;border-radius:12px;border:0;background:var(--gold,#c99a2e);color:#1b1405;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.s9no{padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.3));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.s9pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9990;max-width:calc(100vw - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:#b3261e;color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;pointer-events:none}
+.s9ov{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.s9m{width:100%;max-width:420px;background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border-radius:18px;padding:18px;font-size:14px;line-height:1.5}.s9m>b{display:block;font-size:17px;margin-bottom:6px}.s9m p{margin:0 0 12px}`;
+
+  function start() {
+    if (!C()) return;
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    new MutationObserver(() => { const el = document.querySelector('#s9'); if (el && el.dataset.h === undefined) draw(); })
+      .observe(document.body, { childList: true, subtree: true });
+    setInterval(() => { if (!document.hidden) { watch(); tick(); } }, 1000);
+    setInterval(() => { if (!document.hidden) draw(); }, 30e3);
+    setTimeout(() => { draw(); bonusLook(); }, 2500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); bonusLook(); } });
+  }
+  window.sell9 = { draw, card, offer, rescue, bonusLook, pill };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
 </script>
 <script>"use strict";
 /* src/data/subjects.js */
@@ -7470,7 +7633,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.5.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.6.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9595,6 +9758,18 @@ window.CIRCLE9 = {          // Dec 2026 (studio 13.11.0): academy codes, the res
   },
   save: () => saveNow(), redraw: () => render()
 };
+window.SELL9 = {            // 13.12.0: checkout rescue, the owner's bonus-days offer, the bonus arriving (src/web/sell.js)
+  app: APP.key, api: () => (apiOn() ? CFG.api : ''), dev: () => S.dev,
+  active: () => payActive(), waiting: () => !!S.payWait,
+  tid: () => (S.pay && S.pay.tid) || '', until: () => (S.pay && S.pay.until) || 0,
+  plans: () => PLANS.filter(p => p.p && p.d).map(p => ({ id: p.id, n: p.n, p: p.p, d: p.d })),
+  picked: () => S.payPlan || '',
+  onPasses: () => stack[stack.length - 1][0] === 'passes',
+  openPasses: id => { if (id) S.payPlan = id; saveNow(); go('passes'); },
+  offer: () => (CFG.site || {}).offer || null,
+  bonusHad: () => (S.pay && S.pay.bonus9) || 0,
+  addDays: n => { if (!S.pay || !S.pay.until) return; S.pay.until += n * 864e5; S.pay.bonus9 = (S.pay.bonus9 || 0) + n; saveNow(); render(); }
+};
 window.BOARD9 = {
   app: APP.key, pack: APP.packUrl, api: () => (apiOn() ? CFG.api : ''),
   me: () => { const d = S.days[today()] || {}; return { dev: S.dev, name: S.name || '', tier: payActive() ? tierNow() : 0, inst: isInstalled() ? 1 : 0, n: d.q || 0, ok: d.c || 0 }; },
@@ -9602,6 +9777,9 @@ window.BOARD9 = {
 };
 { const _home9 = V.home; V.home = p => {
   const r = _home9(p); if (!r || !r.html) return r;
+  const h = r.html.indexOf('<!--/hero-->');                 // 13.12.0: the selling card right under the hero
+  if (h >= 0) r.html = r.html.slice(0, h + 12) + '<div id="s9"></div>' + r.html.slice(h + 12);
+  else r.html = '<div id="s9"></div>' + r.html;
   const k = r.html.indexOf('<div id="live"');
   r.html = k >= 0 ? r.html.slice(0, k) + '<div id="r9"></div><div id="c9"></div><div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="r9"></div><div id="c9"></div><div id="b9"></div>';
   return r;

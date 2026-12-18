@@ -806,7 +806,7 @@ main.enter,main{animation:in7 .2s ease both}
   };
   var css = '#gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 0%,#14281d 0%,#060908 60%);color:#f3efe4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom));text-align:center;font-family:Inter,system-ui,sans-serif;animation:gatein .35s ease both;overflow:auto}' +
     '@keyframes gatein{from{opacity:0;transform:translateY(14px)}}#gate .gi{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);margin-bottom:16px}' +
-    '#gate h2{font-size:1.45rem;margin:0 0 6px;letter-spacing:.01em}#gate p{color:#b9c2b8;margin:0 0 14px;line-height:1.5;max-width:420px}' +
+    '#gate h1,#gate h2,#gate h3{color:#fff !important}#gate h2{font-size:1.45rem;margin:0 0 6px;letter-spacing:.01em}#gate p{color:#b9c2b8;margin:0 0 14px;line-height:1.5;max-width:420px}' +
     '#gate ol{text-align:left;margin:4px auto 16px;padding-left:22px;max-width:400px;color:#e8e3d4;line-height:1.7}#gate b{color:#fff}' +
     '#gate .gb{display:block;width:100%;max-width:400px;border:0;border-radius:16px;padding:16px;font:700 1.05rem Inter,system-ui,sans-serif;margin:6px auto;cursor:pointer;background:linear-gradient(135deg,#f4d685,' + accent + ');color:#1b1405;box-shadow:0 10px 28px rgba(217,180,95,.3);animation:gateglow 2.4s ease-in-out infinite}' +
     '@keyframes gateglow{50%{box-shadow:0 10px 34px rgba(217,180,95,.55)}}#gate .gl{background:none;border:0;color:#9aa59c;font:600 .92rem Inter,system-ui,sans-serif;margin-top:10px;padding:10px;cursor:pointer;text-decoration:underline}' +
@@ -7728,7 +7728,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.8.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.8.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

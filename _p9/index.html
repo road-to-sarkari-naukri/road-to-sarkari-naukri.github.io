@@ -2006,9 +2006,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   }
 
   // ---------------------------------------------------------------- 1 + 2: how you pay, and the amount
-  function amountHtml(p) {
+  function amountHtml(p, one) {
     const o = offerFor(p);
-    return '<div class="p9amt"><span><small>' + esc(t('send')) + '</small><b>Rs ' + fmt(p.p) + '</b><em>' + esc(planName(p)) + '</em></span>' +
+    return '<div class="p9amt"><span>' + (one ? '' : '<small>' + esc(t('send')) + '</small>') + '<b>Rs ' + fmt(p.p) + '</b><em>' + esc(planName(p)) + '</em></span>' +
       '<button type="button" class="p9copy" data-p9="amt">' + esc(t('copyAmt')) + '</button></div>' +
       (o ? '<div class="p9bonus">🎁 ' + esc(t('bonus', { d: o.days })) + ' · ' + esc(t('ends')) + ' <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>' : nudge());
   }
@@ -2034,7 +2034,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     box.innerHTML = (both ? '<h3>' + esc(t('howPay')) + '</h3><div class="p9seg" role="tablist">' +
       '<button type="button" role="tab" data-p9m="phone" class="' + (m === 'phone' ? 'on' : '') + '">📱 ' + esc(t('phone')) + '</button>' +
       '<button type="button" role="tab" data-p9m="other" class="' + (m === 'other' ? 'on' : '') + '">📷 ' + esc(t('other')) + '</button></div>' +
-      '<p class="p9why">' + esc(t(m === 'phone' ? 'phoneWhy' : 'otherWhy')) + '</p>' : '') + amountHtml(p) +
+      '<p class="p9why">' + esc(t(m === 'phone' ? 'phoneWhy' : 'otherWhy')) + '</p>' : '') + amountHtml(p, !both) +
       (both && familyEl() ? '<p class="p9fam">' + esc(t('family')) + ' <a href="#" data-p9="family">' + esc(t('familyGo')) + ' ›</a></p>' : '');
     if (!both) {
       // one way to pay (Sarkari: the IBAN only): the amount goes inside that card, under its heading

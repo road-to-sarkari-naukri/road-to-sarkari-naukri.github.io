@@ -8016,7 +8016,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.12.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.13.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9717,7 +9717,7 @@ setInterval(() => { if (document.visibilityState === 'visible') { sayHello(); if
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sayHello(); });
 
 /* ---------- links: ?job=<id> opens that job, ?go=<screen> opens a screen (kept through the Chrome jump) ---------- */
-const DEEP_GO = ['passes', 'finder', 'install', 'agecheck', 'popular', 'reviews', 'explore', 'pickjob'];
+const DEEP_GO = ['passes', 'finder', 'install', 'agecheck', 'popular', 'reviews', 'explore', 'pickjob', 'papers'];   // 4.13: papers, for the past paper pages
 function deepLink() {
   let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
   const job = q.get('job'), to = q.get('go');

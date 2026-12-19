@@ -1925,6 +1925,279 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   window.sell9 = { draw, card, offer, rescue, winback, bonusLook, pill, dealLook, dealUse };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script><script>/* pay9.js - Checkout 2.0 (19 Dec 2026). Identical in Road to Kakul, Road to MBBS and Road to Sarkari Naukri (copy it to
+   the other two repos when it changes, like sell.js). Configured by window.PAY9 = {
+     app, onPasses() -> the passes page is on screen, pick() -> {id, n, p, d} the pass chosen on it,
+     tidMin, tidMax (the app's own limits), lang() -> 'ur' for Urdu (Sarkari), else English }.
+   It only rearranges and explains what the app already draws; it never changes a price, a plan or how a payment is sent.
+   1. How you pay: "On this phone" (the IBAN card: you can't scan your own screen) or "From another phone" (the QR card),
+      one at a time, chosen once and remembered (`pay9_m`). Phones start on "On this phone". A page with no QR card
+      (Sarkari) keeps its IBAN card and gets no switch.
+   2. The amount strip above it: "Send exactly Rs 3,499 · 6 months" with Copy amount, and the owner's bonus days with
+      their real deadline when the picked pass gets them (sell.js `sell9.offer()`).
+   3. The order bar: while the payment part is still below the screen, a bar above the bottom tabs keeps the picked pass,
+      its price and "Pay" in sight; one tap scrolls down to the payment. sell.js's offer pill hides while the bar shows.
+   4. The Transaction ID box: a Paste button (it pulls the ID out of a copied receipt), and a live line that says whether
+      the ID looks right, too short or too long, or looks like a phone number.
+   5. No install bar over the passes page (#rtk-install on Road to Kakul). */
+(function () {
+  if (window.pay9) return;
+  const C = () => window.PAY9 || null;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fmt = n => Number(n || 0).toLocaleString('en-US');
+  const ur = () => { try { return C().lang && C().lang() === 'ur'; } catch (e) { return false; } };
+  const W = {
+    phone: ['On this phone', 'اسی فون سے'],
+    other: ['From another phone', 'دوسرے فون سے'],
+    phoneWhy: ['Send to our account from your wallet or bank app. No scanning needed.', 'اپنے والٹ یا بینک ایپ سے ہمارے اکاؤنٹ میں بھیجیں۔ اسکین کی ضرورت نہیں۔'],
+    otherWhy: ['Scan this QR with the phone that has Easypaisa, JazzCash or a bank app.', 'یہ QR اس فون سے اسکین کریں جس میں ایزی پیسہ، جاز کیش یا بینک ایپ ہے۔'],
+    howPay: ['How are you paying?', 'آپ کیسے ادائیگی کریں گے؟'],
+    send: ['Send exactly', 'بالکل اتنی رقم بھیجیں'],
+    copyAmt: ['Copy amount', 'رقم کاپی کریں'],
+    copied: ['Copied', 'کاپی ہو گئی'],
+    pay: ['Pay', 'ادائیگی'],
+    perDay: ['about Rs {n} a day', 'تقریباً {n} روپے روزانہ'],
+    bonus: ['+{d} free days added when it is approved', 'منظوری پر {d} دن مفت شامل ہوں گے'],
+    bonusPick: ['Pick the {p} pass for +{d} free days', '{p} پاس لیں اور {d} دن مفت پائیں'],
+    family: ['Someone else is paying?', 'کوئی اور ادائیگی کر رہا ہے؟'],
+    familyGo: ['Ask family to pay', 'گھر والوں سے کہیں'],
+    or: [' or ', ' یا '],
+    ends: ['ends in', 'ختم ہونے میں'],
+    paste: ['Paste', 'پیسٹ'],
+    tHelp: ['It is on the receipt as Transaction ID, TID or Trx ID.', 'یہ رسید پر Transaction ID، TID یا Trx ID کے نام سے لکھا ہوتا ہے۔'],
+    tOk: ['Looks right. Tick the box and send it.', 'درست لگ رہا ہے۔ خانے پر ٹک کریں اور بھیج دیں۔'],
+    tShort: ['That looks short. Copy the whole ID from the receipt.', 'یہ چھوٹا لگ رہا ہے۔ رسید سے پورا ID کاپی کریں۔'],
+    tLong: ['That looks too long. Copy only the Transaction ID.', 'یہ بہت لمبا ہے۔ صرف Transaction ID کاپی کریں۔'],
+    tPhone: ['This looks like a phone number. The Transaction ID is on the receipt.', 'یہ فون نمبر لگ رہا ہے۔ Transaction ID رسید پر ہوتا ہے۔'],
+    tNoClip: ['Long-press the box and tap Paste.', 'خانے کو دبائے رکھیں اور Paste دبائیں۔'],
+    tNone: ['No Transaction ID found in what you copied.', 'کاپی کیے گئے متن میں Transaction ID نہیں ملا۔'],
+  };
+  const t = (k, o) => { let s = (W[k] || [k, k])[ur() ? 1 : 0]; if (o) Object.keys(o).forEach(x => { s = s.split('{' + x + '}').join(o[x]); }); return s; };
+  const months = d => (d >= 360 ? 12 : Math.round(d / 30));
+  const money = n => (ur() ? fmt(n) + ' روپے' : 'Rs ' + fmt(n));
+  const planName = p => !ur() ? p.n : (months(p.d) === 12 ? '1 سال' : months(p.d) + ' ماہ');
+  const pick = () => { try { const p = C().pick(); return p && p.p ? p : null; } catch (e) { return null; } };
+  const onPasses = () => { try { return !!C().onPasses(); } catch (e) { return false; } };
+  const touch = () => { try { return matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); } catch (e) { return true; } };
+  const mode = () => get('pay9_m') || (touch() ? 'phone' : 'other');
+  function offerAny() { try { const o = window.sell9 && window.sell9.offer && window.sell9.offer(); return o && o.end > Date.now() ? o : null; } catch (e) { return null; } }
+  function offerFor(p) {
+    try { const o = window.sell9 && window.sell9.offer && window.sell9.offer(); if (o && o.fits && o.fits.some(f => f.id === p.id) && o.end > Date.now()) return o; } catch (e) { }
+    return null;
+  }
+  const clock = ms => { ms = Math.max(0, ms); const h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60e3), s = Math.floor(ms % 60e3 / 1e3); return (h > 47 ? Math.floor(h / 24) + 'd ' + (h % 24) + 'h' : (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s); };
+  const dir = () => (ur() ? ' dir="rtl"' : '');
+
+  function copyText(s, btn) {
+    const done = () => { if (btn) { const o = btn.textContent; btn.textContent = '✓ ' + t('copied'); setTimeout(() => { btn.textContent = o; }, 1600); } };
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(s).then(done, () => fb()); return; } } catch (e) { }
+    fb();
+    function fb() { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { } a.remove(); }
+  }
+
+  // ---------------------------------------------------------------- the parts of the page the app drew
+  function parts() {
+    const tid = document.getElementById('pay_tid');
+    if (!tid) return null;
+    const qrImg = document.querySelector('img[alt="Easypaisa QR code"]');
+    const ibBtn = document.querySelector('[data-act^="copyIban"]');
+    return { tid, tidCard: tid.closest('.card') || tid.parentNode, qr: qrImg && qrImg.closest('.card'), ib: ibBtn && ibBtn.closest('.card') };
+  }
+
+  // ---------------------------------------------------------------- 1 + 2: how you pay, and the amount
+  function amountHtml(p, one) {
+    const o = offerFor(p);
+    return '<div class="p9amt"><span>' + (one ? '' : '<small>' + esc(t('send')) + '</small>') + '<b>' + money(p.p) + '</b><em>' + esc(planName(p)) + '</em></span>' +
+      '<button type="button" class="p9copy" data-p9="amt">' + esc(t('copyAmt')) + '</button></div>' +
+      (o ? '<div class="p9bonus">🎁 ' + esc(t('bonus', { d: o.days })) + ' · ' + esc(t('ends')) + ' <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>' : nudge());
+  }
+  // the owner's offer is on, but not for the pass on screen: say which passes get the days
+  function nudge() {
+    const o = offerAny(); if (!o || !o.fits || !o.fits.length) return '';
+    const names = o.fits.map(planName), list = names.length < 2 ? names[0] : names.slice(0, -1).join(', ') + t('or') + names[names.length - 1];
+    return '<div class="p9bonus">🎁 <a href="#" data-p9="best" data-id="' + esc(o.best ? o.best.id : o.fits[0].id) + '">' + esc(t('bonusPick', { p: list, d: o.days })) + '</a> · <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>';
+  }
+  function familyEl() { return Array.from(document.querySelectorAll('main button, main a, #app button, #app a')).find(b => /ask family/i.test(b.textContent || '') && !b.closest('#pay9m')); }
+  function method(P, p) {
+    let box = document.getElementById('pay9m');
+    const both = !!(P.qr && P.ib && P.qr !== P.ib);
+    const key = p.id + '|' + p.p + '|' + both + '|' + (offerFor(p) ? 1 : 0) + '|' + (offerAny() ? 1 : 0) + '|' + (ur() ? 1 : 0);
+    if (box && box.getAttribute('data-k') === key && box.isConnected) return box;
+    const first = [P.qr, P.ib].filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1)[0] || P.tidCard;
+    if (!first || !first.parentNode) return null;
+    if (box) box.remove();
+    box = document.createElement('div');
+    box.id = 'pay9m'; box.className = (both ? 'card ' : '') + 'p9m notr'; box.setAttribute('data-k', key);
+    if (ur()) box.setAttribute('dir', 'rtl');
+    const m = mode();
+    box.innerHTML = (both ? '<h3>' + esc(t('howPay')) + '</h3><div class="p9seg" role="tablist">' +
+      '<button type="button" role="tab" data-p9m="phone" class="' + (m === 'phone' ? 'on' : '') + '">📱 ' + esc(t('phone')) + '</button>' +
+      '<button type="button" role="tab" data-p9m="other" class="' + (m === 'other' ? 'on' : '') + '">📷 ' + esc(t('other')) + '</button></div>' +
+      '<p class="p9why">' + esc(t(m === 'phone' ? 'phoneWhy' : 'otherWhy')) + '</p>' : '') + amountHtml(p, !both) +
+      (both && familyEl() ? '<p class="p9fam">' + esc(t('family')) + ' <a href="#" data-p9="family">' + esc(t('familyGo')) + ' ›</a></p>' : '');
+    if (!both) {
+      // one way to pay (Sarkari: the IBAN only): the amount goes inside that card, under its heading
+      const h = first.querySelector('h3');
+      box.style.margin = '10px 0';
+      if (h && h.parentNode === first) first.insertBefore(box, h.nextSibling); else first.insertBefore(box, first.firstChild);
+      return box;
+    }
+    first.parentNode.insertBefore(box, first);
+    if (both) {
+      // the chosen card sits right under the switch, the other one is hidden
+      let at = box;
+      [m === 'phone' ? P.ib : P.qr].forEach(el => { at.parentNode.insertBefore(el, at.nextSibling); at = el; });
+      P.ib.classList.toggle('p9hide', m !== 'phone'); P.qr.classList.toggle('p9hide', m !== 'other');
+    }
+    return box;
+  }
+
+  // ---------------------------------------------------------------- 3: the order bar
+  function bar(p, box) {
+    let b = document.getElementById('pay9bar');
+    if (!b) { b = document.createElement('div'); b.id = 'pay9bar'; b.className = 'notr'; document.body.appendChild(b); }
+    const o = offerFor(p);
+    const sub = o ? '🎁 +' + o.days + (ur() ? ' دن مفت · ' : ' free days · ') + '<i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i>' : esc(t('perDay', { n: fmt(Math.max(1, Math.round(p.p / p.d))) }));
+    const html = '<span' + dir() + '><b>' + esc(planName(p)) + ' · ' + money(p.p) + '</b><small>' + sub + '</small></span><button type="button" data-p9="go">' + esc(t('pay')) + ' ›</button>';
+    if (b.getAttribute('data-h') !== html) { b.innerHTML = html; b.setAttribute('data-h', html); }
+    const r = box.getBoundingClientRect(), vh = window.innerHeight || 800;
+    const show = r.top > vh - 40 && document.activeElement !== document.getElementById('pay_tid');
+    b.classList.toggle('on', show);
+    document.body.classList.toggle('pay9bar', show);
+  }
+
+  // ---------------------------------------------------------------- 4: the Transaction ID box
+  function tidHelp(P) {
+    const tid = P.tid;
+    if (!tid.hasAttribute('data-p9')) {
+      tid.setAttribute('data-p9', '1');
+      const wrap = document.createElement('div'); wrap.className = 'p9tid notr';
+      if (ur()) wrap.setAttribute('dir', 'rtl');
+      wrap.innerHTML = '<button type="button" class="p9paste" data-p9="paste">📋 ' + esc(t('paste')) + '</button><small class="p9hint" aria-live="polite"></small>';
+      tid.parentNode.insertBefore(wrap, tid.nextSibling);
+      tid.addEventListener('input', () => hint(tid));
+      hint(tid);
+    }
+  }
+  function hint(tid) {
+    const w = tid.parentNode.querySelector('.p9hint'); if (!w) return;
+    const raw = (tid.value || '').trim(), d = raw.replace(/\D/g, '');
+    const c = C() || {}, lo = +c.tidMin || 10, hi = +c.tidMax || 20;
+    let k = 'tHelp', cls = '';
+    if (d.length) {
+      if ((/^03\d{9}$/.test(d)) || /^923\d{9}$/.test(d)) { k = 'tPhone'; cls = 'bad'; }
+      else if (d.length < lo) { k = 'tShort'; cls = 'warn'; }
+      else if (d.length > hi) { k = 'tLong'; cls = 'bad'; }
+      else { k = 'tOk'; cls = 'ok'; }
+    }
+    w.textContent = (cls === 'ok' ? '✓ ' : '') + t(k); w.className = 'p9hint ' + cls;
+  }
+  // a copied receipt often carries more than the ID: take the longest run of digits the app would accept
+  function idFrom(text) {
+    const c = C() || {}, lo = +c.tidMin || 10, hi = +c.tidMax || 20;
+    const runs = (String(text || '').match(/\d[\d ]{6,}\d/g) || []).map(s => s.replace(/\D/g, '')).filter(s => s.length >= lo && s.length <= hi && !/^03\d{9}$/.test(s) && !/^923\d{9}$/.test(s));
+    const named = /(?:trx|tid|transaction)[^\d]{0,24}(\d[\d ]{6,}\d)/i.exec(String(text || ''));
+    if (named) { const n = named[1].replace(/\D/g, ''); if (n.length >= lo && n.length <= hi) return n; }
+    return runs.sort((a, b) => b.length - a.length)[0] || '';
+  }
+  function paste() {
+    const tid = document.getElementById('pay_tid'); if (!tid) return;
+    const say = k => { const w = tid.parentNode.querySelector('.p9hint'); if (w) { w.textContent = t(k); w.className = 'p9hint warn'; } };
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) { say('tNoClip'); tid.focus(); return; }
+      navigator.clipboard.readText().then(s => {
+        const id = idFrom(s);
+        if (!id) { say('tNone'); return; }
+        tid.value = id; tid.dispatchEvent(new Event('input', { bubbles: true }));
+      }, () => { say('tNoClip'); tid.focus(); });
+    } catch (e) { say('tNoClip'); }
+  }
+
+  // ---------------------------------------------------------------- the loop
+  let queued = false, lastOn = false;
+  function off() {
+    if (!lastOn) return;
+    lastOn = false;
+    document.body.classList.remove('pay9', 'pay9bar');
+    const b = document.getElementById('pay9bar'); if (b) b.classList.remove('on');
+  }
+  function draw() {
+    queued = false;
+    if (!C() || !onPasses()) return off();
+    const P = parts(), p = pick();
+    if (!P || !p) return off();
+    lastOn = true;
+    document.body.classList.add('pay9');
+    const box = method(P, p);
+    tidHelp(P);
+    if (box) bar(p, box);
+    document.querySelectorAll('.p9copy,#pay9bar button').forEach(ink);
+  }
+  // filled buttons pick dark or white text from their real background (--gold is dark teal on MBBS, dark brown on Sarkari)
+  function ink(el) {
+    try {
+      const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(getComputedStyle(el).backgroundColor); if (!m) return;
+      const l = (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) / 255, c = l > 0.6 ? '#111' : '#fff';
+      if (el.style.color !== c) el.style.color = c;
+    } catch (e) { }
+  }
+  function soon() { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(draw); } }
+
+  document.addEventListener('click', e => {
+    const m = e.target.closest && e.target.closest('[data-p9m]');
+    if (m) { put('pay9_m', m.getAttribute('data-p9m')); const box = document.getElementById('pay9m'); if (box) box.setAttribute('data-k', ''); draw(); try { (box || document.getElementById('pay9m')).scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) { } return; }
+    const a = e.target.closest && e.target.closest('[data-p9]');
+    if (!a) return;
+    const k = a.getAttribute('data-p9'), p = pick();
+    if (k === 'amt' && p) copyText(String(p.p), a);
+    if (k === 'paste') paste();
+    if (k === 'best' || k === 'family') e.preventDefault();
+    if (k === 'family') { const f = familyEl(); if (f) f.click(); }
+    if (k === 'best') { const c = C(), id = a.getAttribute('data-id'); try { if (c.choose) c.choose(id); else { const card = document.querySelector('[data-act="payPlan"][data-arg="' + id + '"],[data-act="plan"][data-arg="' + id + '"]'); if (card) card.click(); } } catch (x) { } }
+    if (k === 'go') { const box = document.getElementById('pay9m'); if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  });
+  window.addEventListener('scroll', () => { if (lastOn) soon(); }, { passive: true });
+  window.addEventListener('resize', soon);
+  document.addEventListener('focusin', soon); document.addEventListener('focusout', soon);
+  setInterval(() => {
+    if (!lastOn) return;
+    document.querySelectorAll('[data-p9end]').forEach(el => { el.textContent = clock(+el.getAttribute('data-p9end') - Date.now()); });
+  }, 1000);
+  const start = () => {
+    try { new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); } catch (e) { setInterval(soon, 800); }
+    soon();
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+
+  const css = document.createElement('style');
+  css.textContent = `
+.p9m h3{margin:0 0 10px}
+.p9seg{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--bg2,var(--soft,rgba(127,127,127,.12)))}
+.p9seg button{flex:1;border:0;border-radius:11px;padding:11px 6px;font:inherit;font-weight:700;font-size:14px;background:transparent;color:inherit;cursor:pointer;opacity:.75}
+.p9seg button.on{background:var(--card,#fff);opacity:1;box-shadow:0 2px 8px rgba(0,0,0,.16);color:var(--fg,var(--tx,inherit))}
+.p9why{margin:10px 2px 12px;font-size:13px;opacity:.8;line-height:1.45}
+.p9amt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--gold,#c9a24a)}
+.p9amt span{display:flex;flex-direction:column;line-height:1.2}.p9amt small{font-size:12px;opacity:.75}
+.p9amt b{font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.p9amt em{font-style:normal;font-size:12px;opacity:.75}
+.p9copy,.p9paste{border:0;border-radius:11px;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;background:var(--gold,#c9a24a);color:#111;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.p9copy:active,.p9paste:active,#pay9bar button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.p9bonus{margin-top:10px;font-size:13px;font-weight:700}.p9bonus i,#pay9bar i{font-style:normal;font-variant-numeric:tabular-nums}
+.p9hide{display:none!important}
+.p9tid{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
+.p9tid .p9paste{padding:8px 12px;background:var(--bg2,var(--soft,rgba(127,127,127,.16)));color:inherit;box-shadow:none;border:1px solid rgba(127,127,127,.35)}
+.p9hint{font-size:12.5px;line-height:1.35;opacity:.85}.p9hint.ok{color:#1f9d55;opacity:1;font-weight:700}.p9hint.warn{color:#b7791f;opacity:1}.p9hint.bad{color:#d64545;opacity:1;font-weight:700}
+#pay9bar{position:fixed;left:50%;bottom:calc(var(--p9nav,86px) + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);opacity:0;pointer-events:none;z-index:9991;width:min(460px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--card,#14201c);color:var(--fg,var(--tx,#fff));border:1px solid var(--gold,#c9a24a);box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease}
+#pay9bar.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#pay9bar span{display:flex;flex-direction:column;line-height:1.25;min-width:0}#pay9bar b{font-size:15px}#pay9bar small{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pay9bar button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:var(--gold,#c9a24a);color:#111;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+body.pay9 #rtk-install,body.pay9 .s9pill{display:none!important}
+.p9fam{margin:10px 2px 0;font-size:13px;opacity:.85}.p9fam a,.p9bonus a{color:inherit;font-weight:800;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){#pay9bar{transition:none}}`;
+  (document.head || document.documentElement).appendChild(css);
+  window.pay9 = { draw, idFrom, hint };
+})();
 </script>
 <script>"use strict";
 /* src/data/subjects.js */
@@ -7728,7 +8001,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.8.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.9.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9865,6 +10138,12 @@ window.SELL9 = {            // 13.12.0: checkout rescue, the owner's bonus-days 
   bonusHad: () => (S.pay && S.pay.bonus9) || 0,
   lastPass: () => (S.pay && S.pay.until && !S.pay.off && !(CFG.blockTids || []).includes(S.pay.tid)) ? { plan: S.pay.plan, until: S.pay.until } : null,
   addDays: n => { if (!S.pay || !S.pay.until) return; S.pay.until += n * 864e5; S.pay.bonus9 = (S.pay.bonus9 || 0) + n; saveNow(); render(); }
+};
+try { document.documentElement.style.setProperty('--p9nav', '72px'); } catch (e) { }   // the order bar sits just above the bottom tabs
+window.PAY9 = {             // 4.9 Checkout 2.0: the amount to send, the order bar, the Transaction ID helper (src/web/pay9.js)
+  app: APP.key, onPasses: () => stack[stack.length - 1][0] === 'passes',
+  pick: () => { const p = selPlan(); return p ? { id: p.id, n: p.n, p: p.p, d: p.d } : null; },
+  get tidMin() { return PAY().tidMin; }, get tidMax() { return PAY().tidMax; }, lang: () => (S.lang === 'ur' ? 'ur' : 'en')
 };
 window.BOARD9 = {
   app: APP.key, pack: APP.packUrl, api: () => (apiOn() ? CFG.api : ''),

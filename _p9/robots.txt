@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://road-to-sarkari-naukri.github.io/sitemap.xml

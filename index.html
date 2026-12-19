@@ -1695,7 +1695,10 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
    5. A personal deal from the Instagram chat (13.14): the link carries ?deal=CODE. The phone asks GET /deal for its real
       days, passes and deadline and shows it like the owner's offer (whichever gives more days). Once a pass is waiting
       or open (adapter waitTid() / tid()), POST /deal/use ties the code to that Transaction ID; the days arrive through
-      the same "bonus" as item 3. */
+      the same "bonus" as item 3.
+      19 Dec 2026 (Checkout 2.0): a deal link opened on Home (slot #s9 on screen, so never over a first-visit screen) by
+      a phone with no pass open or waiting goes straight to the passes page with the deal's longest pass picked, once per
+      opening of the link. */
 (function () {
   const C = () => window.SELL9 || null;
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -1845,9 +1848,20 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
   }
   // ---------------------------------------------------------------- 5. the chat's deal
+  let dealFresh = false;
   function dealTake() {
     let code = ''; try { code = (new URLSearchParams(location.search).get('deal') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); } catch (e) { }
     if (code && (get('sl9_deal') || {}).code !== code) put('sl9_deal', { code, at: Date.now() });
+    if (code) dealFresh = true;
+  }
+  // the link from the chat is an ask to buy: open the passes on the deal's pass, once
+  function dealOpen() {
+    if (!dealFresh) return;
+    const c = C(), o = dealOffer();
+    if (!c || !o || !o.best) return;
+    dealFresh = false;                       // one try per opening of the link, never later in the visit
+    if (!document.getElementById('s9')) return;
+    try { if (c.active() || c.waiting()) return; c.openPasses(o.best.id); } catch (e) { }
   }
   function dealLook() {
     const d = get('sl9_deal'), b = base(); if (!d || !b) return;
@@ -1859,9 +1873,10 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
         const cur = get('sl9_deal'); if (!cur || cur.code !== d.code) return;
         if (!o || !o.ok) { if (o && o.error) put('sl9_deal', null); draw(); return; }
         cur.info = { app: o.app, days: +o.days || 0, months: o.months || [], until: +o.until || 0, used: !!o.used };
-        put('sl9_deal', cur); draw();
+        put('sl9_deal', cur); draw(); dealOpen();
       }).catch(() => { });
     }
+    if (d.info) dealOpen();
     dealUse();
   }
   function dealUse() {
@@ -8001,7 +8016,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.9.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.9.1',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

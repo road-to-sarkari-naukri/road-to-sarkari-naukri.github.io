@@ -7849,7 +7849,7 @@ F({ t: 'ur_lugh', q: 'محاورہ "{a}" کا مطلب ہے:', r: null, card: '�
 const G = {
   ri: (R, a, b) => a + Math.floor(R() * (b - a + 1)),
   pick: (R, xs) => xs[Math.floor(R() * xs.length)],
-  fmt: n => Number.isInteger(n) ? n.toLocaleString('en-US') : String(+n.toFixed(2)),
+  fmt: n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }),   // 4.14: decimals get thousands commas too
   // three distinct wrong answers near the right one, never equal to it and never negative
   near(R, right, steps, unit) {
     const out = new Set(), u = unit || '';
@@ -7859,7 +7859,14 @@ const G = {
     return [...out].slice(0, 3).map(v => G.fmt(v) + u);
   }
 };
-function add(t, fns) { GEN[t] = (GEN[t] || []).concat(fns); }
+// 4.14: when any option is written with a thousands comma, every number-only option is written the same way, so the
+// right answer never stands out as the one without a comma ("1215" beside "1,210")
+G.same = out => {
+  if (!Array.isArray(out) || !out.slice(1, 5).some(x => /\d,\d{3}/.test(String(x)))) return out;
+  const one = /^(\D{0,4})(\d[\d,]*(?:\.\d+)?)(\D{0,6})$/;
+  return out.map((x, i) => { if (i < 1 || i > 4) return x; const m = one.exec(String(x)); return m ? m[1] + G.fmt(+m[2].replace(/,/g, '')) + m[3] : x; });
+};
+function add(t, fns) { GEN[t] = (GEN[t] || []).concat(fns.map(fn => R => G.same(fn(R)))); }
 
 add('mt_arith', [
   R => { const p = G.pick(R, [5, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75]), n = G.ri(R, 2, 40) * 20, a = p * n / 100;
@@ -7912,12 +7919,12 @@ add('mt_tsd', [
 
 function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 add('mt_num', [
-  R => { const g = G.ri(R, 2, 12), a = g * G.ri(R, 2, 9), b = g * G.ri(R, 2, 9); if (a === b || gcd(a, b) !== g) return [`What is the HCF of ${g * 2} and ${g * 3}?`, String(g), ...G.near(R, g, [g, 1, 2, g * 2]), 'Highest common factor.'];
-    return [`What is the HCF (highest common factor) of ${a} and ${b}?`, String(g), ...G.near(R, g, [1, -1, g, 2]), `${g} is the largest number dividing both.`]; },
+  R => { const g = G.ri(R, 2, 12), a = g * G.ri(R, 2, 9), b = g * G.ri(R, 2, 9); if (a === b || gcd(a, b) !== g) return [`What is the HCF of ${g * 2} and ${g * 3}?`, G.fmt(g), ...G.near(R, g, [g, 1, 2, g * 2]), 'Highest common factor.'];
+    return [`What is the HCF (highest common factor) of ${a} and ${b}?`, G.fmt(g), ...G.near(R, g, [1, -1, g, 2]), `${g} is the largest number dividing both.`]; },
   R => { const a = G.ri(R, 2, 15), b = G.ri(R, 2, 15); if (a === b) return [`What is the LCM of ${a} and ${a * 2}?`, String(a * 2), ...G.near(R, a * 2, [a, -a, a * 2, 2]), ''];
-    const l = a * b / gcd(a, b); return [`What is the LCM (lowest common multiple) of ${a} and ${b}?`, String(l), ...G.near(R, l, [a, b, -a, l]), `LCM = ${a} × ${b} ÷ HCF(${gcd(a, b)}).`]; },
+    const l = a * b / gcd(a, b); return [`What is the LCM (lowest common multiple) of ${a} and ${b}?`, G.fmt(l), ...G.near(R, l, [a, b, -a, l]), `LCM = ${a} × ${b} ÷ HCF(${gcd(a, b)}).`]; },
   R => { const n = G.ri(R, 11, 35); return [`What is ${n}²?`, String(n * n), ...G.near(R, n * n, [n, -n, 2 * n, 1]), `${n} × ${n}.`]; },
-  R => { const n = G.ri(R, 11, 40); return [`What is the square root of ${n * n}?`, String(n), ...G.near(R, n, [1, -1, 2, -2]), ''] ; },
+  R => { const n = G.ri(R, 11, 40); return [`What is the square root of ${n * n}?`, G.fmt(n), ...G.near(R, n, [1, -1, 2, -2]), ''] ; },
   R => { const n = G.ri(R, 2, 12); return [`What is ${n}³ (the cube of ${n})?`, String(n ** 3), ...G.near(R, n ** 3, [n * n, -n * n, n, 2 * n]), ''] ; },
   R => { const a = G.ri(R, 12, 99), b = G.ri(R, 12, 99); return [`What is ${a} × ${b}?`, G.fmt(a * b), ...G.near(R, a * b, [10, -10, a, b]), ''] ; },
   R => { const ps = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47], p = G.pick(R, ps), cs = [4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 21, 22, 25, 27, 33, 35, 39, 49, 51];
@@ -7937,8 +7944,8 @@ add('mt_geo', [
 ]);
 
 add('mt_alg', [
-  R => { const x = G.ri(R, 2, 15), a = G.ri(R, 2, 9), b = G.ri(R, 1, 30), c = a * x + b; return [`If ${a}x + ${b} = ${c}, what is x?`, String(x), ...G.near(R, x, [1, -1, 2, -2]), `${a}x = ${c - b}, so x = ${x}.`]; },
-  R => { const x = G.ri(R, 2, 12), y = G.ri(R, 1, x - 1 || 1); return [`If x + y = ${x + y} and x − y = ${x - y}, what is x?`, String(x), ...G.near(R, x, [1, -1, y, 2]), `Add the two equations: 2x = ${2 * x}.`]; },
+  R => { const x = G.ri(R, 2, 15), a = G.ri(R, 2, 9), b = G.ri(R, 1, 30), c = a * x + b; return [`If ${a}x + ${b} = ${c}, what is x?`, G.fmt(x), ...G.near(R, x, [1, -1, 2, -2]), `${a}x = ${c - b}, so x = ${x}.`]; },
+  R => { const x = G.ri(R, 2, 12), y = G.ri(R, 1, x - 1 || 1); return [`If x + y = ${x + y} and x − y = ${x - y}, what is x?`, G.fmt(x), ...G.near(R, x, [1, -1, y, 2]), `Add the two equations: 2x = ${2 * x}.`]; },
   R => { const b = G.ri(R, 5, 20), d = G.ri(R, 2, 15), a = b + d, s = a + b; return [`A is ${d} years older than B. The sum of their ages is ${s}. How old is A?`, `${a} years`, ...G.near(R, a, [-d, 1, -1, 2]).map(v => v + ' years'), `B = (${s} − ${d}) ÷ 2 = ${b}; A = ${a}.`]; },
   R => { const f = G.ri(R, 30, 50), s = G.ri(R, 5, 15), y = G.ri(R, 3, 10); return [`A father is ${f} years old and his son ${s}. How old will the father be when the son is ${s + y}?`, `${f + y} years`, ...G.near(R, f + y, [y, -1, 1, 2]).map(v => v + ' years'), `Both grow ${y} years older.`]; },
   R => { const a = G.ri(R, 2, 9), b = G.ri(R, 3, 9); return [`Simplify: (${a}x)(${b}x)`, `${a * b}x²`, `${a + b}x²`, `${a * b}x`, `${a + b}x`, 'Multiply the numbers and the x terms.']; }
@@ -7946,13 +7953,13 @@ add('mt_alg', [
 
 add('rs_series', [
   R => { const a = G.ri(R, 1, 30), d = G.ri(R, 2, 12), xs = [0, 1, 2, 3, 4].map(i => a + i * d), nx = a + 5 * d;
-    return [`Find the next number: ${xs.join(', ')}, ?`, String(nx), ...G.near(R, nx, [1, -1, d, 2]), `Each term adds ${d}.`]; },
+    return [`Find the next number: ${xs.join(', ')}, ?`, G.fmt(nx), ...G.near(R, nx, [1, -1, d, 2]), `Each term adds ${d}.`]; },
   R => { const a = G.ri(R, 1, 5), r = G.pick(R, [2, 3]), xs = [0, 1, 2, 3, 4].map(i => a * r ** i), nx = a * r ** 5;
-    return [`Find the next number: ${xs.join(', ')}, ?`, String(nx), ...G.near(R, nx, [a * r ** 4, -a, a, r]), `Each term is multiplied by ${r}.`]; },
+    return [`Find the next number: ${xs.join(', ')}, ?`, G.fmt(nx), ...G.near(R, nx, [a * r ** 4, -a, a, r]), `Each term is multiplied by ${r}.`]; },
   R => { const s = G.ri(R, 1, 6), xs = [0, 1, 2, 3, 4].map(i => (s + i) ** 2), nx = (s + 5) ** 2;
-    return [`Find the next number: ${xs.join(', ')}, ?`, String(nx), ...G.near(R, nx, [1, -1, s + 5, 2]), `These are squares: ${s}², ${s + 1}²…`]; },
+    return [`Find the next number: ${xs.join(', ')}, ?`, G.fmt(nx), ...G.near(R, nx, [1, -1, s + 5, 2]), `These are squares: ${s}², ${s + 1}²…`]; },
   R => { const a = G.ri(R, 2, 10), xs = [a]; let d = 1; for (let i = 0; i < 4; i++) { xs.push(xs[i] + d); d++; } const nx = xs[4] + d;
-    return [`Find the next number: ${xs.join(', ')}, ?`, String(nx), ...G.near(R, nx, [1, -1, -2, 2]), 'The difference grows by 1 each time.']; },
+    return [`Find the next number: ${xs.join(', ')}, ?`, G.fmt(nx), ...G.near(R, nx, [1, -1, -2, 2]), 'The difference grows by 1 each time.']; },
   R => { const s = G.ri(R, 0, 15), d = G.pick(R, [2, 3, 4]), L = i => String.fromCharCode(65 + s + i * d), nx = L(5);
     if (s + 5 * d > 25) return [`Find the next letter: A, C, E, G, ?`, 'I', 'H', 'J', 'K', '+2 each time.'];
     const w = [String.fromCharCode(65 + s + 5 * d - 1), String.fromCharCode(65 + Math.min(25, s + 5 * d + 1)), L(4)].filter(x => x !== nx);
@@ -8016,7 +8023,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.13.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.14.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -9720,10 +9727,12 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 const DEEP_GO = ['passes', 'finder', 'install', 'agecheck', 'popular', 'reviews', 'explore', 'pickjob', 'papers'];   // 4.13: papers, for the past paper pages
 function deepLink() {
   let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-  const job = q.get('job'), to = q.get('go');
+  const job = q.get('job'), to = q.get('go'), topic = q.get('topic');
   if (job && JOB[job]) { stack = [['home', {}], ['job', { arg: job }]]; track('link_job', job); }
   else if (to && DEEP_GO.includes(to)) { stack = [['home', {}], [to, {}]]; track('link_go', to); }
-  if ((job || to) && !keepUrl()) try { q.delete('job'); q.delete('go'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) { }
+  // 4.14: ?topic=<id> from a notes page starts 10 practice questions on that topic (free practice), once the first screen is drawn
+  else if (topic && TOPIC[topic]) { track('link_topic', topic); setTimeout(() => { if (cur()[0] !== 'quiz') ACT.practiseTopic(topic); }, 0); }
+  if ((job || to || topic) && !keepUrl()) try { q.delete('job'); q.delete('go'); q.delete('topic'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } catch (e) { }
 }
 function shareOut(text, url) {
   if (navigator.share) navigator.share({ text, url }).catch(() => { });

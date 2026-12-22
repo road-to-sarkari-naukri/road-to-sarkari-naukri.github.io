@@ -1699,7 +1699,14 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       the same "bonus" as item 3.
       19 Dec 2026 (Checkout 2.0): a deal link opened on Home (slot #s9 on screen, so never over a first-visit screen) by
       a phone with no pass open or waiting goes straight to the passes page with the deal's longest pass picked, once per
-      opening of the link. */
+      opening of the link.
+   6. Festive promo codes (studio 13.85.0: Defence Day, 14 August, Eid, 13 Rajab...). The adapter's promo() gives the live
+      pack's config.sites.<app>.promo = {id, code, pct, months, start, until (ms), t, name}. Home shows a card the day
+      before ("Tomorrow: ..."), then the code with its prices and a countdown; "Use code" opens the passes with it applied
+      (sl9_pa). A code typed on the passes page (pay9.js) is asked from the backend (GET /promo). While a code is applied,
+      every /pass/claim this page sends carries {promo, full, rs = the code's price} for a pass it covers; the backend
+      checks it again and keeps it with the payment. Price rule (the same in the backend and the studio): the percent
+      off, rounded to the nearest ten, less one (Rs 3,499 at 40% -> Rs 2,099). The 1-month pass never changes. */
 (function () {
   const C = () => window.SELL9 || null;
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -1757,6 +1764,98 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     return u > 0 && u - Date.now() < 14 * DAY;
   }
 
+  // ---------------------------------------------------------------- 6. festive promo codes
+  const promoPrice = (full, pct) => Math.max(1, Math.floor((full * (100 - pct) + 500) / 1000) * 10 - 1);
+  const GRACE = 6 * H;                 // a payment made just before midnight may be sent a few hours later
+  function promoShape(o, src) {
+    if (!o || !o.code || !(+o.pct > 0) || !(+o.until > 0)) return null;
+    const now = Date.now(); if (+o.until + GRACE < now) return null;
+    const ms = (o.months || []).map(Number).filter(Boolean);
+    const fits = plans().filter(p => !ms.length || ms.indexOf(monthsOf(p.d)) >= 0);
+    if (!fits.length) return null;
+    return { code: String(o.code).toUpperCase(), pct: +o.pct, start: +o.start || 0, until: +o.until, t: o.t || '', name: o.name || '',
+      id: o.id || o.code, fits, best: fits.slice().sort((a, b) => b.d - a.d)[0], live: !(+o.start > now), ended: +o.until < now, src };
+  }
+  function packPromo() { const c = C(); let o = null; try { o = c && c.promo && c.promo(); } catch (e) { } return promoShape(o, 'pack'); }
+  function typedPromo() { const t = get('sl9_pt'); return t && t.info ? promoShape(t.info, 'typed') : null; }
+  function promo() { const o = packPromo() || typedPromo(); return o && !o.ended ? o : null; }
+  // the code this phone applied, while it holds (loose: a few hours after midnight, for a payment sent late)
+  function applied(loose) {
+    const code = get('sl9_pa'); if (!code) return null;
+    const o = [packPromo(), typedPromo()].find(x => x && x.code === code && x.live && (loose || !x.ended));
+    return o || null;
+  }
+  const covers = (o, p) => !!(o && p && o.fits.some(f => f.id === p.id));
+  function priceOf(p) { const o = applied(); return covers(o, p) ? promoPrice(p.p, o.pct) : (p ? p.p : 0); }
+  function apply(code) {
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+    if (!code) return Promise.resolve({ ok: false, error: 'empty' });
+    const a = packPromo();
+    if (a && a.code === code) {
+      if (a.ended) return Promise.resolve({ ok: false, error: 'ended' });
+      if (!a.live) return Promise.resolve({ ok: false, error: 'not yet', o: a });
+      put('sl9_pa', code); draw(); kick(); return Promise.resolve({ ok: true, o: a });
+    }
+    const b = base(), c = C();
+    if (!b) return Promise.resolve({ ok: false, error: 'offline' });
+    return fetch(b + '/promo?code=' + encodeURIComponent(code) + '&app=' + encodeURIComponent(c.app)).then(r => r.json()).then(o => {
+      if (!o || !o.ok) return { ok: false, error: (o && o.error) || 'unknown' };
+      put('sl9_pt', { code, info: o, at: Date.now() });
+      const t = typedPromo();
+      if (!t || t.ended) return { ok: false, error: 'ended' };
+      if (!t.live) return { ok: false, error: 'not yet', o: t };
+      put('sl9_pa', code); draw(); kick();
+      return { ok: true, o: t };
+    }).catch(() => ({ ok: false, error: 'offline' }));
+  }
+  function unapply() { put('sl9_pa', null); draw(); kick(); }
+  function kick() { try { if (window.pay9 && window.pay9.draw) window.pay9.draw(); } catch (e) { } }   // the checkout shows the new price at once
+  function dayWord(ms) {
+    const pk = t => new Date(t + 5 * H).toISOString().slice(0, 10), now = Date.now();
+    return pk(ms) === pk(now) ? 'Today' : pk(ms) === pk(now + DAY) ? 'Tomorrow' : 'Coming';
+  }
+  function promoCard() {
+    const o = promo(); if (!o || !canBuy()) return '';
+    const fit = 'Only the ' + fitsNames(o) + ' pass - the 1-month pass keeps its price.';
+    if (!o.live) {
+      return '<div class="s9c s9f"><b>🎉 ' + dayWord(o.start) + ': ' + esc(o.t || o.name) + '</b>' +
+        '<div class="s9code"><span>' + esc(o.code) + '</span><em>' + o.pct + '% OFF</em></div>' +
+        '<small>' + fit + ' The code works from the moment the timer ends.</small>' +
+        '<span class="s9clock s9soon">Starts in <i data-s9at="' + o.start + '">' + left(o.start) + '</i></span></div>';
+    }
+    const ls = o.fits.slice().sort((a, b) => b.d - a.d).slice(0, 3).map(p => '<li><span>' + lenWord(monthsOf(p.d)) + '</span><b>Rs ' +
+      fmt(promoPrice(p.p, o.pct)) + '</b><s>Rs ' + fmt(p.p) + '</s></li>').join('');
+    const on = applied();
+    return '<div class="s9c s9f"><b>🎉 ' + esc(o.t || o.name) + '</b>' +
+      '<div class="s9code"><span>' + esc(o.code) + '</span><em>' + o.pct + '% OFF</em></div><ul class="s9pl">' + ls + '</ul>' +
+      '<small>' + fit + (on ? ' Your code is applied.' : ' Type the code on the passes page, or tap below.') + '</small>' +
+      '<span class="s9clock">Ends in <i data-s9at="' + o.until + '">' + left(o.until) + '</i></span>' +
+      '<div class="s9b"><button type="button" class="s9go" data-s9c="' + esc(o.code) + '" data-s9p="' + esc(o.best.id) + '">' +
+      (on ? 'Get my pass' : 'Use code ' + esc(o.code)) + '</button></div></div>';
+  }
+  // the payment carries the applied code (apps send /pass/claim with fetch and a JSON body)
+  (function wrap() {
+    const f = window.fetch; if (!f || f.__s9) return;
+    const w = function (url, opt) {
+      try {
+        const u = String(typeof url === 'string' ? url : (url && url.url) || '').split('?')[0];
+        if (/\/pass\/claim$/.test(u) && opt && typeof opt.body === 'string') {
+          const b = JSON.parse(opt.body), o = applied(true);
+          if (o && !b.promo && b.plan && !/^(up_|vip|lib)/.test(String(b.plan))) {
+            const id = String(b.plan).replace(/^(mbbs|srk)_/, ''), p = o.fits.find(x => x.id === id);
+            if (p && (!b.rs || +b.rs === p.p || +b.rs === promoPrice(p.p, o.pct))) {
+              b.promo = o.code; b.full = p.p; b.rs = promoPrice(p.p, o.pct);
+              opt = Object.assign({}, opt, { body: JSON.stringify(b) });
+              put('sl9_pu', { tid: b.tid, code: o.code, at: Date.now() });
+            }
+          }
+        }
+      } catch (e) { }
+      return f.call(this, url, opt);
+    };
+    w.__s9 = 1; window.fetch = w;
+  })();
+
   // ---------------------------------------------------------------- 1. what the passes page saw
   function watch() {
     const c = C(); if (!c) return;
@@ -1790,6 +1889,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   // ---------------------------------------------------------------- the Home card
   function card() {
     const c = C(); if (!c) return '';
+    const pc = promoCard(); if (pc) return pc;          // 13.85: a festive code is the biggest news of the day
     const o = canBuy() ? offer() : null, r = rescue();
     if (r) {
       const g = o && o.fits.some(p => p.id === r.id);
@@ -1832,7 +1932,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     document.querySelectorAll('#s9').forEach(el => {
       if (el.dataset.h === html) return;
       el.dataset.h = html; el.innerHTML = html; ink(el, '.s9go');
-      el.querySelectorAll('[data-s9p]').forEach(b => { b.onclick = () => C().openPasses(b.dataset.s9p); });
+      el.querySelectorAll('[data-s9p]').forEach(b => { b.onclick = () => { if (b.dataset.s9c) put('sl9_pa', b.dataset.s9c); C().openPasses(b.dataset.s9p); }; });
       const n = el.querySelector('[data-s9n]'); if (n) n.onclick = () => { put('sl9_x', Date.now() + 20 * H); draw(); };
       const w = el.querySelector('[data-s9w]'); if (w) w.onclick = () => { put('sl9_wx', Date.now() + 3 * DAY); draw(); };
     });
@@ -1841,10 +1941,12 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   // ---------------------------------------------------------------- 2. the pill on the passes page
   function pill() {
     const c = C(); let el = document.getElementById('s9pill');
+    const pr = c && c.onPasses() && canBuy() ? promo() : null;
     const o = c && c.onPasses() && canBuy() ? offer() : null;
-    if (!o) { if (el) el.remove(); return; }
-    const sel = planOf(c.picked()), ok = sel && o.fits.some(p => p.id === sel.id);
-    const html = '🎁 +' + o.days + ' free days ' + (ok ? 'with this pass' : 'with the ' + fitsNames(o) + ' pass') + ' · ends in <i data-s9t>' + left(o.end) + '</i>';
+    if (!o && !(pr && pr.live)) { if (el) el.remove(); return; }
+    const sel = planOf(c.picked()), ok = o && sel && o.fits.some(p => p.id === sel.id);
+    const html = pr && pr.live ? '🎉 Code ' + esc(pr.code) + (applied() ? ' applied' : '') + ' · ' + pr.pct + '% off · ends in <i data-s9at="' + pr.until + '">' + left(pr.until) + '</i>'
+      : '🎁 +' + o.days + ' free days ' + (ok ? 'with this pass' : 'with the ' + fitsNames(o) + ' pass') + ' · ends in <i data-s9t>' + left(o.end) + '</i>';
     if (!el) { el = document.createElement('div'); el.id = 's9pill'; el.className = 's9pill'; document.body.appendChild(el); }
     if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
   }
@@ -1894,7 +1996,12 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       }).catch(() => { });
   }
 
-  function tick() { document.querySelectorAll('[data-s9t]').forEach(i => { const o = offer(); if (o) i.textContent = left(o.end); }); }
+  function tick() {
+    document.querySelectorAll('[data-s9t]').forEach(i => { const o = offer(); if (o) i.textContent = left(o.end); });
+    let redraw = false;
+    document.querySelectorAll('[data-s9at]').forEach(i => { const t = +i.getAttribute('data-s9at'); if (t <= Date.now()) redraw = true; i.textContent = left(t); });
+    if (redraw) draw();                   // a teaser that just started (or a code that just ended) changes the card
+  }
 
   // ---------------------------------------------------------------- 3. the bonus arrives
   function bonusLook(force) {
@@ -1925,6 +2032,11 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
 .s9no{padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.3));background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .s9pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9990;max-width:calc(100vw - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:#b3261e;color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);text-align:center;pointer-events:none}
 .s9ov{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.s9f{border-color:#0f7a4a;box-shadow:0 6px 22px rgba(15,122,74,.2)}
+.s9code{display:flex;align-items:center;gap:10px;margin:10px 0 6px;flex-wrap:wrap}.s9code span{font:800 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;padding:9px 14px;border-radius:10px;border:2px dashed #0f7a4a;color:#0f7a4a;background:rgba(15,122,74,.08)}
+.s9code em{font-style:normal;font-weight:900;font-size:15px;padding:7px 11px;border-radius:999px;background:#0f7a4a;color:#fff}
+.s9pl{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}.s9pl li{display:flex;align-items:baseline;gap:8px;font-size:14px}.s9pl li span{min-width:76px}.s9pl li b{font-size:16px;font-variant-numeric:tabular-nums}.s9pl li s{opacity:.6;font-size:13px}
+.s9soon{background:#0f7a4a}
 .s9m{width:100%;max-width:420px;background:var(--card,#fff);color:var(--fg,var(--ink,#1b2420));border-radius:18px;padding:18px;font-size:14px;line-height:1.5}.s9m>b{display:block;font-size:17px;margin-bottom:6px}.s9m p{margin:0 0 12px}`;
 
   function start() {
@@ -1938,7 +2050,7 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     setTimeout(() => { draw(); bonusLook(); dealLook(); }, 2500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(); bonusLook(); dealLook(); } });
   }
-  window.sell9 = { draw, card, offer, rescue, winback, bonusLook, pill, dealLook, dealUse };
+  window.sell9 = { draw, card, offer, rescue, winback, bonusLook, pill, dealLook, dealUse, promo, applied, priceOf, apply, unapply, promoPrice, covers };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script><script>/* pay9.js - Checkout 2.0 (19 Dec 2026). Identical in Road to Kakul, Road to MBBS and Road to Sarkari Naukri (copy it to
@@ -1955,7 +2067,11 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
       its price and "Pay" in sight; one tap scrolls down to the payment. sell.js's offer pill hides while the bar shows.
    4. The Transaction ID box: a Paste button (it pulls the ID out of a copied receipt), and a live line that says whether
       the ID looks right, too short or too long, or looks like a phone number.
-   5. No install bar over the passes page (#rtk-install on Road to Kakul). */
+   5. No install bar over the passes page (#rtk-install on Road to Kakul).
+   6. Festive promo codes (studio 13.85.0, state in sell.js): while a code runs, a "Have a promo code?" box above the
+      amount (today's code shown under it); once applied, the amount to send, Copy amount, the order bar and the "I have
+      paid Rs ..." line all use the code's price, with the full price struck through; each pass card the code covers
+      gets a small tag with its price. A pass the code does not cover (the 1-month one) says which passes it works on. */
 (function () {
   if (window.pay9) return;
   const C = () => window.PAY9 || null;
@@ -1989,6 +2105,18 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     tPhone: ['This looks like a phone number. The Transaction ID is on the receipt.', 'یہ فون نمبر لگ رہا ہے۔ Transaction ID رسید پر ہوتا ہے۔'],
     tNoClip: ['Long-press the box and tap Paste.', 'خانے کو دبائے رکھیں اور Paste دبائیں۔'],
     tNone: ['No Transaction ID found in what you copied.', 'کاپی کیے گئے متن میں Transaction ID نہیں ملا۔'],
+    prHave: ['Have a promo code?', 'پرومو کوڈ ہے؟'],
+    prApply: ['Apply', 'لگائیں'],
+    prToday: ["Today's code: {c} · {n}% off the longer passes", 'آج کا کوڈ: {c} · لمبے پاسز پر {n}% رعایت'],
+    prOn: ['Code {c} applied · {n}% off', 'کوڈ {c} لگ گیا · {n}% رعایت'],
+    prRemove: ['Remove', 'ہٹائیں'],
+    prOther: ['Code {c} works on the {p} pass - tap to switch', 'کوڈ {c} صرف {p} پاس پر ہے - بدلنے کے لیے دبائیں'],
+    pr_unknown: ['That code is not valid.', 'یہ کوڈ درست نہیں۔'],
+    pr_ended: ['That code has ended.', 'یہ کوڈ ختم ہو چکا ہے۔'],
+    'pr_not yet': ['That code starts soon - try again when its timer ends.', 'یہ کوڈ جلد شروع ہوگا - ٹائمر ختم ہونے پر دوبارہ کوشش کریں۔'],
+    'pr_other app': ['That code is for another app.', 'یہ کوڈ کسی اور ایپ کا ہے۔'],
+    pr_offline: ['No internet - try again.', 'انٹرنیٹ نہیں - دوبارہ کوشش کریں۔'],
+    pr_empty: ['Type the code first.', 'پہلے کوڈ لکھیں۔'],
   };
   const t = (k, o) => { let s = (W[k] || [k, k])[ur() ? 1 : 0]; if (o) Object.keys(o).forEach(x => { s = s.split('{' + x + '}').join(o[x]); }); return s; };
   const months = d => (d >= 360 ? 12 : Math.round(d / 30));
@@ -1998,6 +2126,50 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   const onPasses = () => { try { return !!C().onPasses(); } catch (e) { return false; } };
   const touch = () => { try { return matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); } catch (e) { return true; } };
   const mode = () => get('pay9_m') || (touch() ? 'phone' : 'other');
+  // 6. festive promo codes (the state lives in sell.js)
+  const S9 = () => window.sell9 || null;
+  function promoNow() { try { const o = S9() && S9().promo && S9().promo(); return o && o.live ? o : null; } catch (e) { return null; } }
+  function appliedNow() { try { return (S9() && S9().applied && S9().applied()) || null; } catch (e) { return null; } }
+  function priceOf(p) { try { return S9() && S9().priceOf ? S9().priceOf(p) : p.p; } catch (e) { return p.p; } }
+  function covered(p) { const a = appliedNow(); try { return !!(a && S9().covers(a, p)); } catch (e) { return false; } }
+  function promoHtml(p) {
+    const pr = promoNow(), ap = appliedNow();
+    if (!pr && !ap) return '';
+    if (ap && covered(p)) return '<div class="p9pr on">🎉 ' + esc(t('prOn', { c: ap.code, n: ap.pct })) + ' · <a href="#" data-p9="unpromo">' + esc(t('prRemove')) + '</a></div>';
+    if (ap) {
+      const names = ap.fits.map(planName), list = names.length < 2 ? names[0] : names.slice(0, -1).join(', ') + t('or') + names[names.length - 1];
+      return '<div class="p9pr">🎉 <a href="#" data-p9="best" data-id="' + esc(ap.best.id) + '">' + esc(t('prOther', { c: ap.code, p: list })) + '</a></div>';
+    }
+    return '<div class="p9pr"><label for="p9code">' + esc(t('prHave')) + '</label><div class="p9prf"><input id="p9code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="' + esc(pr.code) + '">' +
+      '<button type="button" data-p9="promo">' + esc(t('prApply')) + '</button></div><small>' + esc(t('prToday', { c: pr.code, n: pr.pct })) + '</small><small class="p9prm" aria-live="polite"></small></div>';
+  }
+  function ribbons() {
+    const pr = promoNow();
+    document.querySelectorAll('[data-act="plan"][data-arg],[data-act="payPlan"][data-arg]').forEach(card => {
+      const id = card.getAttribute('data-arg'), p = pr && pr.fits.find(f => f.id === id);
+      let r = card.querySelector('.p9rib');
+      if (!p) { if (r) r.remove(); return; }
+      const html = '🎉 ' + esc(pr.code) + ': ' + money(S9().promoPrice(p.p, pr.pct));
+      if (!r) { r = document.createElement('div'); r.className = 'p9rib notr'; card.appendChild(r); }
+      if (r.innerHTML !== html) r.innerHTML = html;
+    });
+  }
+  // the app's own lines that name the price ("pay Rs 3,499", "I confirm I have paid Rs 3,499") follow the code's price
+  function oath(P, p) {
+    const want = priceOf(p), rx = new RegExp('Rs\\s?' + fmt(p.p).replace(/,/g, ',?') + '(?![\\d,])', 'g');
+    const seen = new Set();
+    [P.tidCard, P.qr, P.ib].forEach(card => {
+      if (!card || seen.has(card)) return; seen.add(card);
+      const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (n.parentNode && n.parentNode.closest && n.parentNode.closest('#pay9m,.p9rib')) continue;
+        if (n.__p9o === undefined) { if (!/Rs\s?\d/.test(n.nodeValue)) continue; n.__p9o = n.nodeValue; n.__p9f = p.p; }
+        if (n.__p9f !== p.p) { n.__p9o = n.nodeValue; n.__p9f = p.p; }       // the app redrew it for another pass
+        const next = want !== p.p ? n.__p9o.replace(rx, 'Rs ' + fmt(want)) : n.__p9o;
+        if (n.nodeValue !== next) n.nodeValue = next;
+      }
+    });
+  }
   function offerAny() { try { const o = window.sell9 && window.sell9.offer && window.sell9.offer(); return o && o.end > Date.now() ? o : null; } catch (e) { return null; } }
   function offerFor(p) {
     try { const o = window.sell9 && window.sell9.offer && window.sell9.offer(); if (o && o.fits && o.fits.some(f => f.id === p.id) && o.end > Date.now()) return o; } catch (e) { }
@@ -2024,8 +2196,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
 
   // ---------------------------------------------------------------- 1 + 2: how you pay, and the amount
   function amountHtml(p, one) {
-    const o = offerFor(p);
-    return '<div class="p9amt"><span>' + (one ? '' : '<small>' + esc(t('send')) + '</small>') + '<b>' + money(p.p) + '</b><em>' + esc(planName(p)) + '</em></span>' +
+    const o = offerFor(p), cv = covered(p);
+    return promoHtml(p) + '<div class="p9amt"><span>' + (one ? '' : '<small>' + esc(t('send')) + '</small>') + '<b>' + money(priceOf(p)) + '</b>' +
+      (cv ? '<s class="p9was">' + money(p.p) + '</s>' : '') + '<em>' + esc(planName(p)) + '</em></span>' +
       '<button type="button" class="p9copy" data-p9="amt">' + esc(t('copyAmt')) + '</button></div>' +
       (o ? '<div class="p9bonus">🎁 ' + esc(t('bonus', { d: o.days })) + ' · ' + esc(t('ends')) + ' <i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i></div>' : nudge());
   }
@@ -2039,7 +2212,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   function method(P, p) {
     let box = document.getElementById('pay9m');
     const both = !!(P.qr && P.ib && P.qr !== P.ib);
-    const key = p.id + '|' + p.p + '|' + both + '|' + (offerFor(p) ? 1 : 0) + '|' + (offerAny() ? 1 : 0) + '|' + (ur() ? 1 : 0);
+    const pr = promoNow(), ap = appliedNow();
+    const key = p.id + '|' + p.p + '|' + both + '|' + (offerFor(p) ? 1 : 0) + '|' + (offerAny() ? 1 : 0) + '|' + (ur() ? 1 : 0) +
+      '|' + (pr ? pr.code : '') + '|' + (ap ? ap.code : '') + '|' + priceOf(p);
     if (box && box.getAttribute('data-k') === key && box.isConnected) return box;
     const first = [P.qr, P.ib].filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1)[0] || P.tidCard;
     if (!first || !first.parentNode) return null;
@@ -2075,8 +2250,9 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     let b = document.getElementById('pay9bar');
     if (!b) { b = document.createElement('div'); b.id = 'pay9bar'; b.className = 'notr'; document.body.appendChild(b); }
     const o = offerFor(p);
-    const sub = o ? '🎁 +' + o.days + (ur() ? ' دن مفت · ' : ' free days · ') + '<i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i>' : esc(t('perDay', { n: fmt(Math.max(1, Math.round(p.p / p.d))) }));
-    const html = '<span' + dir() + '><b>' + esc(planName(p)) + ' · ' + money(p.p) + '</b><small>' + sub + '</small></span><button type="button" data-p9="go">' + esc(t('pay')) + ' ›</button>';
+    const sub = o ? '🎁 +' + o.days + (ur() ? ' دن مفت · ' : ' free days · ') + '<i data-p9end="' + o.end + '">' + clock(o.end - Date.now()) + '</i>' : esc(t('perDay', { n: fmt(Math.max(1, Math.round(priceOf(p) / p.d))) }));
+    const ap = covered(p) ? appliedNow() : null;
+    const html = '<span' + dir() + '><b>' + esc(planName(p)) + ' · ' + money(priceOf(p)) + '</b><small>' + (ap ? '🎉 ' + esc(ap.code) + ' −' + ap.pct + '% · ' : '') + sub + '</small></span><button type="button" data-p9="go">' + esc(t('pay')) + ' ›</button>';
     if (b.getAttribute('data-h') !== html) { b.innerHTML = html; b.setAttribute('data-h', html); }
     const r = box.getBoundingClientRect(), vh = window.innerHeight || 800;
     const show = r.top > vh - 40 && document.activeElement !== document.getElementById('pay_tid');
@@ -2148,6 +2324,8 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     document.body.classList.add('pay9');
     const box = method(P, p);
     tidHelp(P);
+    oath(P, p);
+    ribbons();
     if (box) bar(p, box);
     document.querySelectorAll('.p9copy,#pay9bar button').forEach(ink);
   }
@@ -2167,7 +2345,16 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
     const a = e.target.closest && e.target.closest('[data-p9]');
     if (!a) return;
     const k = a.getAttribute('data-p9'), p = pick();
-    if (k === 'amt' && p) copyText(String(p.p), a);
+    if (k === 'amt' && p) copyText(String(priceOf(p)), a);
+    if (k === 'promo' || k === 'unpromo') e.preventDefault();
+    if (k === 'unpromo' && S9()) { S9().unapply(); const bx = document.getElementById('pay9m'); if (bx) bx.setAttribute('data-k', ''); draw(); }
+    if (k === 'promo' && S9()) {
+      const inp = document.getElementById('p9code'), msg = document.querySelector('.p9prm');
+      S9().apply(inp ? (inp.value || inp.placeholder) : '').then(r => {      // an empty box means today's code
+        if (r && r.ok) { const bx = document.getElementById('pay9m'); if (bx) bx.setAttribute('data-k', ''); draw(); return; }
+        if (msg) { msg.textContent = t('pr_' + ((r && r.error) || 'unknown')); msg.className = 'p9prm bad'; }
+      });
+    }
     if (k === 'paste') paste();
     if (k === 'best' || k === 'family') e.preventDefault();
     if (k === 'family') { const f = familyEl(); if (f) f.click(); }
@@ -2209,6 +2396,12 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
 #pay9bar span{display:flex;flex-direction:column;line-height:1.25;min-width:0}#pay9bar b{font-size:15px}#pay9bar small{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pay9bar button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:var(--gold,#c9a24a);color:#111;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 body.pay9 #rtk-install,body.pay9 .s9pill{display:none!important}
+.p9pr{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(15,122,74,.08);border:1px solid rgba(15,122,74,.35);font-size:13px;line-height:1.4}
+.p9pr.on{font-weight:800;color:#0f7a4a}.p9pr label{display:block;font-weight:800;margin-bottom:6px}.p9pr small{display:block;margin-top:6px;opacity:.85}
+.p9prf{display:flex;gap:8px}.p9prf input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(127,127,127,.45);background:var(--card,#fff);color:inherit;font:700 15px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;text-transform:uppercase}
+.p9prf button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;background:#0f7a4a;color:#fff;cursor:pointer}
+.p9prm.bad{color:#d64545;font-weight:700;opacity:1}.p9was{font-size:13px;opacity:.6;font-weight:600}.p9pr a{color:inherit;font-weight:800;text-decoration:underline}
+.p9rib{margin-top:6px;padding:4px 8px;border-radius:8px;background:#0f7a4a;color:#fff;font-size:12px;font-weight:800;text-align:center}
 .p9fam{margin:10px 2px 0;font-size:13px;opacity:.85}.p9fam a,.p9bonus a{color:inherit;font-weight:800;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){#pay9bar{transition:none}}`;
   (document.head || document.documentElement).appendChild(css);
@@ -8024,7 +8217,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.15.1',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.16.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -10160,6 +10353,7 @@ window.SELL9 = {            // 13.12.0: checkout rescue, the owner's bonus-days 
   onPasses: () => stack[stack.length - 1][0] === 'passes',
   openPasses: id => { if (id) S.payPlan = id; saveNow(); go('passes'); },
   offer: () => (CFG.site || {}).offer || null,
+  promo: () => (CFG.site || {}).promo || null,          // festive promo codes (studio 13.85.0)
   bonusHad: () => (S.pay && S.pay.bonus9) || 0,
   lastPass: () => (S.pay && S.pay.until && !S.pay.off && !(CFG.blockTids || []).includes(S.pay.tid)) ? { plan: S.pay.plan, until: S.pay.until } : null,
   addDays: n => { if (!S.pay || !S.pay.until) return; S.pay.until += n * 864e5; S.pay.bonus9 = (S.pay.bonus9 || 0) + n; saveNow(); render(); }

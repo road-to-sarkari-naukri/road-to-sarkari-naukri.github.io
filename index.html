@@ -8249,7 +8249,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.17.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.18.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -8825,9 +8825,16 @@ function welcomeSheet(j) {
   const c = COURSES[j.course];
   modal('<h2>Your plan is ready</h2><p><b>' + esc(j.n) + '</b> sits the <b>' + esc(c.n) + '</b>: ' + c.q + ' MCQs in ' + c.min + ' minutes' + (c.neg ? ', ' + c.neg + ' cut for each wrong answer' : '') + '.</p>' +
     (trialLeft() ? '<p>🎁 Your first ' + plural(TRIAL_H(), 'hour') + ' are free with everything open — try a full mock test.</p>' : '<p>Free every day: ' + FREE_DAILY + ' practice MCQs and the daily quiz.</p>') +
-    '<label class="f">When is your test? (optional)<input type="date" class="inp" id="w_date"></label><button class="btn pri big" data-act="saveDate">Start preparing</button>');
+    '<label class="f">When is your test? (optional)<input type="date" class="inp" id="w_date"></label><button class="btn pri big" data-act="saveDate" data-arg="go">Start with 10 questions</button>');
 }
-ACT.saveDate = () => { const d = ($id('w_date') || {}).value; if (d) { S.examDate = d; save(); } closeModal(); render(); };
+// 4.18: a phone that has never answered goes straight into its first 10 questions in its job's pattern (it used to land
+// back on Home's menu: 5 of 125 phones a week ever answered one).
+const neverAnswered = () => !Object.values(S.days || {}).some(d => d && d.q);
+ACT.saveDate = a => {
+  const d = ($id('w_date') || {}).value; if (d) { S.examDate = d; save(); } closeModal();
+  if (a === 'go' && neverAnswered()) { track('first_go', S.job || ''); return S.daily[today()] == null ? ACT.daily() : ACT.smart(); }
+  render();
+};
 
 /* ---------- home ---------- */
 function readiness() {
@@ -10139,7 +10146,7 @@ function nextCard7() {
   const n = next7(), f = frz7(), s = streak(); if (!n) return '';
   const tap = n.go ? 'data-go="' + n.go + '"' : 'data-act="' + n.act + '"';
   return '<div class="card nx7"><div class="row sp"><small class="k7">' + esc(n.k) + '</small>' + (s > 0 ? '<span class="pill7">🔥 ' + s + (f.n ? ' · 🧊 ' + f.n : '') + '</span>' : '') + '</div>' +
-    '<div class="h2">' + esc(n.t) + '</div><p class="mute small">' + esc(n.s) + '</p><button class="btn gold big" ' + tap + '>' + esc(n.b) + ' →</button></div>';
+    '<div class="h2">' + esc(n.t) + '</div><p class="mute small">' + esc(n.s) + '</p><button class="btn gold big" ' + tap + '>' + esc(n.b) + ' →</button></div><!--/nx7-->';
 }
 { const _home7 = V.home; V.home = p => {
   const r = _home7(p); if (!r || !r.html) return r;
@@ -10409,7 +10416,9 @@ window.BOARD9 = {
 { const _home9 = V.home; V.home = p => {
   const r = _home9(p); if (!r || !r.html) return r;
   const h = r.html.indexOf('<!--/hero-->');                 // 13.12.0: the selling card right under the hero
-  if (h >= 0) r.html = r.html.slice(0, h + 12) + '<div id="s9"></div>' + r.html.slice(h + 12);
+  const nx = r.html.indexOf('<!--/nx7-->');                 // 4.18: until the first answer, the next step comes first
+  if (nx >= 0 && neverAnswered()) r.html = r.html.slice(0, nx + 11) + '<div id="s9"></div>' + r.html.slice(nx + 11);
+  else if (h >= 0) r.html = r.html.slice(0, h + 12) + '<div id="s9"></div>' + r.html.slice(h + 12);
   else r.html = '<div id="s9"></div>' + r.html;
   const k = r.html.indexOf('<div id="live"');
   r.html = k >= 0 ? r.html.slice(0, k) + '<div id="r9"></div><div id="c9"></div><div id="b9"></div>' + r.html.slice(k) : r.html + '<div id="r9"></div><div id="c9"></div><div id="b9"></div>';
@@ -10544,16 +10553,19 @@ const EMORX7 = /(?:\p{Regional_Indicator}{2}|[\p{Extended_Pictographic}★☆](?
 const EMOTEST7 = /[\p{Extended_Pictographic}★☆]|\p{Regional_Indicator}/u;
 function deEmoji7(root) {
   if (!root || !root.nodeType) return;
-  const skip = n => { for (let e = n.parentElement; e && e !== document.body; e = e.parentElement) { const t = e.tagName; if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA' || t === 'svg' || t === 'SVG' || e.isContentEditable) return true; if (e.classList && (e.classList.contains('notr') || e.classList.contains('qtext') || e.classList.contains('q7text'))) return true; if (e.hasAttribute && e.hasAttribute('data-emoji')) return true; } return false; };
+  const skip = n => { for (let e = n.parentElement; e && e !== document.body; e = e.parentElement) { const t = e.tagName; if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA' || t === 'svg' || t === 'SVG' || e.isContentEditable) return true; if (e.classList && (e.classList.contains('notr') || e.classList.contains('qtext') || e.classList.contains('q7text') || e.classList.contains('emo7w'))) return true; if (e.hasAttribute && e.hasAttribute('data-emoji')) return true; } return false; };
   const list = [];
   if (root.nodeType === 3) { if (EMOTEST7.test(root.nodeValue)) list.push(root); }
   else { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => EMOTEST7.test(n.nodeValue) ? 1 : 2 }); let n; while ((n = w.nextNode())) list.push(n); }
   list.forEach(n => {
     if (!n.parentNode || skip(n)) return;
+    // 23 Dec: text holding only kept symbols (↗ ©) is left alone - swapping it for an identical span made the observer
+    // see a new node, swap it again, and so on for ever (every Sarkari job page froze from 15 to 23 Dec).
+    let swapped = 0;
     const html = n.nodeValue.split(EMORX7).length < 2 ? null : n.nodeValue.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
-      .replace(EMORX7, m => { const k = m.replace(/️/g, ''); if (KEEP7.includes(k)) return m; const ic = EMO7[k] !== undefined ? EMO7[k] : EMO7[[...k][0]]; return ic ? ic7(ic, 'emo7') : '\u0001'; })
+      .replace(EMORX7, m => { const k = m.replace(/️/g, ''); if (KEEP7.includes(k)) return m; swapped++; const ic = EMO7[k] !== undefined ? EMO7[k] : EMO7[[...k][0]]; return ic ? ic7(ic, 'emo7') : '\u0001'; })
       .replace(/\u0001\s?/g, '');
-    if (html == null) return;
+    if (html == null || !swapped) return;
     const span = document.createElement('span'); span.className = 'emo7w'; span.innerHTML = html.replace(/^\s+/, m => m);
     n.parentNode.replaceChild(span, n);
   });
@@ -11569,7 +11581,7 @@ const UR_TEXT = {
   '{a} sits the {b}: # MCQs in # minutes.': '{a} کے لیے {b} ہوتا ہے: # منٹ میں # MCQs۔',
   'Free every day: # practice MCQs and the daily quiz.': 'ہر روز مفت: # پریکٹس MCQs اور روزانہ کوئز۔', '🎁 Your first # hour are free with everything open — try a full mock test.': '🎁 آپ کا پہلا # گھنٹہ مفت ہے اور سب کچھ کھلا ہے — ایک مکمل موک ٹیسٹ آزمائیں۔',
   '🎁 Your first # hours are free with everything open — try a full mock test.': '🎁 آپ کے پہلے # گھنٹے مفت ہیں اور سب کچھ کھلا ہے — ایک مکمل موک ٹیسٹ آزمائیں۔',
-  'When is your test? (optional)': 'آپ کا ٹیسٹ کب ہے؟ (اختیاری)', 'Start preparing': 'تیاری شروع کریں', 'When is your test?': 'آپ کا ٹیسٹ کب ہے؟',
+  'When is your test? (optional)': 'آپ کا ٹیسٹ کب ہے؟ (اختیاری)', 'Start preparing': 'تیاری شروع کریں', 'Start with # questions': '# سوالات سے شروع کریں', 'When is your test?': 'آپ کا ٹیسٹ کب ہے؟',
   "The countdown and today's plan follow it. Change it any time.": 'الٹی گنتی اور آج کا پلان اسی کے مطابق چلتے ہیں۔ جب چاہیں بدل لیں۔', 'Test date': 'ٹیسٹ کی تاریخ',
   'Language · زبان': 'زبان · Language',
   /* quiz, result */

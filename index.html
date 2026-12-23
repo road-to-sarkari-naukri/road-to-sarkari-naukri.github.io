@@ -708,6 +708,7 @@ main.enter,main{animation:in7 .2s ease both}
 .w8res{display:block;margin:12px 0 0;font:400 13.5px/20px var(--f-ui);color:var(--st-tx2)}
 .w8res .ic7{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
 .w8res.ok .ic7,.w8res.ok b{color:#34D399}.w8res.bad .ic7,.w8res.bad b{color:#FB7185}
+.w8stage .w8next{margin:14px 0 0;min-height:48px;font-size:15px;animation:none}
 .w8sk{height:18px;border-radius:8px;margin:12px 0 0;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.12),rgba(255,255,255,.06));background-size:200% 100%;animation:w8sh 1.2s linear infinite}
 .w8sk.s{height:44px}
 @keyframes w8sh{to{background-position:-200% 0}}
@@ -822,24 +823,49 @@ main.enter,main{animation:in7 .2s ease both}
   var icon = G.icon ? '<img class="gi" src="' + G.icon + '" alt="">' : '';
 
   /* ---------- 1. out of Instagram / Facebook / YouTube, into Chrome ---------- */
+  // 23 Dec 2026: the jump carries which app the visitor came from (via=) and this phone's ID (d9=, with the time in
+  // t9=), so Chrome carries on as the same phone with the same first source: before, every jump made a second phone
+  // and Chrome had no idea the visitor came from TikTok or Instagram (the buyers report saw them as "direct"). The app
+  // takes d9 only on a phone with nothing saved yet and only for 10 minutes; the address loses d9/t9 once the app has it.
+  var via = !inapp ? '' : /Instagram/i.test(ua) ? 'instagram' : /Orca-Android|Messenger/i.test(ua) ? 'messenger'
+    : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'facebook' : /musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua) ? 'tiktok'
+    : /YouTube|com\.google\.android\.youtube/i.test(ua) ? 'youtube' : /Snapchat/i.test(ua) ? 'snapchat'
+    : /Twitter/i.test(ua) ? 'x' : /LinkedInApp/i.test(ua) ? 'linkedin' : 'inapp';
+  window.gateVia = via;
+  function devNow() { try { var d = window.gateDevNow && window.gateDevNow(); return /^[A-Za-z0-9]{6,24}$/.test(d || '') ? d : ''; } catch (e) { return ''; } }
   function chromeLink() {
-    var u = new URL(location.href); u.searchParams.set('from', 'inapp');
+    var u = new URL(location.href), d = devNow(); u.searchParams.set('from', 'inapp');
+    if (via && !u.searchParams.get('via')) u.searchParams.set('via', via);
+    if (d) { u.searchParams.set('d9', d); u.searchParams.set('t9', String(Date.now())); }
     return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
   }
-  function toChrome() { try { location.href = android ? chromeLink() : 'x-safari-' + location.href; } catch (e) { } }
+  function toChrome(n) {
+    // the app's own script may not have run yet (it comes after this one): wait a little for its phone ID
+    if (android && !devNow() && (n || 0) < 10) return setTimeout(function () { toChrome((n || 0) + 1); }, 150);
+    try { location.href = android ? chromeLink() : 'x-safari-' + location.href; } catch (e) { }
+  }
+  if (/[?&]d9=/.test(location.search)) {
+    var strip = function () {   // after the app has read it: the ID never stays in an address that could be shared
+      try { var u = new URL(location.href); u.searchParams.delete('d9'); u.searchParams.delete('t9'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { }
+    };
+    // the app says it has read it by setting window.gateDevNow; Road to Kakul's site unpacks its app after the page has
+    // loaded, so waiting for "load" alone took the ID away before the app saw it. At most 20 s, then it goes anyway.
+    var tries = 0, wait = function () { if (window.gateDevNow || ++tries > 100) strip(); else setTimeout(wait, 200); };
+    if (document.readyState === 'complete') setTimeout(wait, 0); else window.addEventListener('load', function () { setTimeout(wait, 0); });
+  }
   function inappScreen() {
     var steps = ios ? ['Tap <b>•••</b> (or the share icon) at the top or bottom.', 'Choose <b>Open in Safari</b> / <b>Open in browser</b>.', 'In Safari: Share → <b>Add to Home Screen</b>.']
       : ['Tap <b>⋮</b> at the top right.', 'Choose <b>Open in Chrome</b> (or <b>Open in external browser</b>).', 'In Chrome, tap <b>Install</b>.'];
     var d = sheet(icon + '<h2>Open ' + name + ' in ' + (ios ? 'Safari' : 'Chrome') + '</h2><p>This app browser can’t install apps or keep your progress safely. It takes two taps:</p><ol>' +
       steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
       (android ? '<button class="gb" id="gate-go">Open in Chrome</button>' : '') + '<button class="gl" id="gate-stay">Continue here for now</button>');
-    var go = d.querySelector('#gate-go'); if (go) go.onclick = toChrome;
+    var go = d.querySelector('#gate-go'); if (go) go.onclick = function () { toChrome(); };
     d.querySelector('#gate-stay').onclick = function () { store.sset('gate_stay', '1'); close(); };
   }
   if (inapp && !standalone) {
     if (store.sget('gate_stay')) return;                                // they chose to stay: not again in this visit
     var tried = +(store.sget('gate_tried') || 0);
-    if (Date.now() - tried > 60000) { store.sset('gate_tried', String(Date.now())); setTimeout(toChrome, 300); }
+    if (Date.now() - tried > 60000) { store.sset('gate_tried', String(Date.now())); setTimeout(function () { toChrome(); }, 300); }
     var show = function () { if (document.body) inappScreen(); else document.addEventListener('DOMContentLoaded', inappScreen); };
     setTimeout(show, 1400);                                              // still here: the app blocked the jump
     return;
@@ -966,14 +992,20 @@ main.enter,main{animation:in7 .2s ease both}
   /* v5 (backend 13.9, Dec 2026): where this phone FIRST came from, sent once (POST /src), so the studio can tell which
      videos and posts bring students who pay. The link's ?src= (the studio tags its links: igdm, fbdm, ytlong, guide...)
      or ?utm_source=, else the page that sent them (instagram, facebook, google, youtube...), else "direct". A phone that
-     already had the board before this version is "old" (where it came from is not known). Nothing personal is sent. */
+     already had the board before this version is "old" (where it came from is not known). Nothing personal is sent.
+     23 Dec 2026: an app's own browser names the app (instagram, tiktok, facebook...; gate.js passes it on as ?via= when it
+     sends the visitor to Chrome), before the referrer, which those browsers rarely give. */
+  const viaUA = () => { const u = navigator.userAgent || '';
+    return /Instagram/i.test(u) ? 'instagram' : /Orca-Android|Messenger/i.test(u) ? 'messenger' : /FBAN|FBAV|FB_IAB|FBIOS/i.test(u) ? 'facebook'
+      : /musical_ly|BytedanceWebview|TikTok|trill_/i.test(u) ? 'tiktok' : /com\.google\.android\.youtube|YouTube/i.test(u) ? 'youtube'
+      : /Snapchat/i.test(u) ? 'snapchat' : /LinkedInApp/i.test(u) ? 'linkedin' : ''; };
   const SRC9 = (function () {
     let f = ls.get('src9');
     if (f && f.s) return f;
     let s = '';
     try {
       const q = new URLSearchParams(location.search);
-      s = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+      s = (q.get('src') || q.get('utm_source') || q.get('via') || viaUA() || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
       if (!s && document.referrer) {
         const h = new URL(document.referrer).hostname.toLowerCase();
         const own = /roadtokakul|road-to-mbbs|road-to-sarkari/.test(h);
@@ -8217,7 +8249,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.16.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.17.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);
@@ -8239,16 +8271,21 @@ function seeded(seed) { let a = 0; for (const c of String(seed)) a = (a * 31 + c
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function shuffle(xs, R) { const a = xs.slice(), r = R || Math.random; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const genId = () => 'S' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+// 23 Dec 2026: a phone sent here by gate.js from Instagram/TikTok's own browser keeps the ID it had there (one phone,
+// one first source - not two). Only on a phone with nothing saved, and only within 10 minutes of the jump.
+function jumpDev() { try { const q = new URLSearchParams(location.search), d = q.get('d9') || '', t = +q.get('t9') || 0;
+  return q.get('from') === 'inapp' && /^[A-Za-z0-9]{6,24}$/.test(d) && Math.abs(Date.now() - t) < 600000 ? d : ''; } catch (e) { return ''; } }
 
 /* ---------- saved state ---------- */
 const KEY = 'srk_state_v1', CFG_KEY = 'srk_cfg_v1';
 function defState() {
-  return { v: 1, created: Date.now(), dev: genId(), onboard: false, name: '', job: '', course: 'general', examDate: '',
+  return { v: 1, created: Date.now(), dev: jumpDev() || genId(), onboard: false, name: '', job: '', course: 'general', examDate: '',
     stats: {}, seen: {}, days: {}, tests: [], mist: {}, bm: {}, cards: {}, cardDay: null, daily: {}, grand: {}, prefs: { sound: true, vib: true },
     pay: null, payHist: [], payWait: null, payPlan: '', trial: null, free: {}, xp: 0, hidden: {}, last: null, prof: null, badges: {} };
 }
 function loadState() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v) return Object.assign(defState(), s); } catch (e) { } return defState(); }
 let S = loadState(), saveT = 0;
+window.gateDevNow = () => S.dev;     // gate.js passes it on when it sends the visitor to Chrome
 function save() { clearTimeout(saveT); saveT = setTimeout(saveNow, 150); }
 function saveNow() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 window.addEventListener('pagehide', saveNow);
@@ -11095,8 +11132,10 @@ const w8past = () => BANK.qs.filter(q => q.src && TOPIC[q.t] && !HIDE[q.id]);
 // one real past-paper question, short enough for a 360px phone; the same on every phone
 const w8q = (() => { let c; return () => {
   if (c !== undefined) return c;
-  const q = w8past().filter(x => x.q.length >= 30 && x.q.length <= 105 && !/all of|none of|both|except|_{2,}/i.test(x.q)).map(x => present(x, seeded('w8' + x.id)))
-    .find(x => x.o.every(o => String(o).length <= 32 && !/all of|none of|both/i.test(o)));
+  // 23 Dec 2026: a police, clerk, patwari or teacher paper first - most visitors want those jobs, not CSS (Shorts' views)
+  const fit = w8past().filter(x => x.q.length >= 30 && x.q.length <= 105 && !/all of|none of|both|except|_{2,}/i.test(x.q)).map(x => present(x, seeded('w8' + x.id)))
+    .filter(x => x.o.every(o => String(o).length <= 32 && !/all of|none of|both/i.test(o)));
+  const q = fit.find(x => !/^CSS/i.test(x.src || '')) || fit[0];
   return (c = q || null);
 }; })();
 const w8demo = () => {
@@ -11105,9 +11144,12 @@ const w8demo = () => {
   return '<div class="w8try"><small class="w8k">' + ic7('spark') + 'Try one · ' + esc(q.src) + '</small><b class="w8q notr">' + esc(q.q) + '</b>' +
     '<div class="w8opts">' + q.o.map((o, i) => '<button class="w8o' + (done ? (i === q.a ? ' ok' : i === W8.pick ? ' bad' : ' dim') : '') + '"' + (done ? ' disabled' : ' data-act="w8ans" data-arg="' + i + '"') + '><i>' + 'ABCD'[i] + '</i><span class="notr">' + esc(o) + '</span></button>').join('') + '</div>' +
     (done ? '<p class="w8res ' + (W8.pick === q.a ? 'ok' : 'bad') + '">' + (W8.pick === q.a ? ic7('check') + '<b>Correct.</b>' : ic7('x') + '<b>The answer is ' + 'ABCD'[q.a] + '.</b>') +
-      ' <span>This is one of ' + fmt(w8past().length) + ' real past-paper MCQs inside.</span></p>' : '') + '</div>';
+      ' <span>This is one of ' + fmt(w8past().length) + ' real past-paper MCQs inside.</span></p>' +
+      // 23 Dec 2026: the answer was a dead end (almost nobody went on to answer anything): it leads straight into practice
+      '<button class="b8 w8next" data-act="w8next">Keep going: 10 free MCQs today' + ic7('arrow') + '</button>' : '') + '</div>';
 };
 ACT.w8ans = a => { W8.pick = +a; track('w8_try'); render(); };
+ACT.w8next = () => { track('w8_next'); ACT.daily(); };
 const w8new = () => !S.job && !Object.keys(S.seen || {}).length && !(S.tests || []).length;
 
 function w8landing() {
@@ -11281,6 +11323,7 @@ const UR_TEXT = {
   /* v8: the front door for a first visit */
   'Try one': 'ایک حل کریں', 'Correct.': 'درست۔', 'The answer is A.': 'درست جواب A ہے۔', 'The answer is B.': 'درست جواب B ہے۔', 'The answer is C.': 'درست جواب C ہے۔', 'The answer is D.': 'درست جواب D ہے۔',
   'This is one of # real past-paper MCQs inside.': 'یہ اندر موجود # اصل پچھلے پرچوں کے MCQs میں سے ایک ہے۔',
+  'Keep going: # free MCQs today': 'جاری رکھیں: آج کے # مفت MCQs',
   'Your government job starts with {a} Walk in ready.': 'آپ کی سرکاری نوکری {a} سے شروع ہوتی ہے۔ پوری تیاری کے ساتھ جائیں۔', 'one test.': 'ایک ٹیسٹ',
   'Find the jobs you qualify for, then practise the real test pattern: # real past-paper MCQs, full mock papers on the real clock, and #+ MCQs with explanations.':
     'وہ نوکریاں ڈھونڈیں جن کے آپ اہل ہیں، پھر اصل ٹیسٹ پیٹرن پر پریکٹس کریں: # اصل پچھلے پرچوں کے MCQs، اصل وقت کے ساتھ پورے ماک پرچے، اور وضاحت کے ساتھ #+ MCQs۔',

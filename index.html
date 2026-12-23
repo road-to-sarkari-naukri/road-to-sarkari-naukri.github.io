@@ -771,6 +771,16 @@ main.enter,main{animation:in7 .2s ease both}
 .hx-h span{font-family:var(--f-disp);letter-spacing:-.015em}
 .hx-stats b{color:#fff}
 .hx-pass{border-color:rgba(var(--st-acc-rgb),.5)!important;color:var(--st-gold)!important;background:rgba(var(--st-acc-rgb),.10)!important}
+
+/* 8.1 / 4.19 (23 Dec 2026): words nobody could read, found by tests/contrast.cjs. An old ".big span" rule greyed the words
+   of every large button with an icon; the numbers on the dark top card sat on a light tile; white on bright teal in dark */
+.btn7 .emo7w,.btn .emo7w,.b8 .emo7w{color:inherit}
+.hh7 .stats7>div{background:rgba(255,255,255,.10)}
+#b9 .go{color:var(--on-pri,#fff)}
+/* the hero and rank cards take the theme's surface since v7, so their words must follow the theme too */
+.card.hero .mute,.card.rank .mute{color:var(--tx2)}
+.card.hero .pill.light,.pill.light{background:var(--subtle);color:var(--tx)}
+.card.hero .oi{background:var(--subtle)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Road to Sarkari Naukri","url":"https://road-to-sarkari-naukri.github.io/","description":"Government jobs in Pakistan: who can apply, test patterns, past papers and practice MCQs.","inLanguage":["en","ur"]}</script></head>
 <body>
@@ -2365,7 +2375,8 @@ margin:14px 0;border-radius:var(--r,18px);overflow:hidden;background:var(--card,
   function ink(el) {
     try {
       const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(getComputedStyle(el).backgroundColor); if (!m) return;
-      const l = (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) / 255, c = l > 0.6 ? '#111' : '#fff';
+      const f = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); };
+      const l = .2126 * f(m[1]) + .7152 * f(m[2]) + .0722 * f(m[3]), c = l > 0.2 ? '#111' : '#fff';   // whichever reads better (white on teal was 2:1)
       if (el.style.color !== c) el.style.color = c;
     } catch (e) { }
   }
@@ -8249,7 +8260,7 @@ add('rs_cal', [
 /* Road to Sarkari Naukri — the app's foundation: helpers, saved state, the shared pack (payments, backend address,
    blocked IDs), the backend and anonymous usage events. Nothing personal is ever sent: a random phone id, the course,
    and what was used. */
-const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.18.0',
+const APP = { key: 'srk', name: 'Road to Sarkari Naukri', short: 'Sarkari Naukri', version: '4.19.0',
   packUrl: 'https://roadtokakul.github.io/pack.json', url: 'https://road-to-sarkari-naukri.github.io/',
   disclaimer: 'Independent preparation app. Not affiliated with FPSC, PPSC, KPPSC, SPSC, BPSC, NTS, ETEA, the police, the armed forces or any government department. Test patterns change — always follow your official advert.' };
 const $id = id => document.getElementById(id);

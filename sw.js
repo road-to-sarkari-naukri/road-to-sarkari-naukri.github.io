@@ -1,5 +1,5 @@
 /* Offline: the app is one page; keep it cached and refresh it in the background. */
-const CACHE = 'srk-6.0.0';
+const CACHE = 'srk-6.0.1';
 const FILES = ['./', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'fonts/public-sans.woff2'];
 // 4.21: on an update the new page is asked for afresh, and the big files that did not change (their address holds a hash) and
 // the fonts move over instead of being downloaded again

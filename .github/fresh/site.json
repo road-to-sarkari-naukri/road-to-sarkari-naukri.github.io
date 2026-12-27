@@ -1,0 +1,843 @@
+{
+ "data": "https://roadtokakul.github.io/fresh.json",
+ "app": "srk",
+ "name": "Road to Sarkari Naukri",
+ "url": "https://road-to-sarkari-naukri.github.io/",
+ "look": "jobs/index.html",
+ "jobs": true,
+ "practise": "Practise for the test, free to start",
+ "tryPage": "tests/general.html",
+ "advertsName": "Open government jobs",
+ "advertsTitle": "Government jobs in Pakistan, {month}: open adverts with last dates",
+ "advertsDesc": "{n} open government job adverts from FPSC, PPSC, KPPSC, SPSC, BPSC and other official websites, with last date, education and age, and the test for each.",
+ "advertsIntro": "Read from the official websites every few hours. Each advert has its last date, who can apply and how to prepare for its test.",
+ "newsTitle": "Government job and test news: PPSC, FPSC, police, teachers",
+ "newsDesc": "New recruitment, test dates and results from PPSC, FPSC, KPPSC, SPSC, police and education departments, each with its source.",
+ "newsIntro": "New posts, test dates and results on the day they are announced, each with its source.",
+ "guides": [
+  {
+   "n": "Assistant Commissioner — Pakistan Administrative Service",
+   "u": "jobs/pas.html",
+   "w": "Assistant Commissioner",
+   "go": "job=pas"
+  },
+  {
+   "n": "ASP — Police Service of Pakistan",
+   "u": "jobs/psp.html",
+   "w": "ASP",
+   "go": "job=psp"
+  },
+  {
+   "n": "Foreign Service of Pakistan",
+   "u": "jobs/fsp.html",
+   "w": "Foreign Service of Pakistan",
+   "go": "job=fsp"
+  },
+  {
+   "n": "Inland Revenue Service (FBR)",
+   "u": "jobs/irs.html",
+   "w": "Inland Revenue Service ",
+   "go": "job=irs"
+  },
+  {
+   "n": "Pakistan Customs Service",
+   "u": "jobs/customs.html",
+   "w": "Pakistan Customs Service",
+   "go": "job=customs"
+  },
+  {
+   "n": "Pakistan Audit & Accounts Service",
+   "u": "jobs/paas.html",
+   "w": "Pakistan Audit & Accounts Service",
+   "go": "job=paas"
+  },
+  {
+   "n": "Commerce & Trade Group",
+   "u": "jobs/ctg.html",
+   "w": "Commerce & Trade Group",
+   "go": "job=ctg"
+  },
+  {
+   "n": "Information Group",
+   "u": "jobs/info.html",
+   "w": "Information Group",
+   "go": "job=info"
+  },
+  {
+   "n": "Office Management Group (Section Officer)",
+   "u": "jobs/omg.html",
+   "w": "Office Management Group ",
+   "go": "job=omg"
+  },
+  {
+   "n": "Military Lands & Cantonments Group",
+   "u": "jobs/mlc.html",
+   "w": "Military Lands & Cantonments Group",
+   "go": "job=mlc"
+  },
+  {
+   "n": "Postal Group",
+   "u": "jobs/postal.html",
+   "w": "Postal Group",
+   "go": "job=postal"
+  },
+  {
+   "n": "Railways (Commercial & Transport) Group",
+   "u": "jobs/rail.html",
+   "w": "Railways  Group",
+   "go": "job=rail"
+  },
+  {
+   "n": "PMS Punjab (Assistant Commissioner / Section Officer)",
+   "u": "jobs/pms_pb.html",
+   "w": "PMS Punjab (Assistant Commissioner",
+   "go": "job=pms_pb"
+  },
+  {
+   "n": "PMS Khyber Pakhtunkhwa",
+   "u": "jobs/pms_kp.html",
+   "w": "PMS Khyber Pakhtunkhwa",
+   "go": "job=pms_kp"
+  },
+  {
+   "n": "Sindh Combined Competitive Exam",
+   "u": "jobs/cce_sd.html",
+   "w": "Sindh Combined Competitive Exam",
+   "go": "job=cce_sd"
+  },
+  {
+   "n": "Balochistan Combined Competitive Exam",
+   "u": "jobs/cce_bl.html",
+   "w": "Balochistan Combined Competitive Exam",
+   "go": "job=cce_bl"
+  },
+  {
+   "n": "Tehsildar",
+   "u": "jobs/tehsildar.html",
+   "w": "Tehsildar",
+   "go": "job=tehsildar"
+  },
+  {
+   "n": "Naib Tehsildar",
+   "u": "jobs/naib_tehsildar.html",
+   "w": "Naib Tehsildar",
+   "go": "job=naib_tehsildar"
+  },
+  {
+   "n": "Excise & Taxation Officer",
+   "u": "jobs/eto.html",
+   "w": "Excise & Taxation Officer",
+   "go": "job=eto"
+  },
+  {
+   "n": "Excise & Taxation Inspector",
+   "u": "jobs/eti.html",
+   "w": "Excise & Taxation Inspector",
+   "go": "job=eti"
+  },
+  {
+   "n": "Sub-Inspector, Punjab Police",
+   "u": "jobs/si_pb.html",
+   "w": "Sub-Inspector, Punjab Police",
+   "go": "job=si_pb"
+  },
+  {
+   "n": "ASI, Punjab Police",
+   "u": "jobs/asi_pb.html",
+   "w": "ASI, Punjab Police",
+   "go": "job=asi_pb"
+  },
+  {
+   "n": "ASI, Sindh Police",
+   "u": "jobs/asi_sd.html",
+   "w": "ASI, Sindh Police",
+   "go": "job=asi_sd"
+  },
+  {
+   "n": "Constable / ASI, KP Police",
+   "u": "jobs/police_kp.html",
+   "w": "Constable",
+   "go": "job=police_kp"
+  },
+  {
+   "n": "Police Constable / Lady Constable",
+   "u": "jobs/constable.html",
+   "w": "Police Constable",
+   "go": "job=constable"
+  },
+  {
+   "n": "Traffic Warden",
+   "u": "jobs/warden.html",
+   "w": "Traffic Warden",
+   "go": "job=warden"
+  },
+  {
+   "n": "Motorway Police (Junior Patrol Officer / Patrol Officer)",
+   "u": "jobs/nhmp.html",
+   "w": "Motorway Police (Junior Patrol Officer",
+   "go": "job=nhmp"
+  },
+  {
+   "n": "FIA — Assistant Director, Inspector, Sub-Inspector, ASI, Constable",
+   "u": "jobs/fia.html",
+   "w": "FIA",
+   "go": "job=fia"
+  },
+  {
+   "n": "Intelligence Bureau — AD, Sub-Inspector, ASI",
+   "u": "jobs/ib.html",
+   "w": "Intelligence Bureau",
+   "go": "job=ib"
+  },
+  {
+   "n": "Anti-Narcotics Force",
+   "u": "jobs/anf.html",
+   "w": "Anti-Narcotics Force",
+   "go": "job=anf"
+  },
+  {
+   "n": "Airport Security Force",
+   "u": "jobs/asf.html",
+   "w": "Airport Security Force",
+   "go": "job=asf"
+  },
+  {
+   "n": "Frontier Corps",
+   "u": "jobs/fc.html",
+   "w": "Frontier Corps",
+   "go": "job=fc"
+  },
+  {
+   "n": "Pakistan Rangers",
+   "u": "jobs/rangers.html",
+   "w": "Pakistan Rangers",
+   "go": "job=rangers"
+  },
+  {
+   "n": "Pakistan Coast Guards",
+   "u": "jobs/coastguard.html",
+   "w": "Pakistan Coast Guards",
+   "go": "job=coastguard"
+  },
+  {
+   "n": "Islamabad Capital Territory Police",
+   "u": "jobs/ict_police.html",
+   "w": "Islamabad Capital Territory Police",
+   "go": "job=ict_police"
+  },
+  {
+   "n": "Counter Terrorism Department (Corporal)",
+   "u": "jobs/ctd.html",
+   "w": "Counter Terrorism Department ",
+   "go": "job=ctd"
+  },
+  {
+   "n": "Anti-Corruption Establishment (Inspector / Circle Officer)",
+   "u": "jobs/ace.html",
+   "w": "Anti-Corruption Establishment (Inspector",
+   "go": "job=ace"
+  },
+  {
+   "n": "Rescue 1122 (Rescuer / Emergency Officer)",
+   "u": "jobs/rescue.html",
+   "w": "Rescue 1122 (Rescuer",
+   "go": "job=rescue"
+  },
+  {
+   "n": "Pakistan Army Soldier (Sipahi)",
+   "u": "jobs/sipahi.html",
+   "w": "Pakistan Army Soldier ",
+   "go": "job=sipahi"
+  },
+  {
+   "n": "Army Clerk / Technical Trades",
+   "u": "jobs/army_clerk.html",
+   "w": "Army Clerk",
+   "go": "job=army_clerk"
+  },
+  {
+   "n": "PAF Airman",
+   "u": "jobs/airman.html",
+   "w": "PAF Airman",
+   "go": "job=airman"
+  },
+  {
+   "n": "Pakistan Navy Sailor",
+   "u": "jobs/sailor.html",
+   "w": "Pakistan Navy Sailor",
+   "go": "job=sailor"
+  },
+  {
+   "n": "Army Medical Corps (Doctors)",
+   "u": "jobs/amc.html",
+   "w": "Army Medical Corps ",
+   "go": "job=amc"
+  },
+  {
+   "n": "Armed Forces Nursing Service",
+   "u": "jobs/afns.html",
+   "w": "Armed Forces Nursing Service",
+   "go": "job=afns"
+  },
+  {
+   "n": "Lady Cadet Course",
+   "u": "jobs/lcc.html",
+   "w": "Lady Cadet Course",
+   "go": "job=lcc"
+  },
+  {
+   "n": "Army, Navy & PAF Civilian Jobs (MES, Ordnance, CMH, bases)",
+   "u": "jobs/army_civ.html",
+   "w": "Army, Navy & PAF Civilian Jobs ",
+   "go": "job=army_civ"
+  },
+  {
+   "n": "College Lecturer",
+   "u": "jobs/lecturer.html",
+   "w": "College Lecturer",
+   "go": "job=lecturer"
+  },
+  {
+   "n": "Federal Lecturer (Federal Government colleges)",
+   "u": "jobs/lecturer_fed.html",
+   "w": "Federal Lecturer ",
+   "go": "job=lecturer_fed"
+  },
+  {
+   "n": "Subject Specialist",
+   "u": "jobs/ss.html",
+   "w": "Subject Specialist",
+   "go": "job=ss"
+  },
+  {
+   "n": "Secondary School Teacher (SST)",
+   "u": "jobs/sst.html",
+   "w": "Secondary School Teacher ",
+   "go": "job=sst"
+  },
+  {
+   "n": "Elementary School Teacher (EST)",
+   "u": "jobs/est.html",
+   "w": "Elementary School Teacher ",
+   "go": "job=est"
+  },
+  {
+   "n": "Primary School Teacher (PST)",
+   "u": "jobs/pst.html",
+   "w": "Primary School Teacher ",
+   "go": "job=pst"
+  },
+  {
+   "n": "Punjab School Educators (ESE / SESE)",
+   "u": "jobs/ese.html",
+   "w": "Punjab School Educators (ESE",
+   "go": "job=ese"
+  },
+  {
+   "n": "Headmaster / Headmistress",
+   "u": "jobs/headmaster.html",
+   "w": "Headmaster",
+   "go": "job=headmaster"
+  },
+  {
+   "n": "Assistant Education Officer (AEO)",
+   "u": "jobs/aeo.html",
+   "w": "Assistant Education Officer ",
+   "go": "job=aeo"
+  },
+  {
+   "n": "Medical Officer / Women Medical Officer",
+   "u": "jobs/mo.html",
+   "w": "Medical Officer",
+   "go": "job=mo"
+  },
+  {
+   "n": "Dental Surgeon",
+   "u": "jobs/dental.html",
+   "w": "Dental Surgeon",
+   "go": "job=dental"
+  },
+  {
+   "n": "Charge Nurse / Staff Nurse",
+   "u": "jobs/nurse.html",
+   "w": "Charge Nurse",
+   "go": "job=nurse"
+  },
+  {
+   "n": "Pharmacist",
+   "u": "jobs/pharmacist.html",
+   "w": "Pharmacist",
+   "go": "job=pharmacist"
+  },
+  {
+   "n": "Lady Health Visitor (LHV)",
+   "u": "jobs/lhv.html",
+   "w": "Lady Health Visitor ",
+   "go": "job=lhv"
+  },
+  {
+   "n": "Dispenser / Medical Technician",
+   "u": "jobs/dispenser.html",
+   "w": "Dispenser",
+   "go": "job=dispenser"
+  },
+  {
+   "n": "Civil Judge / Judicial Magistrate",
+   "u": "jobs/civil_judge.html",
+   "w": "Civil Judge",
+   "go": "job=civil_judge"
+  },
+  {
+   "n": "Assistant District Public Prosecutor (ADPP)",
+   "u": "jobs/adpp.html",
+   "w": "Assistant District Public Prosecutor ",
+   "go": "job=adpp"
+  },
+  {
+   "n": "Law Officer / Legal Advisor",
+   "u": "jobs/law_officer.html",
+   "w": "Law Officer",
+   "go": "job=law_officer"
+  },
+  {
+   "n": "State Bank of Pakistan OG-2 Officer",
+   "u": "jobs/sbp.html",
+   "w": "State Bank of Pakistan OG-2 Officer",
+   "go": "job=sbp"
+  },
+  {
+   "n": "National Bank of Pakistan Officer",
+   "u": "jobs/nbp.html",
+   "w": "National Bank of Pakistan Officer",
+   "go": "job=nbp"
+  },
+  {
+   "n": "Bank of Punjab Officer",
+   "u": "jobs/bop.html",
+   "w": "Bank of Punjab Officer",
+   "go": "job=bop"
+  },
+  {
+   "n": "Zarai Taraqiati Bank Officer",
+   "u": "jobs/ztbl.html",
+   "w": "Zarai Taraqiati Bank Officer",
+   "go": "job=ztbl"
+  },
+  {
+   "n": "Auditor / Junior Auditor",
+   "u": "jobs/auditor.html",
+   "w": "Auditor",
+   "go": "job=auditor"
+  },
+  {
+   "n": "Inspector, Inland Revenue / Customs",
+   "u": "jobs/fbr_insp.html",
+   "w": "Inspector, Inland Revenue",
+   "go": "job=fbr_insp"
+  },
+  {
+   "n": "Assistant Director (Accounts, Revenue departments)",
+   "u": "jobs/ad_accounts.html",
+   "w": "Assistant Director ",
+   "go": "job=ad_accounts"
+  },
+  {
+   "n": "Assistant (BS-15/16)",
+   "u": "jobs/assistant.html",
+   "w": "Assistant ",
+   "go": "job=assistant"
+  },
+  {
+   "n": "Assistant Private Secretary / Stenographer",
+   "u": "jobs/aps.html",
+   "w": "Assistant Private Secretary",
+   "go": "job=aps"
+  },
+  {
+   "n": "Senior Clerk / Junior Clerk",
+   "u": "jobs/clerk.html",
+   "w": "Senior Clerk",
+   "go": "job=clerk"
+  },
+  {
+   "n": "Data Entry Operator / Computer Operator",
+   "u": "jobs/deo.html",
+   "w": "Data Entry Operator",
+   "go": "job=deo"
+  },
+  {
+   "n": "Election Commission (Assistant, Election Officer)",
+   "u": "jobs/ecp.html",
+   "w": "Election Commission ",
+   "go": "job=ecp"
+  },
+  {
+   "n": "NADRA (Data Entry, Assistant Manager)",
+   "u": "jobs/nadra.html",
+   "w": "NADRA ",
+   "go": "job=nadra"
+  },
+  {
+   "n": "Pakistan Bureau of Statistics (Statistical Officer / Enumerator)",
+   "u": "jobs/pbs.html",
+   "w": "Pakistan Bureau of Statistics (Statistical Officer",
+   "go": "job=pbs"
+  },
+  {
+   "n": "Naib Qasid / Chowkidar / Driver / Office Assistant",
+   "u": "jobs/naib_qasid.html",
+   "w": "Naib Qasid",
+   "go": "job=naib_qasid"
+  },
+  {
+   "n": "Patwari",
+   "u": "jobs/patwari.html",
+   "w": "Patwari",
+   "go": "job=patwari"
+  },
+  {
+   "n": "Secretary Union Council / Local Government Officer",
+   "u": "jobs/secretary_uc.html",
+   "w": "Secretary Union Council",
+   "go": "job=secretary_uc"
+  },
+  {
+   "n": "Social Welfare Officer",
+   "u": "jobs/swo.html",
+   "w": "Social Welfare Officer",
+   "go": "job=swo"
+  },
+  {
+   "n": "Labour Inspector",
+   "u": "jobs/labour.html",
+   "w": "Labour Inspector",
+   "go": "job=labour"
+  },
+  {
+   "n": "Food Inspector / Food Grain Inspector",
+   "u": "jobs/food_insp.html",
+   "w": "Food Inspector",
+   "go": "job=food_insp"
+  },
+  {
+   "n": "WAPDA / Power Companies (Junior Engineer, Line Superintendent, Lineman)",
+   "u": "jobs/wapda.html",
+   "w": "WAPDA",
+   "go": "job=wapda"
+  },
+  {
+   "n": "Assistant Executive Engineer / Sub-Engineer",
+   "u": "jobs/aee.html",
+   "w": "Assistant Executive Engineer",
+   "go": "job=aee"
+  },
+  {
+   "n": "Pakistan Atomic Energy Commission (Scientist, Engineer, Technician)",
+   "u": "jobs/paec.html",
+   "w": "Pakistan Atomic Energy Commission ",
+   "go": "job=paec"
+  },
+  {
+   "n": "SUPARCO (Engineer / Technician)",
+   "u": "jobs/suparco.html",
+   "w": "SUPARCO (Engineer",
+   "go": "job=suparco"
+  },
+  {
+   "n": "OGDCL / SNGPL / SSGC (Oil & Gas)",
+   "u": "jobs/ogdcl.html",
+   "w": "OGDCL",
+   "go": "job=ogdcl"
+  },
+  {
+   "n": "Pakistan Railways (Ticket Checker, Station Master, Assistant)",
+   "u": "jobs/railways.html",
+   "w": "Pakistan Railways ",
+   "go": "job=railways"
+  },
+  {
+   "n": "Pakistan Post (Postman, Assistant Superintendent)",
+   "u": "jobs/post.html",
+   "w": "Pakistan Post ",
+   "go": "job=post"
+  },
+  {
+   "n": "Public Health Engineering Sub-Engineer",
+   "u": "jobs/phe.html",
+   "w": "Public Health Engineering Sub-Engineer",
+   "go": "job=phe"
+  },
+  {
+   "n": "Agriculture Officer",
+   "u": "jobs/agri_officer.html",
+   "w": "Agriculture Officer",
+   "go": "job=agri_officer"
+  },
+  {
+   "n": "Veterinary Officer / Veterinary Assistant",
+   "u": "jobs/vet.html",
+   "w": "Veterinary Officer",
+   "go": "job=vet"
+  },
+  {
+   "n": "Forest Ranger / Forest Guard",
+   "u": "jobs/forest.html",
+   "w": "Forest Ranger",
+   "go": "job=forest"
+  },
+  {
+   "n": "Wildlife Inspector / Watcher",
+   "u": "jobs/wildlife.html",
+   "w": "Wildlife Inspector",
+   "go": "job=wildlife"
+  },
+  {
+   "n": "Fisheries Officer",
+   "u": "jobs/fisheries.html",
+   "w": "Fisheries Officer",
+   "go": "job=fisheries"
+  },
+  {
+   "n": "ISI — Assistant Director and civilian posts",
+   "u": "jobs/isi.html",
+   "w": "ISI",
+   "go": "job=isi"
+  },
+  {
+   "n": "Ministry of Defence (civilian posts)",
+   "u": "jobs/mod.html",
+   "w": "Ministry of Defence ",
+   "go": "job=mod"
+  },
+  {
+   "n": "NTS / PTS / OTS / UTS / ETEA tests",
+   "u": "jobs/testing.html",
+   "w": "NTS",
+   "go": "job=testing"
+  },
+  {
+   "n": "AJK Combined Competitive Exam (BS-17 officers)",
+   "u": "jobs/cce_ajk.html",
+   "w": "AJK Combined Competitive Exam ",
+   "go": "job=cce_ajk"
+  },
+  {
+   "n": "Gilgit-Baltistan Combined Competitive Exam",
+   "u": "jobs/cce_gb.html",
+   "w": "Gilgit-Baltistan Combined Competitive Exam",
+   "go": "job=cce_gb"
+  },
+  {
+   "n": "Jail Warder / Lady Warder (Prisons)",
+   "u": "jobs/jail_warder.html",
+   "w": "Jail Warder",
+   "go": "job=jail_warder"
+  },
+  {
+   "n": "Customs Sepoy (FBR)",
+   "u": "jobs/customs_sepoy.html",
+   "w": "Customs Sepoy ",
+   "go": "job=customs_sepoy"
+  },
+  {
+   "n": "PERA Force Sergeant / Enforcement Officer (Punjab)",
+   "u": "jobs/pera.html",
+   "w": "PERA Force Sergeant",
+   "go": "job=pera"
+  },
+  {
+   "n": "Punjab Police special units (Dolphin, Highway Patrol, Elite, Safe Cities)",
+   "u": "jobs/pb_special.html",
+   "w": "Punjab Police special units ",
+   "go": "job=pb_special"
+  },
+  {
+   "n": "NAB — Investigation Officer / Assistant Director",
+   "u": "jobs/nab.html",
+   "w": "NAB",
+   "go": "job=nab"
+  },
+  {
+   "n": "Commissioned Officer (PMA Long Course, GD Pilot, Navy cadet)",
+   "u": "jobs/officer_issb.html",
+   "w": "Commissioned Officer ",
+   "go": "job=officer_issb"
+  },
+  {
+   "n": "School Teacher Intern — STI (Punjab)",
+   "u": "jobs/sti.html",
+   "w": "School Teacher Intern",
+   "go": "job=sti"
+  },
+  {
+   "n": "College Teaching Intern — CTI (Punjab)",
+   "u": "jobs/cti.html",
+   "w": "College Teaching Intern",
+   "go": "job=cti"
+  },
+  {
+   "n": "Sindh Teachers — PST / JEST / HST (IBA Sukkur test)",
+   "u": "jobs/teacher_sd.html",
+   "w": "Sindh Teachers",
+   "go": "job=teacher_sd"
+  },
+  {
+   "n": "Federal Directorate of Education Teachers (Islamabad)",
+   "u": "jobs/fde.html",
+   "w": "Federal Directorate of Education Teachers ",
+   "go": "job=fde"
+  },
+  {
+   "n": "Technical Instructor (TEVTA / NAVTTC / vocational)",
+   "u": "jobs/instructor.html",
+   "w": "Technical Instructor (TEVTA",
+   "go": "job=instructor"
+  },
+  {
+   "n": "Lady Health Worker (LHW)",
+   "u": "jobs/lhw.html",
+   "w": "Lady Health Worker ",
+   "go": "job=lhw"
+  },
+  {
+   "n": "Family Welfare Worker / Assistant (Population Welfare)",
+   "u": "jobs/fwa.html",
+   "w": "Family Welfare Worker",
+   "go": "job=fwa"
+  },
+  {
+   "n": "Vaccinator (EPI)",
+   "u": "jobs/vaccinator.html",
+   "w": "Vaccinator ",
+   "go": "job=vaccinator"
+  },
+  {
+   "n": "Food Safety Officer (Food Authority)",
+   "u": "jobs/pfa.html",
+   "w": "Food Safety Officer ",
+   "go": "job=pfa"
+  },
+  {
+   "n": "District Courts Staff (Junior Clerk, Stenographer, Process Server, Naib Qasid)",
+   "u": "jobs/dcourt.html",
+   "w": "District Courts Staff ",
+   "go": "job=dcourt"
+  },
+  {
+   "n": "High Court & Supreme Court Staff (Assistant, Stenographer, PA)",
+   "u": "jobs/hc_staff.html",
+   "w": "High Court & Supreme Court Staff ",
+   "go": "job=hc_staff"
+  },
+  {
+   "n": "Immigration & Passports (Assistant Director, Assistant, Data Entry)",
+   "u": "jobs/passport.html",
+   "w": "Immigration & Passports ",
+   "go": "job=passport"
+  },
+  {
+   "n": "BISP (Assistant Director, Tehsil Officer, Assistant)",
+   "u": "jobs/bisp.html",
+   "w": "BISP ",
+   "go": "job=bisp"
+  },
+  {
+   "n": "Senate / National Assembly Secretariat (Assistant, Stenotypist, Officer)",
+   "u": "jobs/parliament.html",
+   "w": "Senate",
+   "go": "job=parliament"
+  },
+  {
+   "n": "Auqaf & Religious Affairs (Khateeb, Manager, Quran Teacher)",
+   "u": "jobs/auqaf.html",
+   "w": "Auqaf & Religious Affairs ",
+   "go": "job=auqaf"
+  },
+  {
+   "n": "Cantonment Boards (Junior Clerk, Sanitary Inspector, Teachers)",
+   "u": "jobs/cantt.html",
+   "w": "Cantonment Boards ",
+   "go": "job=cantt"
+  },
+  {
+   "n": "Irrigation Department (Sub-Engineer, Assistant Engineer, Zilladar)",
+   "u": "jobs/irrigation.html",
+   "w": "Irrigation Department ",
+   "go": "job=irrigation"
+  },
+  {
+   "n": "Airports & Civil Aviation (ATC, Fire & Rescue, Security, Engineers)",
+   "u": "jobs/caa.html",
+   "w": "Airports & Civil Aviation ",
+   "go": "job=caa"
+  },
+  {
+   "n": "Pakistan Ordnance Factories (Engineer, Technician, Apprentice)",
+   "u": "jobs/pof.html",
+   "w": "Pakistan Ordnance Factories ",
+   "go": "job=pof"
+  }
+ ],
+ "topics": [
+  {
+   "re": "police|constable|\\basi\\b|sub.?inspector",
+   "n": "Police test: pattern and real questions",
+   "u": "tests/police.html",
+   "q": 1
+  },
+  {
+   "re": "ppsc|punjab public",
+   "n": "PPSC one-paper test: pattern and real questions",
+   "u": "tests/ppsc.html",
+   "q": 1
+  },
+  {
+   "re": "\\bfpsc|federal public",
+   "n": "FPSC test: pattern and real questions",
+   "u": "tests/fpsc.html",
+   "q": 1
+  },
+  {
+   "re": "kppsc|spsc|bpsc|sindh public|balochistan public|khyber",
+   "n": "KPPSC, SPSC and BPSC tests: pattern and questions",
+   "u": "tests/provincial.html",
+   "q": 1
+  },
+  {
+   "re": "\\bcss\\b|\\bpms\\b",
+   "n": "CSS preliminary test (MPT)",
+   "u": "tests/css.html",
+   "q": 1
+  },
+  {
+   "re": "teacher|educator|\\bsst\\b|\\bpst\\b|lecturer|subject specialist",
+   "n": "Teachers’ tests: pattern and questions",
+   "u": "tests/teacher.html",
+   "q": 1
+  },
+  {
+   "re": "clerk|assistant|computer operator|data entry",
+   "n": "Clerk and assistant tests",
+   "u": "tests/clerk.html",
+   "q": 1
+  },
+  {
+   "re": "\\bfia\\b|\\basf\\b|\\banf\\b|motorway",
+   "n": "FIA, ASF, ANF and motorway police tests",
+   "u": "tests/federalle.html",
+   "q": 1
+  },
+  {
+   "re": "patwari|tehsildar|revenue",
+   "n": "Patwari and tehsildar tests",
+   "u": "tests/revenue.html",
+   "q": 1
+  },
+  {
+   "re": ".",
+   "n": "All real past papers, by commission",
+   "u": "past/index.html",
+   "q": 0
+  }
+ ]
+}

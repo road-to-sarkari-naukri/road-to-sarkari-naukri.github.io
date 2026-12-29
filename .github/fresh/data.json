@@ -187,21 +187,147 @@
    "src": "PEF",
    "img": "https://roadtokakul.github.io/ads/srk_18_1798220164.jpg",
    "rel": "adverts/deputy-director-assistant-director-punjab-education-foundation-18.html"
+  },
+  "19": {
+   "id": "19",
+   "t": "Driver Constable",
+   "org": "Special Protection Unit (SPU), Punjab",
+   "day": "2026-12-28",
+   "last": "2027-01-18",
+   "opens": "2026-12-30",
+   "posts": "49",
+   "age": "21 to 30 years",
+   "edu": "Matriculation",
+   "fee": "300",
+   "dom": "Punjab",
+   "apply": "http://punjabpolice.gov.pk",
+   "src": "Punjab Police",
+   "img": "https://roadtokakul.github.io/ads/srk_19_1798450074.jpg",
+   "url": "https://punjabpolice.gov.pk/system/files?file=SPU%20Advertisement_0.pdf",
+   "rel": "adverts/driver-constable-special-protection-unit-spu-punjab-19.html"
   }
  },
- "news": {},
+ "news": {
+  "n1": {
+   "id": "n1",
+   "t": "FPSC CSS 2027 written exam schedule announced",
+   "slug": "fpsc-css-2027-written-exam-schedule-announced",
+   "s": "The Federal Public Service Commission has released the timetable for the CSS 2027 written examinations. The tests will be held for candidates from January 27 to February 7.",
+   "day": "2026-12-29",
+   "upd": "",
+   "kind": "datesheet",
+   "facts": [
+    [
+     "Exam start date",
+     "January 27"
+    ],
+    [
+     "Exam end date",
+     "February 7"
+    ],
+    [
+     "Compulsory papers",
+     "January 27 to February 1"
+    ],
+    [
+     "Optional papers",
+     "February 2 to February 7"
+    ]
+   ],
+   "pts": [
+    "Compulsory subjects include English Essay, Precis and Composition, General Science and Ability, Current Affairs, Pakistan Affairs, and Islamic Studies or Comparative Study of Major Religions.",
+    "The General Science and Ability paper on January 29 is scheduled to start at 10 AM.",
+    "Optional subject exams are scheduled to take place from February 2 through February 7.",
+    "Morning sessions for optional papers run from 9 AM to 12 PM, while afternoon sessions run from 2 PM to 5 PM."
+   ],
+   "todo": [
+    "Review the full subject-wise date sheet provided by the FPSC.",
+    "Check the official FPSC website regularly for updates.",
+    "Download your admission certificate from the commission's website once it becomes available."
+   ],
+   "src": [
+    {
+     "n": "The Nation",
+     "u": "https://www.nation.com.pk/28-Dec-2026/fpsc-announces-css-2027-written-exam-schedule-january-27"
+    },
+    {
+     "n": "TechJuice",
+     "u": "https://www.techjuice.pk/css-2027-written-examination-date-sheet-revealed/"
+    },
+    {
+     "n": "Bloom Pakistan",
+     "u": "https://bloompakistan.com/fpsc-announces-css-2027-written-exam-schedule/"
+    },
+    {
+     "n": "24 News",
+     "u": "https://www.24newshd.tv/28-Dec-2026/fpsc-announces-css-2027-written-exam-schedule"
+    }
+   ],
+   "rel": "news/fpsc-css-2027-written-exam-schedule-announced.html"
+  },
+  "n2": {
+   "id": "n2",
+   "t": "PPSC PMS 2026 Exam: Date and New Rules Announced",
+   "slug": "ppsc-pms-2026-exam-date-and-new-rules-announced",
+   "s": "The Punjab Public Service Commission has scheduled the first stage of the PMS 2026 examination for January 10. This screening test is for candidates applying for 48 Grade-17 government positions.",
+   "day": "2026-12-29",
+   "upd": "",
+   "kind": "datesheet",
+   "facts": [
+    [
+     "Exam Date",
+     "January 10"
+    ],
+    [
+     "Total Vacancies",
+     "48"
+    ],
+    [
+     "Total Candidates",
+     "30,997"
+    ],
+    [
+     "Age Limit",
+     "32 years"
+    ]
+   ],
+   "pts": [
+    "The first stage consists of a 100-mark objective paper on General Knowledge.",
+    "Successful candidates will move on to the second stage, which is the written examination.",
+    "The government has granted a one-time increase in allowed attempts from three to four.",
+    "These age and attempt relaxations apply only to the PMS 2026 exam.",
+    "There are 45 PMS posts, two for Assistant Director Local Fund Audit, and one for Excise and Taxation Officer."
+   ],
+   "todo": [
+    "Prepare for the 100-mark General Knowledge objective paper.",
+    "Verify your eligibility under the one-time age and attempt relaxation rules.",
+    "Focus on your studies to compete against the high number of applicants per seat."
+   ],
+   "src": [
+    {
+     "n": "TechJuice",
+     "u": "https://www.techjuice.pk/ppsc-announces-pms-2026-exam-date/"
+    },
+    {
+     "n": "Bloom Pakistan",
+     "u": "https://bloompakistan.com/ppsc-announces-pms-2026-exam-date-for-over-30000-candidates/"
+    }
+   ],
+   "rel": "news/ppsc-pms-2026-exam-date-and-new-rules-announced.html"
+  }
+ },
  "pages": {
   "adverts/index.html": {
-   "h": "9abf26933e40",
+   "h": "f93385547ad2",
    "d": "2026-12-29"
   },
   "news/index.html": {
-   "h": "27c8adf5fee2",
+   "h": "85514b5d4a16",
    "d": "2026-12-29"
   },
   "news/feed.xml": {
-   "h": "010189ff5849",
-   "d": "2026-12-27"
+   "h": "93b8bc94701f",
+   "d": "2026-12-29"
   },
   "adverts/assistant-engineer-bps-17-sindh-public-service-commission-5.html": {
    "h": "fb2b2c61200f",
@@ -250,6 +376,18 @@
   "adverts/deputy-director-assistant-director-punjab-education-foundation-18.html": {
    "h": "d0074227ea77",
    "d": "2026-12-27"
+  },
+  "adverts/driver-constable-special-protection-unit-spu-punjab-19.html": {
+   "h": "a841a7ed6aa4",
+   "d": "2026-12-29"
+  },
+  "news/fpsc-css-2027-written-exam-schedule-announced.html": {
+   "h": "d5d4568c310a",
+   "d": "2026-12-29"
+  },
+  "news/ppsc-pms-2026-exam-date-and-new-rules-announced.html": {
+   "h": "83d63d4aeafd",
+   "d": "2026-12-29"
   }
  }
 }

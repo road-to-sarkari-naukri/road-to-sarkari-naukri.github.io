@@ -205,6 +205,21 @@
    "img": "https://roadtokakul.github.io/ads/srk_19_1798450074.jpg",
    "url": "https://punjabpolice.gov.pk/system/files?file=SPU%20Advertisement_0.pdf",
    "rel": "adverts/driver-constable-special-protection-unit-spu-punjab-19.html"
+  },
+  "20": {
+   "id": "20",
+   "t": "Special Public Prosecutor",
+   "org": "Regional Directorate Anti Narcotics Force Balochistan",
+   "day": "2026-12-29",
+   "last": "2027-01-11",
+   "posts": "1",
+   "edu": "hold license as Advocate of the High Court, Minimum 5 years experience as an advocate High",
+   "dom": "District Hub or adjoining districts",
+   "apply": "www.anf.gov.pk",
+   "src": "ANF",
+   "img": "https://roadtokakul.github.io/ads/srk_20_1798532751.jpg",
+   "url": "https://www.anf.gov.pk/images/Advtisement%20%26%20Publication%20%202027.pdf",
+   "rel": "adverts/special-public-prosecutor-regional-directorate-anti-narcotics-force-20.html"
   }
  },
  "news": {
@@ -318,11 +333,11 @@
  },
  "pages": {
   "adverts/index.html": {
-   "h": "f93385547ad2",
+   "h": "b0538763aaec",
    "d": "2026-12-29"
   },
   "news/index.html": {
-   "h": "85514b5d4a16",
+   "h": "82b228676b32",
    "d": "2026-12-29"
   },
   "news/feed.xml": {
@@ -387,6 +402,10 @@
   },
   "news/ppsc-pms-2026-exam-date-and-new-rules-announced.html": {
    "h": "83d63d4aeafd",
+   "d": "2026-12-29"
+  },
+  "adverts/special-public-prosecutor-regional-directorate-anti-narcotics-force-20.html": {
+   "h": "9eba9f4cb1b8",
    "d": "2026-12-29"
   }
  }

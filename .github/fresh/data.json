@@ -223,6 +223,55 @@
   }
  },
  "news": {
+  "n3": {
+   "id": "n3",
+   "t": "KP Teaching Jobs 2027: 10,651 Vacancies Announced",
+   "slug": "kp-teaching-jobs-2027-10-651-vacancies-announced",
+   "s": "The Khyber Pakhtunkhwa Elementary and Secondary Education Department announced over ten thousand teaching jobs for male and female candidates across multiple districts. ETEA will handle the recruitment tests using a merit system based on test scores and academic records.",
+   "day": "2027-01-02",
+   "upd": "",
+   "kind": "jobs",
+   "facts": [
+    [
+     "Total Jobs",
+     "10,651"
+    ],
+    [
+     "Apply Deadline",
+     "January 25, 2027"
+    ],
+    [
+     "Test Agency",
+     "ETEA"
+    ],
+    [
+     "Age Limit",
+     "19 to 35 years"
+    ]
+   ],
+   "pts": [
+    "The available positions include roles for primary, certified, drawing, physical education, and IT teachers.",
+    "Candidates face a five-year non-transferable service period after appointment.",
+    "Sources disagree on district vacancy leaders, with one report stating Swat has the most overall and another stating Peshawar leads male posts while Swat leads female posts.",
+    "Applicants are evaluated through a two-hundred mark merit system split evenly between the test and academic qualifications."
+   ],
+   "todo": [
+    "Check the official ETEA website for district registration and advertisements.",
+    "Complete the online registration form and select your preferred teaching position.",
+    "Verify your CNIC through a NADRA e-Sahulat centre and pay the test fee."
+   ],
+   "src": [
+    {
+     "n": "TechJuice",
+     "u": "https://www.techjuice.pk/kp-govt-announces-10651-teaching-jobs-across-multiple-districts-for-2027/"
+    },
+    {
+     "n": "Bloom Pakistan",
+     "u": "https://bloompakistan.com/kp-announces-10651-teaching-jobs-across-26-districts/"
+    }
+   ],
+   "rel": "news/kp-teaching-jobs-2027-10-651-vacancies-announced.html"
+  },
   "n1": {
    "id": "n1",
    "t": "FPSC CSS 2027 written exam schedule announced",
@@ -333,16 +382,16 @@
  },
  "pages": {
   "adverts/index.html": {
-   "h": "728ce85d9389",
+   "h": "e5f336a6aa1c",
    "d": "2027-01-02"
   },
   "news/index.html": {
-   "h": "dd55c125a24a",
+   "h": "d254e380b4fd",
    "d": "2027-01-02"
   },
   "news/feed.xml": {
-   "h": "93b8bc94701f",
-   "d": "2026-12-29"
+   "h": "7e0b401792d0",
+   "d": "2027-01-02"
   },
   "adverts/assistant-engineer-bps-17-sindh-public-service-commission-5.html": {
    "h": "0ad08cafab30",
@@ -406,6 +455,10 @@
   },
   "adverts/special-public-prosecutor-regional-directorate-anti-narcotics-force-20.html": {
    "h": "9d1b2674262f",
+   "d": "2027-01-02"
+  },
+  "news/kp-teaching-jobs-2027-10-651-vacancies-announced.html": {
+   "h": "6f107e2901bd",
    "d": "2027-01-02"
   }
  }
